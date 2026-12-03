@@ -3,57 +3,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>答题器·2026-12-04</title>
 <style>
-:root{--ink:#1b1f24;--muted:#78838e;--line:#e4e8eb;--bg:#fcfdfd;--ok:#0f8a5f;--no:#c74440;--hi:#0f5ea8;--warn:#c9761a}
+:root{--ink:#231f19;--muted:#7b7467;--line:#ddd5c4;--bg:#f4efe3;--card:#fffdf6;--ok:#2c6b4f;--no:#9e3a2b;--hi:#9b3a2c;--warn:#a3701c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
- font:17px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
-#app{max-width:760px;margin:0 auto;padding:22px 18px 60px}
-h1{font-size:26px;font-weight:700;margin:18px 0 6px}
-.sub{color:var(--muted);font-size:14px}
-.big-num{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
-.deck{display:flex;gap:26px;margin:26px 0 30px}
+ font:17px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+#app{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+h1{font:600 30px/1.25 "Songti SC","Noto Serif SC",serif;letter-spacing:.04em;margin:20px 0 6px}
+.sub{color:var(--muted);font-size:14px;letter-spacing:.02em}
+.big-num{font:600 46px/1.1 "Songti SC","Noto Serif SC",serif;font-variant-numeric:tabular-nums}
+.deck{display:flex;gap:30px;margin:26px 0 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .deck div{min-width:72px}
-.deck span{display:block;font-size:13px;color:var(--muted)}
-.btn{display:block;width:100%;font:inherit;font-size:19px;font-weight:600;padding:18px;
- border-radius:16px;border:1px solid var(--line);background:#fff;margin:12px 0;text-align:center;color:var(--ink)}
-.btn.pri{background:var(--hi);border-color:var(--hi);color:#fff}
-.btn:active{opacity:.75}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:15px;font-weight:400}
-.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:13px}
-.bar{position:sticky;top:0;background:rgba(252,253,253,.97);padding:12px 0 10px;z-index:5;border-bottom:1px solid var(--line)}
+.deck span{display:block;font-size:12px;color:var(--muted);letter-spacing:.12em}
+.btn{display:block;width:100%;font:inherit;font-size:18px;font-weight:600;padding:17px;
+ border-radius:2px;border:1px solid var(--ink);background:var(--card);margin:12px 0;text-align:center;color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:active{opacity:.7}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:14px;font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.bar{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:5;border-bottom:1px solid var(--line)}
 .clock{font-variant-numeric:tabular-nums;font-size:19px;font-weight:600;color:var(--ink)}
 .clock.warn{color:var(--warn)} .clock.crit{color:var(--no)}
-.gauge{height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
-.gauge>i{display:block;height:100%;width:0;background:var(--hi);transition:width .25s}
-.tagline{font-size:12px;color:var(--muted);margin:26px 0 8px}
-.q{font-size:24px;font-weight:600;line-height:1.5;margin:0 0 24px}
+.gauge{height:2px;background:var(--line);margin-top:10px;overflow:hidden}
+.gauge>i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.tagline{font-size:11px;color:var(--muted);margin:26px 0 8px;letter-spacing:.14em}
+.q{font:600 23px/1.55 "Songti SC","Noto Serif SC",serif;margin:0 0 24px}
 .opt{display:flex;gap:12px;align-items:flex-start}
-.opt b{color:var(--hi);flex:0 0 24px}
-input[type=text]{width:100%;font:inherit;font-size:23px;padding:18px;border-radius:16px;border:1px solid var(--line)}
+.opt b{color:var(--hi);flex:0 0 24px;font-family:"Songti SC",serif}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:16px;border-radius:2px;border:1px solid var(--line);background:var(--card)}
 .row{display:flex;gap:10px}
 .row .btn{margin:0}
-.mid{font-size:36px;text-align:center;padding:64px 0 40px;font-weight:700}
+.mid{font:600 40px/1.2 "Songti SC","Noto Serif SC",serif;text-align:center;padding:56px 0 36px;letter-spacing:.06em}
+.mid.ok{color:var(--ok)} .mid.no{color:var(--no)}
 .mascot{display:flex;gap:12px;align-items:center;margin:18px 0 4px}
-.mascot img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:0 0 84px}
+.mascot img{width:80px;height:80px;border-radius:2px;object-fit:cover;border:1px solid var(--line);flex:0 0 80px;filter:saturate(.85)}
 .mascot span{font-size:15px}
-.hint{font-size:14px;color:var(--muted);line-height:1.7}
+.hint{font-size:13px;color:var(--muted);line-height:1.8}
 .ok{color:var(--ok)} .no{color:var(--no)}
 .kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
-textarea{width:100%;height:200px;font:13px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kv b{font-family:"Songti SC",serif;font-size:20px}
+textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:2px;padding:12px;background:var(--card)}
 /* 菜单 */
-#sheet{position:fixed;inset:0;background:rgba(18,22,26,.42);z-index:40;display:none;align-items:flex-end}
+#sheet{position:fixed;inset:0;background:rgba(35,31,25,.4);z-index:40;display:none;align-items:flex-end}
 #sheet.on{display:flex}
-.panel{background:#fff;width:100%;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:12px 18px 26px}
-.handle{width:44px;height:4px;background:var(--line);border-radius:2px;margin:6px auto 14px}
-.sec{margin:20px 0 6px;font-size:12px;color:var(--muted);letter-spacing:1px}
+.panel{background:var(--card);width:100%;max-height:92%;overflow:auto;border-radius:2px 2px 0 0;padding:12px 20px 28px;border-top:1px solid var(--line)}
+.handle{width:44px;height:2px;background:var(--line);margin:6px auto 16px}
+.sec{margin:22px 0 6px;font-size:11px;color:var(--muted);letter-spacing:.18em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
-.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
- background:#fff;color:var(--muted);width:auto;margin:0}
-.chip.on{background:var(--hi);border-color:var(--hi);color:#fff}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:2px;border:1px solid var(--line);
+ background:var(--card);color:var(--muted);width:auto;margin:0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mini{font-size:13px;color:var(--muted);padding:8px 0}
-.quit{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:2px 6px;margin-left:6px}
+.quit{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 6px;margin-left:6px;letter-spacing:.1em}
 .modrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.modrow button{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted);text-align:center}
+.modrow button{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
 </style></head><body><div id="app"></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
 <div class="handle"></div><div id="panelbody"></div></div></div>
@@ -207,6 +209,39 @@ function mascot(kind){
   const img = ip.length ? '<img src="' + pickRand(ip.map(i => M.imgs[i])) + '">' : '';
   return '<div class="mascot">' + img + '<span>' + pickRand(lp) + '</span></div>';
 }
+/* ---------- 彩蛋：不挡路的小话 ---------- */
+const EGG = [
+  '鱼在这儿，别怕。',
+  '这条鱼今天没吃白饭。',
+  '纸是米色的，字是黑的，脑子是你的。',
+  '慢一点也没关系，别停。',
+  '做完这页，去喝水。',
+  '要是累了，就把手机翻过去。',
+  '今天这一页，比昨天厚一点。',
+  '我不催你，我就在旁边游。',
+  '错的才值钱，对的只是路过。',
+  '别跟题较劲，跟遗忘较劲。',
+  '你写字的样子，比我想的认真。',
+  '这页做完，鱼给你记一功。',
+];
+function eggLine(msg){
+  const d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;font-size:14px;z-index:99;opacity:0;transition:opacity .3s;max-width:86%';
+  document.body.appendChild(d);
+  requestAnimationFrame(function(){ d.style.opacity = '1'; });
+  setTimeout(function(){ d.style.opacity = '0'; setTimeout(function(){ d.remove(); }, 400); }, 2600);
+}
+let pressT = null;
+document.addEventListener('pointerdown', function(e){
+  if(e.target && e.target.id === 't'){ pressT = setTimeout(function(){ eggLine(pickRand(EGG)); }, 700); }
+});
+document.addEventListener('pointerup', function(){ clearTimeout(pressT); });
+document.addEventListener('pointercancel', function(){ clearTimeout(pressT); });
+document.addEventListener('dblclick', function(e){
+  const t = e.target;
+  if(t === document.body || (t && t.id === 'app')) eggLine(pickRand(EGG));
+});
 
 /* ---------- 计时 ---------- */
 function nowSec(){ return Math.floor((Date.now() - (D.t0 || Date.now())) / 1000); }
@@ -228,17 +263,20 @@ function splash(){
   const st = stat(filtered());
   const done = D.started && D.total > 0 && D.i >= D.total;
   const lbl = done ? '再来一轮' : (D.started && D.i > 0 ? '继续 · 第 ' + (D.i + 1) + ' 题' : '开始');
+  const clear = st.due === 0 && st.fresh === 0 && st.later > 0;
   return `<div class="top"><span>${td()} ${wd()}</span><span>${S.minutes ? S.minutes + ' 分钟' : '不限时'}</span></div>
-  <h1>答题器</h1>
+  <h1 id="t">答题器</h1>
   <div class="sub">${MODS.filter(on).length} 个模块已启用</div>
   <div class="deck">
     <div><span>到期</span><div class="big-num">${st.due}</div></div>
     <div><span>没练过</span><div class="big-num">${st.fresh}</div></div>
     <div><span>未到期</span><div class="big-num">${st.later}</div></div>
   </div>
-  <button class="btn pri" onclick="startRun()">${lbl}</button>
+  ${clear ? '<div class="hint" style="margin:-8px 0 16px">今天到期的都清完了，剩下的在盒子里睡着。<br>想再练，就点下面这个——它会把全部题放出来。</div>' : ''}
+  <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
   <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>`;
 }
+function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
 
 /* ---------- 菜单 ---------- */
 function chips(key, pairs){
@@ -399,7 +437,11 @@ function startRun(){
     if(q.length > D.i){ QUEUE = q; closeSheet(); render(); return; }
   }
   QUEUE = buildQueue();
-  if(!QUEUE.length){ alert('这个筛选下没有题，换一个范围试试。'); return; }
+  if(!QUEUE.length){
+    if(S.range === 'due') alert('今天该背的都清完了，盒子里那些还没到期。\n想再练，把范围切成「全部」再来。');
+    else alert('这个筛选下没有题，换一个范围试试。');
+    return;
+  }
   D.i = 0; D.ok = 0; D.no = 0; D.t0 = Date.now();
   D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
   D.started = true; set(LS_DAY, D); closeSheet(); render();
@@ -477,7 +519,10 @@ function finish(){
     '记录：' + ((D.log || []).join(' ') || '无'),
     '错题：' + (D.wrong.map(w => w.id).join(' ') || '无'), '']
     .concat(D.wrong.map(w => w.id + '｜' + w.subj + '｜' + w.q + '｜我给：' + (w.given || '空') + '｜标准：' + (w.type === 'choice' && w.opts ? (('ABCD'[w.a] || '') + ' ' + (w.opts[w.a] || '')) : (Array.isArray(w.a) ? w.a.join('／') : String(w.a))))).join('\n');
+  const pct = D.i ? Math.round(D.ok / D.i * 100) : 0;
+  const word = pct >= 95 ? '这页几乎没漏，收得干净。' : pct >= 80 ? '稳，错的都记住了位置。' : pct >= 60 ? '过半了，明天再收一遍。' : '错得多才记得住，别泄气。';
   app.innerHTML = barTop() + '<h1>做完了</h1>' +
+    '<p class="hint" style="margin:-2px 0 18px">' + word + '</p>' +
     '<div class="kv"><span>总题</span><b>' + D.i + '/' + QUEUE.length + '</b></div>' +
     '<div class="kv"><span>对</span><b class="ok">' + D.ok + '</b></div>' +
     '<div class="kv"><span>错</span><b class="no">' + D.no + '</b></div>' +
