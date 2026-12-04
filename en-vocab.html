@@ -55,6 +55,12 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .mini{font-size:13px;color:var(--muted);padding:8px 0}
 .quit{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 6px;margin-left:6px;letter-spacing:.1em}
 .modrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cardbox{background:var(--card);border:1px solid var(--line);padding:30px 20px;margin:8px 0 18px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cardtext{font:600 26px/1.5 "Songti SC","Noto Serif SC",serif;letter-spacing:.02em;word-break:break-word}
+.cardline{width:60px;height:1px;background:var(--line);margin:16px 0}
+.cardback{font-size:17px;line-height:1.75;color:var(--ink)}
+.cardbox.small{min-height:0;padding:16px}
+.cardbox.small .cardtext{font-size:19px}
 .modrow button{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
 </style></head><body><div id="app"></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
@@ -72,8 +78,9 @@ function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
 const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2', LS_DAY = 'day-' + CFG.date;
 let MODS = (CFG.mods || [{ id: 'base', name: '内置清单', items: BASE_ITEMS }]).concat(get(LS_MOD, []));
 let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部',
-                     minutes: CFG.minutes, sound: true, fb: 'full' });
+                     minutes: CFG.minutes, sound: true, fb: 'full', card: false });
 if(!S.disabled) S.disabled = [];
+if(S.card === undefined) S.card = false;
 if(!S.fb) S.fb = (S.mascot === false ? 'quiet' : 'full');
 function on(m){ return S.disabled.indexOf(m.id) < 0; }
 let SRS = get(LS_SRS, {});
@@ -303,6 +310,7 @@ function openSheet(){
     <button class="btn" style="font-size:15px;padding:12px" onclick="pasteBox()">粘贴导入</button></div>
     <div class="sec">范围</div>${chips('range', [['due','今天该背的'],['all','全部'],['fresh','没练过'],['wrong','错题']])}
     <div class="sec">题型</div>${chips('type', [['all','都要'],['write','只默写'],['choice','只选择']])}
+    <div class="sec">盲卡（正面背面随机）</div>${chips('card', [[false,'关'],[true,'开']])}
     <div class="sec">学科</div>${chips('subj', subs.map(x => [x, x]))}
     <div class="sec">限时</div>${chips('minutes', [[0,'不限'],[15,'15 分'],[25,'25 分'],[45,'45 分'],[60,'60 分']])}
     <div class="sec">反馈</div>${chips('fb', [['quiet','安静'],['word','短话'],['full','表情包']])}
@@ -318,8 +326,8 @@ function openSheet(){
 function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
 function setOpt(el){
   const k = el.dataset.k, v = el.dataset.v, old = S[k];
-  S[k] = (k === 'sound') ? (v === 'true') : (k === 'minutes' ? Number(v) : v);
-  if((k === 'range' || k === 'type' || k === 'subj') && String(old) !== String(S[k])){
+  S[k] = (k === 'sound' || k === 'card') ? (v === 'true') : (k === 'minutes' ? Number(v) : v);
+  if((k === 'range' || k === 'type' || k === 'subj' || k === 'card') && String(old) !== String(S[k])){
     D = { i: 0, ok: 0, no: 0, wrong: [], log: [], t0: 0, started: false, total: 0, qkeys: [] };
     set(LS_DAY, D);
   }
@@ -464,6 +472,7 @@ function render(){
     window.__brk = setTimeout(function(){ if(D.brk === D.i) render(); }, 20000);
     return;
   }
+  if(S.card) return cardRender(item);
   let body = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') + ' · ' + (item.type === 'choice' ? '选择' : '默写') + '</div>' +
     '<div class="q">' + item.q + '</div>';
   if(item.img) body += '<img src="' + item.img + '" style="width:100%;border-radius:14px;margin:0 0 18px">';
@@ -476,6 +485,44 @@ function render(){
     setTimeout(function(){ const el = document.getElementById('ans'); if(el) el.focus(); }, 60);
   }
   app.innerHTML = body;
+}
+/* ---------- 盲卡：正面背面随机，自评记得/没记住 ---------- */
+let CARD = null, VERDICT = true;
+function cardFaces(item){
+  if(item.type === 'choice'){
+    const w = (item.q.match(/「(.+?)」/) || [])[1] || item.q;
+    const m = (item.opts || [])[item.a] || '';
+    if(!m) return { front: item.q, back: (item.a || []).join(' ／ '), head: '背面是答案' };
+    return Math.random() < 0.5
+      ? { front: w, back: m, head: '这一面是词，翻过去是意思' }
+      : { front: m, back: w, head: '这一面是意思，翻过去是词' };
+  }
+  return { front: item.q, back: (item.a || []).join(' ／ '), head: '这一面是题，翻过去是答案' };
+}
+function cardRender(item){
+  CARD = cardFaces(item);
+  app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · 盲卡 · ' + esc(item.tag || '') + '</div>' +
+    '<div class="cardbox"><div class="cardtext">' + esc(CARD.front) + '</div></div>' +
+    '<button class="btn pri" onclick="cardFlip()">翻面</button>' +
+    '<div class="hint" style="text-align:center">先在脑子里对上，再翻。翻面之前就点，算没记住。</div>';
+}
+function cardFlip(){
+  app.innerHTML = barTop() + '<div class="tagline">盲卡 · ' + CARD.head + '</div>' +
+    '<div class="cardbox"><div class="cardtext">' + esc(CARD.front) + '</div><div class="cardline"></div><div class="cardback">' + esc(CARD.back) + '</div></div>' +
+    '<div class="row"><button class="btn" onclick="cardMark(false)">没记住</button><button class="btn pri" onclick="cardMark(true)">记得</button></div>';
+}
+function cardMark(ok){
+  VERDICT = ok;
+  blip(ok ? 'ok' : 'no');
+  app.innerHTML = barTop() + '<div class="mid ' + (ok ? 'ok' : 'no') + '">' + (ok ? '记得' : '没记住') + '</div>' +
+    '<div class="cardbox small"><div class="cardtext">' + esc(CARD.front) + '</div><div class="cardback">' + esc(CARD.back) + '</div></div>' +
+    mascot(ok ? 'ok' : 'no') +
+    '<div style="margin-top:26px"><button class="btn pri" onclick="cardGo(0)">继续</button></div>' +
+    '<button class="btn ghost" onclick="cardGo(1)">手滑了，反着记</button>';
+}
+function cardGo(flip){
+  const ok = flip ? !VERDICT : VERDICT;
+  next(ok, QUEUE[D.i], ok ? '盲卡·记得' : '盲卡·没记住');
 }
 function barTop(){
   const pct = QUEUE.length ? Math.round(D.i / QUEUE.length * 100) : 0;
@@ -511,7 +558,7 @@ function timeUp(){
 }
 function finish(){
   const over = S.minutes ? Math.max(0, nowSec() - S.minutes * 60) : 0;
-  const tl = { all: '混排', write: '只默写', choice: '只选择' }[S.type] || S.type;
+  const tl = S.card ? '盲卡' : ({ all: '混排', write: '只默写', choice: '只选择' }[S.type] || S.type);
   const txt = ['答题器 ' + td() + ' 模式 ' + (S.subj === '全部' ? '全科' : S.subj) + '·' + tl,
     '总题 ' + D.i + '/' + QUEUE.length + ' ｜ 对 ' + D.ok + ' ｜ 错 ' + D.no,
     '正确率 ' + (D.i ? Math.round(D.ok / D.i * 100) : 0) + '%',
