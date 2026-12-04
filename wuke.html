@@ -80,7 +80,7 @@ function get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.pars
 function set(k, v){ const s = JSON.stringify(v); try{ localStorage.setItem(k, s); }catch(e){ MEM[k] = v; } }
 function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
 
-const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2', LS_DAY = 'day-' + CFG.date;
+const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2', LS_DAY = 'day-' + td();
 let MODS = (CFG.mods || [{ id: 'base', name: '内置清单', items: BASE_ITEMS }]).concat(get(LS_MOD, []));
 let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部',
                      minutes: CFG.minutes, sound: true, fb: 'full', card: false });
@@ -105,6 +105,49 @@ function addDays(ds, n){ const p = ds.split('-').map(Number); const d = new Date
 const GAPS = [1, 2, 4, 7, 15, 30, 60];
 const RETIRE_AT = 6;
 function keyOf(mid, id){ return mid + '::' + id; }
+
+/* ---------- 熟练度（0–1000，起步 270） ---------- */
+const M0 = 270, MMAXX = 1000, MMIN = 40;
+function mOf(r){ return (r && typeof r.m === 'number') ? r.m : M0; }
+function daysSince(ds){
+  if(!ds) return 0;
+  const p = String(ds).split('-').map(Number);
+  const a = new Date(p[0], p[1] - 1, p[2]);
+  const b = new Date(); b.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+function decayM(m, dt){
+  if(dt <= 0) return m;
+  const S = 1 + 8 * (m / MMAXX);
+  return Math.max(MMIN, m * Math.exp(-dt / S));
+}
+function effM(r){
+  const m = mOf(r);
+  if(!r || !r.last) return m;
+  return decayM(m, daysSince(r.last));
+}
+function bumpM(m, ok){
+  if(ok) return Math.min(MMAXX, Math.round(m + (MMAXX - m) * 0.30));
+  return Math.max(MMIN, Math.round(m * 0.5));
+}
+function mTone(m){ return m >= 600 ? 'good' : (m >= 300 ? 'warn' : 'bad'); }
+function weakMods(limit){
+  const rows = [];
+  MODS.forEach(function(m){
+    if(!on(m)) return;
+    const items = m.items || [];
+    if(!items.length) return;
+    const arr = items.map(function(it){
+      const k = keyOf(m.id, it.id);
+      return { q: it.q || '', m: Math.round(effM(SRS[k])), has: !!SRS[k] };
+    });
+    arr.sort(function(a, b){ return a.m - b.m; });
+    const sum = arr.reduce(function(t, x){ return t + x.m; }, 0);
+    rows.push({ id: m.id, name: m.name, avg: Math.round(sum / arr.length), n: arr.length, top: arr.slice(0, 3) });
+  });
+  rows.sort(function(a, b){ return a.avg - b.avg; });
+  return rows.slice(0, limit);
+}
 
 /* ---------- 远端模块与参数（静态托管，同源 fetch，失败就用本机缓存或内置） ---------- */
 function applyRemote(rd){
@@ -173,14 +216,18 @@ function filtered(){
   });
 }
 function stat(list){
-  const t = td(); let due = 0, fresh = 0, later = 0, retired = 0;
+  const t = td(); let due = 0, fresh = 0, later = 0, retired = 0, sum = 0, low = 0;
   list.forEach(function(x){
     const r = SRS[x._k];
+    const m = effM(r);
+    sum += m;
+    if(m < 200) low++;
     if(!r){ fresh++; return; }
     if(r.retired){ retired++; return; }
     if(r.due && r.due <= t) due++; else later++;
   });
-  return { due: due, fresh: fresh, later: later, retired: retired, total: list.length };
+  return { due: due, fresh: fresh, later: later, retired: retired, total: list.length,
+           avg: list.length ? Math.round(sum / list.length) : 0, low: low };
 }
 function buildQueue(){
   let list = filtered();
@@ -231,7 +278,8 @@ function mix(list){
   return out.concat(rest.slice(ic)).concat(wr.slice(iw));
 }
 function srsMark(item, ok){
-  const r = SRS[item._k] || { n: 0, right: 0, wrong: 0, lapse: 0, due: '', last: '' };
+  const r = SRS[item._k] || { n: 0, right: 0, wrong: 0, lapse: 0, due: '', last: '', m: M0 };
+  r.m = bumpM(effM(r), ok);
   if(ok){
     r.n = Math.min((r.n || 0) + 1, GAPS.length); r.right++;
     if(r.n >= RETIRE_AT){ r.retired = td(); r.due = ''; }
@@ -345,8 +393,9 @@ function splash(){
   <div class="deck">
     <div><span>到期</span><div class="big-num">${st.due}</div></div>
     <div><span>没练过</span><div class="big-num">${st.fresh}</div></div>
-    <div><span>未到期</span><div class="big-num">${st.later}</div></div>
+    <div><span>熟练度</span><div class="big-num">${st.avg}</div></div>
   </div>
+  <div class="mini" style="margin:-10px 0 14px">满分 1000 · 起步 270 · 未到期 ${st.later} 条 · 低于 200 的 ${st.low} 条</div>
   ${clear ? '<div class="hint" style="margin:-8px 0 16px">今天到期的都清完了，剩下的在盒子里睡着。<br>想再练，就点下面这个——它会把全部题放出来。</div>' : ''}
   <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
   <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>`;
@@ -385,9 +434,19 @@ function openSheet(){
     <div class="sec">开关</div>${chips('sound', [[true,'声音开'],[false,'声音关']])}
     <div class="sec">数据</div>
     <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
+    <div class="mini">平均熟练度 <b>${st.avg}</b>／1000 ｜ 低于 200 的 ${st.low} 条</div>
     <div class="row">${CFG.self ? '<button class="btn" style="font-size:15px;padding:12px" onclick="exportData()">导出进度</button>' : ''}
     <button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
     <div id="dump"></div>
+    <div class="sec">不熟练事项</div>
+    <div class="mini">按模块平均熟练度从低到高；起步 270，没复习就按艾宾浩斯往下掉。点「练这个」只留该模块。</div>
+    ${weakMods(6).map(function(r){
+      return '<div class="modrow"><div>' + esc(r.name) + ' <span class="mini">平均 ' + r.avg + ' · ' + r.n + ' 条</span></div>' +
+        '<div class="row"><button onclick="onlyMod(\'' + r.id + '\');closeSheet();startRun()">练这个</button></div>' +
+        '<div class="mini" style="width:100%;line-height:1.6;margin-top:2px">' +
+        r.top.map(function(x){ return '· ' + esc(String(x.q || '').slice(0, 32)) + '（' + x.m + '）'; }).join('<br>') +
+        '</div></div>';
+    }).join('')}
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
 }
@@ -500,7 +559,7 @@ function pasteGo(){
   ingest(v, '粘贴 ' + new Date().toLocaleTimeString().slice(0, 5));
 }
 function exportData(){
-  const bag = { date: td(), srs: SRS, today: { ok: D.ok, no: D.no, log: D.log } };
+  const bag = { date: td(), m0: M0, srs: SRS, today: { ok: D.ok, no: D.no, log: D.log } };
   document.getElementById('dump').innerHTML = '<div class="sec">导出（全选复制）</div><textarea>' + esc(JSON.stringify(bag)) + '</textarea>';
 }
 
