@@ -125,6 +125,16 @@
    "name": "政治-框题补充",
    "file": "w25.jsonl",
    "n": 159
+  },
+  {
+   "name": "数学-公式",
+   "file": "w26.jsonl",
+   "n": 189
+  },
+  {
+   "name": "数学-参数",
+   "file": "w27.jsonl",
+   "n": 42
   }
  ],
  "params": "m-params.json"
