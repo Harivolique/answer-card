@@ -32,13 +32,11 @@
 {"id": "E0032", "subj": "英语", "type": "choice", "q": "「adapt to」（短语）的意思是：", "opts": ["回头再联系；再次报到", "适应于；adapt 及物时意为\"改编\"", "以无与伦比的……（原表截断，常见 at an unparalleled rate/level）", "减弱；使变细"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0033", "subj": "英语", "type": "choice", "q": "「adaptable」（adj.）的意思是：", "opts": ["患阅读障碍的", "分心的；be distracted by", "能适应的；可改编的", "被描述为"], "a": 2, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0034", "subj": "英语", "type": "choice", "q": "「adaptive」（adj.）的意思是：", "opts": ["能力；胜任；反义 incompetence", "适应性的", "气流", "照顾；喜欢；在意"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
-{"id": "E0035", "subj": "英语", "type": "choice", "q": "「add up to」（短语）的意思是：", "opts": ["使模糊（n.）模糊", "接近；差点（后接 doing）", "总计达；意味着", "被用于"], "a": 2, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0036", "subj": "英语", "type": "choice", "q": "「additive」（n.）的意思是：", "opts": ["放大；增强；详述", "添加剂（adj.）添加的", "每周至少两次", "提倡；主张（n.）拥护者；an advocate of/for"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0037", "subj": "英语", "type": "choice", "q": "「adequacy」（n.）的意思是：", "opts": ["充足；适当", "饮食的；dietary habits 饮食习惯", "抗生素（adj.）抗菌的", "分析；英式拼作 analyse"], "a": 0, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0038", "subj": "英语", "type": "choice", "q": "「adjustment」（n.）的意思是：", "opts": ["因……入狱", "批评；指责；英式 criticise", "调整；适应。make an adjustment to", "能力；胜任；反义 incompetence"], "a": 2, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0039", "subj": "英语", "type": "choice", "q": "「admission」（n.）的意思是：", "opts": ["承认；入场；录取。admission fee 入场费；by his own admission 据他自己承认", "从……中受益", "从事于；忙于", "把某事物归于……"], "a": 0, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0040", "subj": "英语", "type": "choice", "q": "「adulthood」（n.）的意思是：", "opts": ["引起；导致", "全神贯注于", "成年；enter adulthood 步入成年", "通过……转移自己的注意力"], "a": 2, "tag": "词汇/短语", "d": "2026-12-04"}
-{"id": "E0041", "subj": "英语", "type": "choice", "q": "「advocate」（vt.）的意思是：", "opts": ["提倡；主张（n.）拥护者；an advocate of/for", "改编自；adapt 主动形式为 adapt A from B", "为……焦虑；be anxious to do 渴望做", "排水；耗尽（n.）下水道；消耗"], "a": 0, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0042", "subj": "英语", "type": "choice", "q": "「aesthetics」（n.）的意思是：", "opts": ["预期；预料；anticipate doing 后接动名词", "美学；审美", "要求高的；费力的", "对……充满热情"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0043", "subj": "英语", "type": "choice", "q": "「affection」（n.）的意思是：", "opts": ["喜爱；感情。have affection for", "问责；责任（强调\"该被追究\"）", "至关重要的；crucial to/for", "抗生素（adj.）抗菌的"], "a": 0, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0044", "subj": "英语", "type": "choice", "q": "「afford to quit」（短语）的意思是：", "opts": ["人造的；人工的；虚假的", "沿海的", "揭发；告发", "负担得起辞职（放弃的代价）"], "a": 3, "tag": "词汇/短语", "d": "2026-12-04"}
@@ -113,7 +111,6 @@
 {"id": "E0114", "subj": "英语", "type": "choice", "q": "「aversion」（n.）的意思是：", "opts": ["厌恶；have an aversion to", "消耗；消费", "自动驾驶；on autopilot 凭惯性行事", "破坏性的；颠覆性的"], "a": 0, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0115", "subj": "英语", "type": "choice", "q": "「avoidance」（n.）的意思是：", "opts": ["感激；受惠于", "附上；系上；使依附。attach A to B；be attached to 依恋", "在 A 与 B 之间取得平衡", "回避；avoidance of"], "a": 3, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0116", "subj": "英语", "type": "choice", "q": "「back away」（短语）的意思是：", "opts": ["相容的；兼容的；compatible with", "声称（尚未证实）；it is alleged that 据称", "后退；退缩（因恐惧或不愿介入）", "自主权；自治"], "a": 2, "tag": "词汇/短语", "d": "2026-12-04"}
-{"id": "E0117", "subj": "英语", "type": "choice", "q": "「backlash」（n.）的意思是：", "opts": ["标准（复数 criteria）", "因……受责备", "逐渐领会；开始感激", "强烈反对；反噬"], "a": 3, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0118", "subj": "英语", "type": "choice", "q": "「backpack」（n.）的意思是：", "opts": ["全神贯注于", "背包（v.）背包旅行", "大陆；洲", "是……的关键；key 此处作形容词"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0119", "subj": "英语", "type": "choice", "q": "「bargain」（n.）的意思是：", "opts": ["承认；感谢；acknowledgement 为英式拼法", "澄清；阐明", "切断；使隔绝；中断", "便宜货；协议（vi.）讨价还价。bargain with sb over sth"], "a": 3, "tag": "词汇/短语", "d": "2026-12-04"}
 {"id": "E0120", "subj": "英语", "type": "choice", "q": "「barrier」（n.）的意思是：", "opts": ["捕获；夺取；吸引（注意）", "障碍；屏障。language barrier 语言障碍", "分类；归类；英式拼作 categorise", "能适应的；可改编的"], "a": 1, "tag": "词汇/短语", "d": "2026-12-04"}
