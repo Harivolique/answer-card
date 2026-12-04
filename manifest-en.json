@@ -1,6 +1,26 @@
 {
  "date": "2026-12-04",
- "mods": [],
- "params": "m-params.json",
- "note": "模块文件未上传前留空，机器只用内置题库＋m-params.json"
+ "mods": [
+  {
+   "name": "英语-ev核心",
+   "file": "e01.jsonl",
+   "n": 946
+  },
+  {
+   "name": "英语-ev词组",
+   "file": "e02.jsonl",
+   "n": 377
+  },
+  {
+   "name": "英语-下册M-Z",
+   "file": "e03.jsonl",
+   "n": 605
+  },
+  {
+   "name": "英语-中册E-L",
+   "file": "e04.jsonl",
+   "n": 380
+  }
+ ],
+ "params": "m-params.json"
 }

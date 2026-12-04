@@ -1,0 +1,605 @@
+{"id": "MZ0001", "subj": "英语", "type": "choice", "q": "「magnitude」（n.）的意思是：", "opts": ["n. 杰作、代表作", "巨大；重要性；震级", "建立个人档案／主页", "达到人类的表现水平"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0002", "subj": "英语", "type": "choice", "q": "「mail a letter」（短语）的意思是：", "opts": ["寄信", "谋生", "砸开", "湿地"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0003", "subj": "英语", "type": "choice", "q": "「majority」（n.）的意思是：", "opts": ["高估；反义 underestimate", "传票；召唤（复数 summonses）", "大多数；the majority of", "光谱；范围；a spectrum of"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0004", "subj": "英语", "type": "choice", "q": "「make a breakthrough」（短语）的意思是：", "opts": ["火山学家", "另一方面", "掩盖问题", "取得突破"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0005", "subj": "英语", "type": "choice", "q": "「make a conscious effort」（短语）的意思是：", "opts": ["把 A 看作 B", "突然出现在脑海中", "有意识地做出……", "与……保持相关性"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0006", "subj": "英语", "type": "choice", "q": "「make a difference」（短语）的意思是：", "opts": ["产生影响；起作用", "处罚；罚球；点球", "有意识地做出……", "康复；改造；复兴"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0007", "subj": "英语", "type": "choice", "q": "「make a false impression」（短语）的意思是：", "opts": ["为自己说句话", "透支；透支额", "逼自己更努力", "给人错误印象"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0008", "subj": "英语", "type": "choice", "q": "「make a far-reaching impact」（短语）的意思是：", "opts": ["以……为目的", "产生深远影响", "生效；起作用", "自尊；自尊心"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0009", "subj": "英语", "type": "choice", "q": "「make a sale」（短语）的意思是：", "opts": ["在……之间切换", "带着干净的……", "成交；卖出一件", "闲置；无所事事"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0010", "subj": "英语", "type": "choice", "q": "「make broad use of」（短语）的意思是：", "opts": ["步行可达", "广泛使用", "另一方面", "取得突破"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0011", "subj": "英语", "type": "choice", "q": "「make cutting tools from」（短语）的意思是：", "opts": ["多才多艺；多功能性", "悖论；自相矛盾的事", "用……制作切削工具", "先驱（vt.）开创"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0012", "subj": "英语", "type": "choice", "q": "「make frequent use of」（短语）的意思是：", "opts": ["接受审查", "经常使用", "坚持下去", "细微差别"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0013", "subj": "英语", "type": "choice", "q": "「make it difficult to」（短语）的意思是：", "opts": ["使……变得困难", "带着干净的……", "人格；做人资格", "主持人；仲裁者"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0014", "subj": "英语", "type": "choice", "q": "「make one's living」（短语）的意思是：", "opts": ["弥补", "谋生", "分子", "选择"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0015", "subj": "英语", "type": "choice", "q": "「make up one's mind」（短语）的意思是：", "opts": ["下定决心", "引发争议", "寻求批准", "机械化的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0016", "subj": "英语", "type": "choice", "q": "「make the lives of」（短语）的意思是：", "opts": ["潜水器（adj.）可潜水的", "v. 共鸣，共振；产生联想", "修剪；削减（adj.）整齐的", "使……的生活（变好／变难）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0017", "subj": "英语", "type": "choice", "q": "「make up for」（短语）的意思是：", "opts": ["寄信", "阳光", "弥补", "麻雀"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0018", "subj": "英语", "type": "choice", "q": "「malaria」（n.）的意思是：", "opts": ["分子", "谋生", "砸开", "疟疾"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0019", "subj": "英语", "type": "choice", "q": "「marble」（n.）的意思是：", "opts": ["把胜利分开看", "大理石；弹珠", "拖延；拖延症", "预订一个房间"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0020", "subj": "英语", "type": "choice", "q": "「marvel」（n.）的意思是：", "opts": ["宁愿做 A 而不做 B（to 是介词）", "民意调查；投票（vt.）对……进行调查", "高估；反义 underestimate", "奇迹（vi.）惊叹；marvel at"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0021", "subj": "英语", "type": "choice", "q": "「mask a problem」（短语）的意思是：", "opts": ["噩梦般的", "广泛使用", "掩盖问题", "重新开始"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0022", "subj": "英语", "type": "choice", "q": "「masterpiece」（n.）的意思是：", "opts": ["有目的的；有意义的", "有利可图的；有益的", "收入；税收；营业额", "n. 杰作、代表作"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0023", "subj": "英语", "type": "choice", "q": "「match human performance」（短语）的意思是：", "opts": ["把 A 定位成 B", "达到人类的表现水平", "用……制作切削工具", "可再生的；可续期的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0024", "subj": "英语", "type": "choice", "q": "「materialize」（vi.）的意思是：", "opts": ["实现；具体化；突然出现", "预选赛；资格赛；限定词", "使……陷入；把……插入", "投入；猛冲进；突然陷入"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0025", "subj": "英语", "type": "choice", "q": "「mean no disrespect」（短语）的意思是：", "opts": ["预订一个房间", "心理与社会的", "没有不敬之意", "生效；起作用"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0026", "subj": "英语", "type": "choice", "q": "「measurable」（adj.）的意思是：", "opts": ["船舰；容器；血管", "可测量的；显著的", "容忍；忍受；耐受", "n. 野火；山火"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0027", "subj": "英语", "type": "choice", "q": "「mechanical」（adj.）的意思是：", "opts": ["……的来回往复", "凭着良好的……", "通过阅读去发现", "机械的；呆板的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0028", "subj": "英语", "type": "choice", "q": "「mechanism」（n.）的意思是：", "opts": ["逐步解决；熬过", "特异性；明确性", "机制；机械装置", "加糖的；甜化的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0029", "subj": "英语", "type": "choice", "q": "「mechanized」（adj.）的意思是：", "opts": ["机械化的", "中世纪的", "高度评价", "引发争议"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0030", "subj": "英语", "type": "choice", "q": "「medieval」（adj.）的意思是：", "opts": ["带来风险", "中世纪的", "过去几年", "再次出发"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0031", "subj": "英语", "type": "choice", "q": "「meet the criteria」（短语）的意思是：", "opts": ["总结；概括；英式 summarise", "v. 维持（原判），维护；支持，赞成", "捷径；take a shortcut", "符合标准（criteria 是复数）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0032", "subj": "英语", "type": "choice", "q": "「mercury」（n.）的意思是：", "opts": ["一对一关注", "水银；水星", "在……之前", "不可否认的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0033", "subj": "英语", "type": "choice", "q": "「merge」（v.）的意思是：", "opts": ["助记法；记忆术（adj.）助记的", "v. 磨快、削尖；使敏锐、加剧", "合并；融合；merge into", "phr. 捡起；学会；接人；加速"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0034", "subj": "英语", "type": "choice", "q": "「metabolism」（n.）的意思是：", "opts": ["高度评价", "中世纪的", "管弦乐队", "新陈代谢"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0035", "subj": "英语", "type": "choice", "q": "「methodology」（n.）的意思是：", "opts": ["v. 忽视；俯瞰", "就在某人眼皮底下", "方法论；研究方法", "被宠坏的；变质的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0036", "subj": "英语", "type": "choice", "q": "「meticulous」（adj.）的意思是：", "opts": ["把 A 误认为 B", "一丝不苟的；细致的", "……的最后一道防线", "为人父母；父母身份"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0037", "subj": "英语", "type": "choice", "q": "「microbial」（adj.）的意思是：", "opts": ["带来风险", "话虽如此", "微生物的", "被忽视的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0038", "subj": "英语", "type": "choice", "q": "「millionaire」（n.）的意思是：", "opts": ["坚持下去", "百万富翁", "噩梦般的", "一套规则"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0039", "subj": "英语", "type": "choice", "q": "「mindful」（adj.）的意思是：", "opts": ["传票；召唤（复数 summonses）", "监督；疏忽（两个意思相反，看语境）", "留心的；正念的；mindful of", "phr. 占据（时间、空间）；开始从事"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0040", "subj": "英语", "type": "choice", "q": "「mindfulness」（n.）的意思是：", "opts": ["把闹钟定在", "水银；水星", "通知；通告", "正念；留心"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0041", "subj": "英语", "type": "choice", "q": "「minimally」（adv.）的意思是：", "opts": ["提出（建议、观点）", "最低限度地；极少地", "把某物视为理所当然", "达到人类的表现水平"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0042", "subj": "英语", "type": "choice", "q": "「minimize disruptions」（短语）的意思是：", "opts": ["把干扰降到最低", "单调的；乏味的", "给某人的印象是", "定位；位置安排"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0043", "subj": "英语", "type": "choice", "q": "「miss out on」（短语）的意思是：", "opts": ["处理电子垃圾", "错过（机会）", "尤其；显著地", "吸收；沉浸于"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0044", "subj": "英语", "type": "choice", "q": "「mission」（n.）的意思是：", "opts": ["adj. 压倒性的、势不可挡的；令人不知所措的", "在……上成功；succeed in doing", "不断增加的；mounting evidence", "n. 任务、使命；代表团；v. 派往、执行任务"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0045", "subj": "英语", "type": "choice", "q": "「mistake A for B」（短语）的意思是：", "opts": ["一丝不苟的；细致的", "把 A 误认为 B", "客套话；礼节性的话", "为人父母；父母身份"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0046", "subj": "英语", "type": "choice", "q": "「mistaken identity」（短语）的意思是：", "opts": ["把 A 评为 B", "在某事上培训某人", "被宠坏的；变质的", "认错人；身份误认"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0047", "subj": "英语", "type": "choice", "q": "「mnemonic」（n.）的意思是：", "opts": ["phr. 捡起；学会；接人；加速", "助记法；记忆术（adj.）助记的", "踩踏；践踏；trample on", "绿洲；避难处（复数 oases）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0048", "subj": "英语", "type": "choice", "q": "「mobility」（n.）的意思是：", "opts": ["从……角度看问题", "船舰；容器；血管", "被宠坏的；变质的", "流动性；移动能力"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0049", "subj": "英语", "type": "choice", "q": "「moderate」（adj.）的意思是：", "opts": ["折磨；酷刑（vt.）折磨", "适度的；温和的（v.）缓和", "纺织品（adj.）纺织的", "冒险事业；企业（v.）冒险"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0050", "subj": "英语", "type": "choice", "q": "「moderation」（n.）的意思是：", "opts": ["adj. 原始的、远古的；简陋的；n. 原始人", "不断增加的；mounting evidence", "适度；节制；in moderation 适度地", "自卫；in self-defense 出于自卫"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0051", "subj": "英语", "type": "choice", "q": "「moderator」（n.）的意思是：", "opts": ["修改某人的……", "主持人；仲裁者", "把标准定得很低", "协调一致地运作"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0052", "subj": "英语", "type": "choice", "q": "「modify」（vt.）的意思是：", "opts": ["修改；调整；修饰", "……的衰落／倒塌", "克制做……的冲动", "喧闹的；难管束的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0053", "subj": "英语", "type": "choice", "q": "「molecule」（n.）的意思是：", "opts": ["选择", "海啸", "难怪", "分子"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0054", "subj": "英语", "type": "choice", "q": "「momentum」（n.）的意思是：", "opts": ["势头；动量；gain momentum 势头增强", "易受影响的；易感的；susceptible to", "兴旺；茁壮成长；thrive on 因……兴旺", "跑得比……快；超过（outran-outrun）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0055", "subj": "英语", "type": "choice", "q": "「monitor」（vt.）的意思是：", "opts": ["谈判；协商；negotiate with", "phr. 仅仅、不过（强调数量少）；不超过", "按需定制；made to order 定做", "v. 监控；监测；追踪 n. 监视器；班长"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0056", "subj": "英语", "type": "choice", "q": "「monotonous」（adj.）的意思是：", "opts": ["单调的；乏味的", "微妙的；细微的", "人格；做人资格", "提供依据／理由"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0057", "subj": "英语", "type": "choice", "q": "「more than just」（短语）的意思是：", "opts": ["预防性的", "不仅仅是", "下定决心", "不现实的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0058", "subj": "英语", "type": "choice", "q": "「mosaic」（n.）的意思是：", "opts": ["马赛克；镶嵌画；拼合物", "优先处理；按重要性排序", "n. 个性；性格；名人", "n. 遗迹、遗物、文物"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0059", "subj": "英语", "type": "choice", "q": "「motivate」（vt.）的意思是：", "opts": ["n. 任务、使命；代表团；v. 派往、执行任务", "接待；前台；反响；reception desk", "激励；激发；motivate sb to do", "不断增加的；mounting evidence"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0060", "subj": "英语", "type": "choice", "q": "「mounting」（adj.）的意思是：", "opts": ["不断增加的；mounting evidence", "监督；管理；under supervision", "接待；前台；反响；reception desk", "兴旺；茁壮成长；thrive on 因……兴旺"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0061", "subj": "英语", "type": "choice", "q": "「mourn」（v.）的意思是：", "opts": ["adj. 乐观的，乐观主义的", "哀悼；mourn for sb", "adj. 值得的、值得花时间的", "在……上大手笔花钱（英式口语）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0062", "subj": "英语", "type": "choice", "q": "「move from ... to ...」（短语）的意思是：", "opts": ["从……转到……", "表面的；肤浅的", "使某人极度紧张", "展开；逐渐显露"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0063", "subj": "英语", "type": "choice", "q": "「move on」（短语）的意思是：", "opts": ["推翻；撤销；翻倒", "继续前行；换话题", "存钱；把钱留出来", "同时处理多项任务"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0064", "subj": "英语", "type": "choice", "q": "「move out」（短语）的意思是：", "opts": ["搬出去", "社会的", "激增到", "零售商"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0065", "subj": "英语", "type": "choice", "q": "「multiply」（v.）的意思是：", "opts": ["没有通往……的捷径", "乘；成倍增加；繁殖", "……的最后一道防线", "提出（建议、观点）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0066", "subj": "英语", "type": "choice", "q": "「multitask」（vi.）的意思是：", "opts": ["同时处理多项任务", "偶尔；罕见情况下", "在发展中国家发生", "从……角度看问题"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0067", "subj": "英语", "type": "choice", "q": "「myth」（n.）的意思是：", "opts": ["表面的；肤浅的", "受访者；回答者", "神话；错误观念", "感官的；感觉的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0068", "subj": "英语", "type": "choice", "q": "「naive」（adj.）的意思是：", "opts": ["天真的；幼稚的", "在……之间切换", "受访者；回答者", "使……变得困难"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0069", "subj": "英语", "type": "choice", "q": "「narrative」（n.）的意思是：", "opts": ["登记；注册；显示（n.）登记簿", "叙述；故事（adj.）叙事的", "adj. 乐观的，乐观主义的", "纯素食者（adj.）纯素的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0070", "subj": "英语", "type": "choice", "q": "「navigate」（v.）的意思是：", "opts": ["导航；驾驭；应对", "保护某人免受……", "……的衰落／倒塌", "可行的；能存活的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0071", "subj": "英语", "type": "choice", "q": "「neglected」（adj.）的意思是：", "opts": ["不现实的", "火山学家", "噩梦般的", "被忽视的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0072", "subj": "英语", "type": "choice", "q": "「negotiate」（v.）的意思是：", "opts": ["谈判；协商；negotiate with", "v. 挣扎；努力；奋斗 n. 斗争；努力", "使形象化；想象；英式 visualise", "证明；遗嘱；a testament to"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0073", "subj": "英语", "type": "choice", "q": "「neuroplasticity」（n.）的意思是：", "opts": ["微粒；粒子", "为某人送行", "肥胖（症）", "神经可塑性"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0074", "subj": "英语", "type": "choice", "q": "「neuroscience」（n.）的意思是：", "opts": ["神经科学", "引发回复", "费力去做", "管弦乐队"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0075", "subj": "英语", "type": "choice", "q": "「neurotic」（adj.）的意思是：", "opts": ["v. 反对；对抗", "保护某人免受……", "容忍；忍受；耐受", "神经质的；焦虑的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0076", "subj": "英语", "type": "choice", "q": "「next to none」（短语）的意思是：", "opts": ["几乎没有；极少", "展开；逐渐显露", "提供依据／理由", "表面的；肤浅的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0077", "subj": "英语", "type": "choice", "q": "「nightmarish」（adj.）的意思是：", "opts": ["坐着不动", "噩梦般的", "过度自信", "百万富翁"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0078", "subj": "英语", "type": "choice", "q": "「no more than」（短语）的意思是：", "opts": ["phr. 仅仅、不过（强调数量少）；不超过", "悲观的；pessimistic about", "n. 福利、福祉、安康；社会福利（救济）", "抢劫；armed robbery 持械抢劫"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0079", "subj": "英语", "type": "choice", "q": "「no shortcut to」（短语）的意思是：", "opts": ["透过某个视角看事物", "可再生的；可续期的", "一丝不苟的；细致的", "没有通往……的捷径"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0080", "subj": "英语", "type": "choice", "q": "「no wonder that」（短语）的意思是：", "opts": ["难怪", "家禽", "砸开", "分子"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0081", "subj": "英语", "type": "choice", "q": "「normalize」（vt.）的意思是：", "opts": ["土壤（vt.）弄脏", "琐碎的；微不足道的", "提高意识；唤起关注", "使正常化；使常态化"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0082", "subj": "英语", "type": "choice", "q": "「nostalgia」（n.）的意思是：", "opts": ["怀旧；乡愁", "在……发生", "减速；放缓", "把技能用于"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0083", "subj": "英语", "type": "choice", "q": "「not be overstated」（短语）的意思是：", "opts": ["比例；部分；in proportion to 与……成比例", "n. 统计资料；统计学；statistical adj. 统计的", "再怎么强调也不为过（cannot be overstated）", "跳出框框地；think out of the box 创新思考"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0084", "subj": "英语", "type": "choice", "q": "「notably」（adv.）的意思是：", "opts": ["尤其；显著地", "稳定；稳定性", "预订一个房间", "把某物分类到"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0085", "subj": "英语", "type": "choice", "q": "「noticeably」（adv.）的意思是：", "opts": ["谨慎地", "明显地", "半导体", "走捷径"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0086", "subj": "英语", "type": "choice", "q": "「notification」（n.）的意思是：", "opts": ["通知；通告", "把闹钟定在", "反思；回想", "依赖；依靠"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0087", "subj": "英语", "type": "choice", "q": "「novelty」（n.）的意思是：", "opts": ["凭着良好的……", "新奇；新颖事物", "把某事考虑进去", "单调的；乏味的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0088", "subj": "英语", "type": "choice", "q": "「nuance」（n.）的意思是：", "opts": ["细微差别", "作为警示", "引发回复", "取得突破"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0089", "subj": "英语", "type": "choice", "q": "「nutrient」（n.）的意思是：", "opts": ["更好的；优越的（n.）上级；superior to", "方向；定位；迎新；sexual orientation", "n. 营养物、养分（n. nutrition 营养）", "n. 同情；慰问；sympathise v. 同情"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0090", "subj": "英语", "type": "choice", "q": "「oasis」（n.）的意思是：", "opts": ["绿洲；避难处（复数 oases）", "行人（adj.）平庸的；步行的", "phr. 捡起；学会；接人；加速", "合并；融合；merge into"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0091", "subj": "英语", "type": "choice", "q": "「obedience」（n.）的意思是：", "opts": ["退休；in retirement 退休后", "v. 监控；监测；追踪 n. 监视器；班长", "adj. 永恒的；永不过时的；无时间限制的", "服从；顺从；in obedience to"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0092", "subj": "英语", "type": "choice", "q": "「obesity」（n.）的意思是：", "opts": ["肥胖（症）", "源于；来自", "凝视；窥视", "在……发生"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0093", "subj": "英语", "type": "choice", "q": "「obligation」（n.）的意思是：", "opts": ["切题；中肯；to the point of 到了……的程度", "n. 一连串；连续；successive adj. 连续的", "义务；责任；have an obligation to do", "偏见（vt.）使有偏见；prejudice against"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0094", "subj": "英语", "type": "choice", "q": "「observation」（n.）的意思是：", "opts": ["n. 观察、观察力；评论；observe v. 观察", "彻底改造；重新发明；reinvent oneself", "更好的；优越的（n.）上级；superior to", "方向；定位；迎新；sexual orientation"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0095", "subj": "英语", "type": "choice", "q": "「obsession」（n.）的意思是：", "opts": ["使形象化；想象；英式 visualise", "证明；遗嘱；a testament to", "谈判；协商；negotiate with", "痴迷；困扰；obsession with"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0096", "subj": "英语", "type": "choice", "q": "「obsessive」（adj.）的意思是：", "opts": ["强迫性的；过分在意的", "回应；对……做出反应", "贫困的；社会地位低的", "n. 衣柜；全部服装"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0097", "subj": "英语", "type": "choice", "q": "「obstacle」（n.）的意思是：", "opts": ["对……做出反应；react against 反对", "n. 障碍、阻碍；obstacle to …的障碍", "n. 悲剧；惨事、灾难（反义 comedy 喜剧）", "v. 说服、劝服；persuasion n. 说服"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0098", "subj": "英语", "type": "choice", "q": "「occupant」（n.）的意思是：", "opts": ["居住者；占用者", "神话；错误观念", "带着干净的……", "分辨这两种类型"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0099", "subj": "英语", "type": "choice", "q": "「offender」（n.）的意思是：", "opts": ["没有不敬之意", "违法者；罪犯", "看时间；认表", "生效；起作用"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0100", "subj": "英语", "type": "choice", "q": "「offer sth at a discount」（短语）的意思是：", "opts": ["打折出售某物", "接受严格检查", "自尊；自尊心", "没有不敬之意"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0101", "subj": "英语", "type": "choice", "q": "「offer to do」（短语）的意思是：", "opts": ["痛苦；苦难", "源于；来自", "正念；留心", "主动提出做"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0102", "subj": "英语", "type": "choice", "q": "「on average」（短语）的意思是：", "opts": ["区分……之间的差别", "phr. 平均而言", "使正常化；使常态化", "在……上带头；主导"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0103", "subj": "英语", "type": "choice", "q": "「on one's own」（短语）的意思是：", "opts": ["心理与社会的", "积极性；乐观", "独自；靠自己", "在过去二十年"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0104", "subj": "英语", "type": "choice", "q": "「on pain of death」（短语）的意思是：", "opts": ["透过某个视角看事物", "违者处死；以死相逼", "把 A 定位成 B", "挑衅的；引发思考的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0105", "subj": "英语", "type": "choice", "q": "「on rare occasions」（短语）的意思是：", "opts": ["继续前行；换话题", "处罚；罚球；点球", "偶尔；罕见情况下", "同时处理多项任务"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0106", "subj": "英语", "type": "choice", "q": "「on the basis of」（短语）的意思是：", "opts": ["神经可塑性", "促使某人做", "健康；养生", "根据；基于"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0107", "subj": "英语", "type": "choice", "q": "「on the other hand」（短语）的意思是：", "opts": ["另一方面", "再次出发", "坚持下去", "走进教室"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0108", "subj": "英语", "type": "choice", "q": "「on vacation」（短语）的意思是：", "opts": ["简言之", "在度假", "社会的", "旅游业"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0109", "subj": "英语", "type": "choice", "q": "「one in 135 chance」（短语）的意思是：", "opts": ["135 分之一的可能性", "强健的；稳健的；坚固的", "考虑到；把……纳入考虑", "预选赛；资格赛；限定词"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0110", "subj": "英语", "type": "choice", "q": "「one-on-one attention」（短语）的意思是：", "opts": ["促使某人做", "微粒；粒子", "依赖；依靠", "一对一关注"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0111", "subj": "英语", "type": "choice", "q": "「one-size-fits-all」（adj.）的意思是：", "opts": ["一刀切的；通用的", "推翻；撤销；翻倒", "继续前行；换话题", "被宠坏的；变质的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0112", "subj": "英语", "type": "choice", "q": "「opinionated」（adj.）的意思是：", "opts": ["拉远镜头；从宏观上看", "领养老金者；退休人员", "甜味剂；好处（诱饵）", "固执己见的；有主见的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0113", "subj": "英语", "type": "choice", "q": "「oppose」（vt.）的意思是：", "opts": ["认错人；身份误认", "康复；改造；复兴", "v. 反对；对抗", "n. 野火；山火"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0114", "subj": "英语", "type": "choice", "q": "「opt for」（短语）的意思是：", "opts": ["难怪", "麻雀", "谋生", "选择"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0115", "subj": "英语", "type": "choice", "q": "「optimistic」（adj.）的意思是：", "opts": ["n. 敏感性；灵敏度；敏感度", "海绵（v.）用海绵擦；揩油", "adj. 乐观的，乐观主义的", "v. 管理、控制；调节，调整"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0116", "subj": "英语", "type": "choice", "q": "「orchestra」（n.）的意思是：", "opts": ["管弦乐队", "细微差别", "心理学家", "话虽如此"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0117", "subj": "英语", "type": "choice", "q": "「orientation」（n.）的意思是：", "opts": ["偏好；偏爱；have a preference for", "克制；限制；without restraint 无节制地", "adj. 未被注意的；go unnoticed 未被注意", "方向；定位；迎新；sexual orientation"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0118", "subj": "英语", "type": "choice", "q": "「out of favour」（短语）的意思是：", "opts": ["失宠；不受欢迎", "真诚的；诚挚的", "单调的；乏味的", "居住者；占用者"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0119", "subj": "英语", "type": "choice", "q": "「out of the box」（短语）的意思是：", "opts": ["偏见（vt.）使有偏见；prejudice against", "跳出框框地；think out of the box 创新思考", "大步；进展（v.）大步走；make strides 取得进展", "义务；责任；have an obligation to do"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0120", "subj": "英语", "type": "choice", "q": "「out of the question」（短语）的意思是：", "opts": ["n. 坚持不懈、执着；持续存在（v. persist 坚持）", "切线；离题；go off on a tangent 突然离题", "n. 统计资料；统计学；statistical adj. 统计的", "不可能；办不到（与 out of question 意思相反）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0121", "subj": "英语", "type": "choice", "q": "「outcome」（n.）的意思是：", "opts": ["不可预测性", "减速；放缓", "结果；结局", "怀旧；乡愁"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0122", "subj": "英语", "type": "choice", "q": "「outrun」（vt.）的意思是：", "opts": ["对……做出反应；react against 反对", "不断增加的；mounting evidence", "开始（且持续）；set in motion 启动", "跑得比……快；超过（outran-outrun）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0123", "subj": "英语", "type": "choice", "q": "「outsmart」（vt.）的意思是：", "opts": ["符合某人的最大利益", "先驱（vt.）开创", "智胜；比……更聪明", "违者处死；以死相逼"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0124", "subj": "英语", "type": "choice", "q": "「over the course of」（短语）的意思是：", "opts": ["与……保持相关性", "过渡的；过渡期的", "源于；由……造成", "在……期间；经过"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0125", "subj": "英语", "type": "choice", "q": "「over the last twenty years」（短语）的意思是：", "opts": ["违法者；罪犯", "尤其；显著地", "在过去二十年", "把胜利分开看"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0126", "subj": "英语", "type": "choice", "q": "「over the past few years」（短语）的意思是：", "opts": ["过去几年", "中世纪的", "艰难地做", "接受预订"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0127", "subj": "英语", "type": "choice", "q": "「overconfidence」（n.）的意思是：", "opts": ["做好准备", "重新开始", "过度自信", "花费超过"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0128", "subj": "英语", "type": "choice", "q": "「overdraft」（n.）的意思是：", "opts": ["透支；透支额", "保持在正轨上", "逼自己更努力", "把某物分类到"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0129", "subj": "英语", "type": "choice", "q": "「overestimate」（vt.）的意思是：", "opts": ["证明；遗嘱；a testament to", "刺激；刺激物（复数 stimuli）", "民意调查；投票（vt.）对……进行调查", "高估；反义 underestimate"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0130", "subj": "英语", "type": "choice", "q": "「overlook」（vt.）的意思是：", "opts": ["v. 忽视；俯瞰", "推翻；撤销；翻倒", "坚持；遵守；粘住", "过早的；不成熟的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0131", "subj": "英语", "type": "choice", "q": "「overreach」（v.）的意思是：", "opts": ["对……做出反应；react against 反对", "资格；条件；a qualification for", "势头；动量；gain momentum 势头增强", "越权；过度扩张；overreach oneself"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0132", "subj": "英语", "type": "choice", "q": "「oversight」（n.）的意思是：", "opts": ["监督；疏忽（两个意思相反，看语境）", "助记法；记忆术（adj.）助记的", "规章；管制；regulations", "迈开腿走进（原表表述不全，按字面记）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0133", "subj": "英语", "type": "choice", "q": "「overstate」（vt.）的意思是：", "opts": ["不可能；办不到（与 out of question 意思相反）", "大步；进展（v.）大步走；make strides 取得进展", "夸大；cannot be overstated 怎么强调都不为过", "跳出框框地；think out of the box 创新思考"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0134", "subj": "英语", "type": "choice", "q": "「overturn」（vt.）的意思是：", "opts": ["推翻；撤销；翻倒", "在发展中国家发生", "同时处理多项任务", "谈到；就……而言"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0135", "subj": "英语", "type": "choice", "q": "「overwhelming」（adj.）的意思是：", "opts": ["兴旺；茁壮成长；thrive on 因……兴旺", "adj. 压倒性的、势不可挡的；令人不知所措的", "适度；节制；in moderation 适度地", "接待；前台；反响；reception desk"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0136", "subj": "英语", "type": "choice", "q": "「overwhelmingly」（adv.）的意思是：", "opts": ["回应；对……做出反应", "拉远镜头；从宏观上看", "万神殿；一群杰出人物", "绝大多数地；压倒性地"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0137", "subj": "英语", "type": "choice", "q": "「pantheon」（n.）的意思是：", "opts": ["不把它当回事；不用谢", "贫困的；社会地位低的", "万神殿；一群杰出人物", "固执己见的；有主见的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0138", "subj": "英语", "type": "choice", "q": "「paradox」（n.）的意思是：", "opts": ["白手起家的；自制的", "悖论；自相矛盾的事", "智胜；比……更聪明", "违者处死；以死相逼"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0139", "subj": "英语", "type": "choice", "q": "「paralyze」（vt.）的意思是：", "opts": ["接待；前台；反响；reception desk", "紧迫性；a sense of urgency", "v. 使瘫痪；paralysis n. 瘫痪", "phr. 仅仅、不过（强调数量少）；不超过"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0140", "subj": "英语", "type": "choice", "q": "「parenthood」（n.）的意思是：", "opts": ["为人父母；父母身份", "违者处死；以死相逼", "把 A 误认为 B", "垃圾；废话（英式）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0141", "subj": "英语", "type": "choice", "q": "「particle」（n.）的意思是：", "opts": ["健康；养生", "经过；路过", "起关键作用", "微粒；粒子"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0142", "subj": "英语", "type": "choice", "q": "「partnership」（n.）的意思是：", "opts": ["克制；限制；without restraint 无节制地", "合作关系；合伙企业；in partnership with", "阻止某事发生；prevent sb from doing", "大步；进展（v.）大步走；make strides 取得进展"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0143", "subj": "英语", "type": "choice", "q": "「pass by」（短语）的意思是：", "opts": ["经过；路过", "根据；基于", "超越；胜过", "介入；干预"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0144", "subj": "英语", "type": "choice", "q": "「patience」（n.）的意思是：", "opts": ["听起来真实；让人觉得可信", "adj. 自发的；自然的", "n. 耐心；忍耐力；毅力", "高达数百万；数量以百万计"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0145", "subj": "英语", "type": "choice", "q": "「pave the way for」（短语）的意思是：", "opts": ["为……铺平道路", "感官的；感觉的", "修改某人的……", "可见度；知名度"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0146", "subj": "英语", "type": "choice", "q": "「pay extra for」（短语）的意思是：", "opts": ["反复试验；试错", "为……额外付费", "性格上；气质上", "监管的；规章的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0147", "subj": "英语", "type": "choice", "q": "「pay off」（短语）的意思是：", "opts": ["把 A 看得比 B 重要", "听起来真实；让人觉得可信", "纺织品（adj.）纺织的", "还清；取得成功；得到回报"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0148", "subj": "英语", "type": "choice", "q": "「pay tribute to」（短语）的意思是：", "opts": ["说服；信念", "向……致敬", "反思；回想", "正念；留心"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0149", "subj": "英语", "type": "choice", "q": "「pedestrian」（n.）的意思是：", "opts": ["v. 磨快、削尖；使敏锐、加剧", "证词；见证；evidence", "预订；保留（n.）储备；保护区", "行人（adj.）平庸的；步行的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0150", "subj": "英语", "type": "choice", "q": "「peer into」（短语）的意思是：", "opts": ["拆开；拆解", "反思；回想", "凝视；窥视", "水银；水星"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0151", "subj": "英语", "type": "choice", "q": "「penalty」（n.）的意思是：", "opts": ["范围从……到……", "与……保持相关性", "船舰；容器；血管", "处罚；罚球；点球"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0152", "subj": "英语", "type": "choice", "q": "「pensioner」（n.）的意思是：", "opts": ["让听众做好……的准备", "领养老金者；退休人员", "贫困的；社会地位低的", "不把它当回事；不用谢"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0153", "subj": "英语", "type": "choice", "q": "「perceive」（vt.）的意思是：", "opts": ["v. 察觉、注意到；认为、看待；perception n. 知觉、看法", "adj. 可持续的、可维持的；sustainability n. 可持续性", "v. 拥有、具有；支配（n. possession 拥有、财产）", "phr. 提到、涉及；查阅；被称作（be referred to as）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0154", "subj": "英语", "type": "choice", "q": "「perception」（n.）的意思是：", "opts": ["克制；限制；without restraint 无节制地", "感知；看法；public perception 公众认知", "比例；部分；in proportion to 与……成比例", "推荐；建议；on sb's recommendation"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0155", "subj": "英语", "type": "choice", "q": "「perfunctory」（adj.）的意思是：", "opts": ["敷衍的；马虎的", "加糖的；甜化的", "没有……的迹象", "修改某人的……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0156", "subj": "英语", "type": "choice", "q": "「persist」（vi.）的意思是：", "opts": ["n. 学者；奖学金获得者；scholarship n. 奖学金、学问", "v. 坚持、执意（persist in）；持续存在（persistent adj. 坚持的；persistence n. 坚持）", "phr. 提到、涉及；查阅；被称作（be referred to as）", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0157", "subj": "英语", "type": "choice", "q": "「persistence」（n.）的意思是：", "opts": ["n. 坚持不懈、执着；持续存在（v. persist 坚持）", "偏见（vt.）使有偏见；prejudice against", "比例；部分；in proportion to 与……成比例", "再怎么强调也不为过（cannot be overstated）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0158", "subj": "英语", "type": "choice", "q": "「persona」（n.）的意思是：", "opts": ["v. 复制、再现、仿制；adj. 复制的", "痴迷；困扰；obsession with", "谈判；协商；negotiate with", "人格面具；形象（复数 personae）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0159", "subj": "英语", "type": "choice", "q": "「personality」（n.）的意思是：", "opts": ["登记表示兴趣；报名意向", "n. 个性；性格；名人", "潜艇（adj.）水下的", "实现；具体化；突然出现"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0160", "subj": "英语", "type": "choice", "q": "「personhood」（n.）的意思是：", "opts": ["把干扰降到最低", "引发广泛的……", "人格；做人资格", "成交；卖出一件"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0161", "subj": "英语", "type": "choice", "q": "「persuade」（vt.）的意思是：", "opts": ["更好的；优越的（n.）上级；superior to", "n. 同情；慰问；sympathise v. 同情", "势头；动量；gain momentum 势头增强", "v. 说服、劝服；persuasion n. 说服"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0162", "subj": "英语", "type": "choice", "q": "「persuasion」（n.）的意思是：", "opts": ["说服；信念", "主动提出做", "痛苦；苦难", "拆开；拆解"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0163", "subj": "英语", "type": "choice", "q": "「pessimistic」（adj.）的意思是：", "opts": ["v. 挣扎；努力；奋斗 n. 斗争；努力", "痴迷；困扰；obsession with", "phr. 仅仅、不过（强调数量少）；不超过", "悲观的；pessimistic about"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0164", "subj": "英语", "type": "choice", "q": "「philosophical」（adj.）的意思是：", "opts": ["分辨这两种类型", "剩余的；残留的", "哲学的；豁达的", "为……额外付费"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0165", "subj": "英语", "type": "choice", "q": "「pick up」（短语）的意思是：", "opts": ["主食；主要产品（adj.）主要的", "phr. 捡起；学会；接人；加速", "绿洲；避难处（复数 oases）", "phr. 使遭受，使经历；取决于"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0166", "subj": "英语", "type": "choice", "q": "「pioneer」（n.）的意思是：", "opts": ["用……制作切削工具", "有力的；精力充沛的", "先驱（vt.）开创", "做出反应并从中学习"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0167", "subj": "英语", "type": "choice", "q": "「place a great emphasis on」（短语）的意思是：", "opts": ["非常重视……", "字幕；副标题", "共同努力清理", "打折出售某物"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0168", "subj": "英语", "type": "choice", "q": "「place in developing countries」（短语）的意思是：", "opts": ["容忍；忍受；耐受", "反映全球性的……", "在发展中国家发生", "揭开；发现；揭露"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0169", "subj": "英语", "type": "choice", "q": "「play a crucial role」（短语）的意思是：", "opts": ["起关键作用", "结果；结局", "把技能用于", "磨损；损耗"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0170", "subj": "英语", "type": "choice", "q": "「play a crucial role in」（短语）的意思是：", "opts": ["提高意识；唤起关注", "把 A 误认为 B", "在……中起关键作用", "挑衅的；引发思考的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0171", "subj": "英语", "type": "choice", "q": "「play a significant role」（短语）的意思是：", "opts": ["为某人送行", "体重不足的", "条约；协定", "起重要作用"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0172", "subj": "英语", "type": "choice", "q": "「pleasantry」（n.）的意思是：", "opts": ["把某物视为理所当然", "客套话；礼节性的话", "n. 杰作、代表作", "巨大；重要性；震级"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0173", "subj": "英语", "type": "choice", "q": "「plunge ... into」（短语）的意思是：", "opts": ["而不是（连接平行成分）", "潜艇（adj.）水下的", "phr. 处于压力之下", "使……陷入；把……插入"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0174", "subj": "英语", "type": "choice", "q": "「plunge into」（短语）的意思是：", "opts": ["135 分之一的可能性", "投入；猛冲进；突然陷入", "努力做某事；难以做某事", "足智多谋的；善于应变的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0175", "subj": "英语", "type": "choice", "q": "「point to」（短语）的意思是：", "opts": ["为某人增光；使某人显得体面", "精炼的；优雅的；提炼过的", "phr. 指向；表明，暗示", "海绵（v.）用海绵擦；揩油"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0176", "subj": "英语", "type": "choice", "q": "「poke holes in」（短语）的意思是：", "opts": ["把某物转化为自己的……", "挑……的毛病；找出漏洞", "登记表示兴趣；报名意向", "强健的；稳健的；坚固的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0177", "subj": "英语", "type": "choice", "q": "「poll」（n.）的意思是：", "opts": ["phr. 发生、举行（不及物，无被动）", "大多数；the majority of", "民意调查；投票（vt.）对……进行调查", "使形象化；想象；英式 visualise"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0178", "subj": "英语", "type": "choice", "q": "「pop into one's head」（短语）的意思是：", "opts": ["障眼法；虚张声势", "突然出现在脑海中", "n. 野火；山火", "v. 限制；约束"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0179", "subj": "英语", "type": "choice", "q": "「pose dangers to」（短语）的意思是：", "opts": ["通过阅读去发现", "捕食者；掠夺者", "对……构成危险", "接受者；收件人"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0180", "subj": "英语", "type": "choice", "q": "「pose risks」（短语）的意思是：", "opts": ["带来风险", "经常使用", "下定决心", "火山学家"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0181", "subj": "英语", "type": "choice", "q": "「position A as B」（短语）的意思是：", "opts": ["可辨认的；认得出的", "尝试做（某项技能）", "把 A 定位成 B", "把某物视为理所当然"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0182", "subj": "英语", "type": "choice", "q": "「positioning」（n.）的意思是：", "opts": ["站在别人的……", "引发广泛的……", "微妙的；细微的", "定位；位置安排"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0183", "subj": "英语", "type": "choice", "q": "「positivity」（n.）的意思是：", "opts": ["积极性；乐观", "随……而变化", "把某物分类到", "练习自我……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0184", "subj": "英语", "type": "choice", "q": "「possess」（vt.）的意思是：", "opts": ["义务；责任；have an obligation to do", "切线；离题；go off on a tangent 突然离题", "再怎么强调也不为过（cannot be overstated）", "v. 拥有、具有；支配（n. possession 拥有、财产）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0185", "subj": "英语", "type": "choice", "q": "「poultry」（n.）的意思是：", "opts": ["家禽", "海啸", "选择", "湿地"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0186", "subj": "英语", "type": "choice", "q": "「practicable」（adj.）的意思是：", "opts": ["喧闹的；难管束的", "v. 反对；对抗", "反映全球性的……", "可行的；行得通的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0187", "subj": "英语", "type": "choice", "q": "「practice self-compassion」（短语）的意思是：", "opts": ["看时间；认表", "练习自我……", "接受严格检查", "把胜利分开看"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0188", "subj": "英语", "type": "choice", "q": "「predator」（n.）的意思是：", "opts": ["恢复到基线水平", "给某人的印象是", "主持人；仲裁者", "捕食者；掠夺者"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0189", "subj": "英语", "type": "choice", "q": "「prefer doing A to doing」（短语）的意思是：", "opts": ["光谱；范围；a spectrum of", "宁愿做 A 而不做 B（to 是介词）", "人格面具；形象（复数 personae）", "民意调查；投票（vt.）对……进行调查"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0190", "subj": "英语", "type": "choice", "q": "「preference」（n.）的意思是：", "opts": ["阻止某事发生；prevent sb from doing", "放弃；辞职；quit-quit-quit（过去式同形）", "彻底改造；重新发明；reinvent oneself", "偏好；偏爱；have a preference for"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0191", "subj": "英语", "type": "choice", "q": "「prejudice」（n.）的意思是：", "opts": ["克制；限制；without restraint 无节制地", "偏见（vt.）使有偏见；prejudice against", "义务；责任；have an obligation to do", "n. 一连串；连续；successive adj. 连续的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0192", "subj": "英语", "type": "choice", "q": "「premature」（adj.）的意思是：", "opts": ["n. 野火；山火", "可行的；能存活的", "为……提供新见解", "过早的；不成熟的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0193", "subj": "英语", "type": "choice", "q": "「prepare oneself」（短语）的意思是：", "opts": ["做好准备", "引发回复", "陷入麻烦", "另一方面"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0194", "subj": "英语", "type": "choice", "q": "「prepare the listeners to」（短语）的意思是：", "opts": ["倾向于；往往会；照顾", "回应；对……做出反应", "让听众做好……的准备", "phr. 导致；造成"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0195", "subj": "英语", "type": "choice", "q": "「preserve」（vt.）的意思是：", "opts": ["phr. 提到、涉及；查阅；被称作（be referred to as）", "v. 保护、保存；腌制；n. 保护区；preservation n. 保护", "v. 使改变、使变形、使转化（n. transformation 转变）", "n. 过渡、转变；transition from...to... 从…过渡到…"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0196", "subj": "英语", "type": "choice", "q": "「prevent sth from」（短语）的意思是：", "opts": ["切题；中肯；to the point of 到了……的程度", "保障措施（vt.）保护；safeguard against", "阻止某事发生；prevent sb from doing", "比例；部分；in proportion to 与……成比例"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0197", "subj": "英语", "type": "choice", "q": "「preventive」（adj.）的意思是：", "opts": ["保持健康", "花费超过", "不现实的", "预防性的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0198", "subj": "英语", "type": "choice", "q": "「primal」（adj.）的意思是：", "opts": ["贬低某人；放下", "有效性；正当性", "原始的；本能的", "为……铺平道路"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0199", "subj": "英语", "type": "choice", "q": "「primitive」（adj.）的意思是：", "opts": ["在……上成功；succeed in doing", "n. 任务、使命；代表团；v. 派往、执行任务", "adj. 压倒性的、势不可挡的；令人不知所措的", "adj. 原始的、远古的；简陋的；n. 原始人"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0200", "subj": "英语", "type": "choice", "q": "「prior to」（短语）的意思是：", "opts": ["在……之前", "主动提出做", "一对一关注", "凝视；窥视"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0201", "subj": "英语", "type": "choice", "q": "「prioritize」（vt.）的意思是：", "opts": ["135 分之一的可能性", "大量的；实质的；坚固的", "n. 特征、特点、品质", "优先处理；按重要性排序"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0202", "subj": "英语", "type": "choice", "q": "「proceed」（vi.）的意思是：", "opts": ["n. 坚持不懈、执着；持续存在（v. persist 坚持）", "继续进行；前进；proceed to do／with sth", "v. 揭示、透露；显示、露出；revelation n. 揭示", "切线；离题；go off on a tangent 突然离题"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0203", "subj": "英语", "type": "choice", "q": "「process e-waste」（短语）的意思是：", "opts": ["独自；靠自己", "把某物分类到", "违法者；罪犯", "处理电子垃圾"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0204", "subj": "英语", "type": "choice", "q": "「procrastination」（n.）的意思是：", "opts": ["违法者；罪犯", "错过（机会）", "拖延；拖延症", "把胜利分开看"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0205", "subj": "英语", "type": "choice", "q": "「proficiency」（n.）的意思是：", "opts": ["v. 复制、再现、仿制；adj. 复制的", "熟练；精通；proficiency in", "前景；可能性；job prospects", "痴迷；困扰；obsession with"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0206", "subj": "英语", "type": "choice", "q": "「profitable」（adj.）的意思是：", "opts": ["符合某人的最大利益", "乘；成倍增加；繁殖", "悖论；自相矛盾的事", "有利可图的；有益的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0207", "subj": "英语", "type": "choice", "q": "「projection」（n.）的意思是：", "opts": ["就在某人眼皮底下", "预测；投射；投影", "突然出现在脑海中", "过早的；不成熟的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0208", "subj": "英语", "type": "choice", "q": "「prompt sb to do」（短语）的意思是：", "opts": ["痛苦；苦难", "水银；水星", "经过；路过", "促使某人做"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0209", "subj": "英语", "type": "choice", "q": "「proportion」（n.）的意思是：", "opts": ["比例；部分；in proportion to 与……成比例", "切题；中肯；to the point of 到了……的程度", "继续进行；前进；proceed to do／with sth", "义务；责任；have an obligation to do"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0210", "subj": "英语", "type": "choice", "q": "「proposition」（n.）的意思是：", "opts": ["有意识地做出……", "导航；驾驭；应对", "提议；主张；命题", "领土；领域；地盘"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0211", "subj": "英语", "type": "choice", "q": "「prospect」（n.）的意思是：", "opts": ["前景；可能性；job prospects", "熟练；精通；proficiency in", "谈判；协商；negotiate with", "使形象化；想象；英式 visualise"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0212", "subj": "英语", "type": "choice", "q": "「protect sb from」（短语）的意思是：", "opts": ["预测；投射；投影", "推翻；撤销；翻倒", "保护某人免受……", "成绩单；文字记录"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0213", "subj": "英语", "type": "choice", "q": "「prototype」（n.）的意思是：", "opts": ["原型；样机", "肥胖（症）", "水银；水星", "走过；路过"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0214", "subj": "英语", "type": "choice", "q": "「provide the grounds」（短语）的意思是：", "opts": ["接受者；收件人", "提供依据／理由", "修改某人的……", "向……寻求支持"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0215", "subj": "英语", "type": "choice", "q": "「provincial」（adj.）的意思是：", "opts": ["省的；地方的；狭隘的", "不把它当回事；不用谢", "倾向于；往往会；照顾", "揭露；启示；意外发现"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0216", "subj": "英语", "type": "choice", "q": "「provocative」（adj.）的意思是：", "opts": ["垃圾；废话（英式）", "有目的的；有意义的", "挑衅的；引发思考的", "突破边界；挑战极限"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0217", "subj": "英语", "type": "choice", "q": "「psychologist」（n.）的意思是：", "opts": ["心理学家", "管弦乐队", "过度自信", "引发回复"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0218", "subj": "英语", "type": "choice", "q": "「psychosocial」（adj.）的意思是：", "opts": ["生效；起作用", "以……为目的", "把胜利分开看", "心理与社会的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0219", "subj": "英语", "type": "choice", "q": "「publisher」（n.）的意思是：", "opts": ["展开；逐渐显露", "出版商；出版者", "v. 重新定义", "哲学的；豁达的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0220", "subj": "英语", "type": "choice", "q": "「purposeful」（adj.）的意思是：", "opts": ["有目的的；有意义的", "n. 杰作、代表作", "在……中起关键作用", "为人父母；父母身份"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0221", "subj": "英语", "type": "choice", "q": "「push oneself harder」（短语）的意思是：", "opts": ["达成一个……", "把胜利分开看", "逼自己更努力", "给人错误印象"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0222", "subj": "英语", "type": "choice", "q": "「push the boundaries」（短语）的意思是：", "opts": ["突破边界；挑战极限", "门槛；阈值；临界点", "用坏；使疲惫；磨损", "可再生的；可续期的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0223", "subj": "英语", "type": "choice", "q": "「put forward」（短语）的意思是：", "opts": ["乘；成倍增加；繁殖", "焦躁不安的；好动的", "提出（建议、观点）", "提高意识；唤起关注"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0224", "subj": "英语", "type": "choice", "q": "「put in a good word for」（短语）的意思是：", "opts": ["为……说好话", "心理与社会的", "随……而变化", "非常重视……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0225", "subj": "英语", "type": "choice", "q": "「put one's skills to use」（短语）的意思是：", "opts": ["辅导；家教", "说服；信念", "把技能用于", "从小处着手"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0226", "subj": "英语", "type": "choice", "q": "「put out fires」（短语）的意思是：", "opts": ["使某人极度紧张", "逐步解决；熬过", "到了……的地步", "灭火；应急处理"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0227", "subj": "英语", "type": "choice", "q": "「put pressure on」（短语）的意思是：", "opts": ["逐步解决；熬过", "独自的；孤独的", "对……施加压力", "剩余的；残留的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0228", "subj": "英语", "type": "choice", "q": "「put sb down」（短语）的意思是：", "opts": ["贬低某人；放下", "使某人极度紧张", "提供依据／理由", "闲置；无所事事"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0229", "subj": "英语", "type": "choice", "q": "「put simply」（短语）的意思是：", "opts": ["雕塑家", "做测验", "简言之", "旅游业"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0230", "subj": "英语", "type": "choice", "q": "「qualification」（n.）的意思是：", "opts": ["易受影响的；易感的；susceptible to", "越权；过度扩张；overreach oneself", "开始（且持续）；set in motion 启动", "资格；条件；a qualification for"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0231", "subj": "英语", "type": "choice", "q": "「qualifier」（n.）的意思是：", "opts": ["预选赛；资格赛；限定词", "挑……的毛病；找出漏洞", "有益健康的；身心健全的", "努力做某事；难以做某事"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0232", "subj": "英语", "type": "choice", "q": "「quantitative」（adj.）的意思是：", "opts": ["不断增加的；mounting evidence", "按需定制；made to order 定做", "定量的；数量的；反义 qualitative", "激励；激发；motivate sb to do"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0233", "subj": "英语", "type": "choice", "q": "「quit」（v.）的意思是：", "opts": ["放弃；辞职；quit-quit-quit（过去式同形）", "n. 营养物、养分（n. nutrition 营养）", "造成损害；付出代价；take its toll on", "推荐；建议；on sb's recommendation"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0234", "subj": "英语", "type": "choice", "q": "「quiz」（n.）的意思是：", "opts": ["呼吸的；respiratory system", "定量的；数量的；反义 qualitative", "小测验（vt.）提问；take a quiz", "adj. 永恒的；永不过时的；无时间限制的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0235", "subj": "英语", "type": "choice", "q": "「raise awareness」（短语）的意思是：", "opts": ["提高意识；唤起关注", "透过某个视角看事物", "没有通往……的捷径", "用坏；使疲惫；磨损"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0236", "subj": "英语", "type": "choice", "q": "「raise the bar」（短语）的意思是：", "opts": ["陷入麻烦", "费力去做", "管弦乐队", "提高标准"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0237", "subj": "英语", "type": "choice", "q": "「raise the question of」（短语）的意思是：", "opts": ["引出……的问题", "使某人极度紧张", "哲学的；豁达的", "恢复到基线水平"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0238", "subj": "英语", "type": "choice", "q": "「raise the risk of」（短语）的意思是：", "opts": ["感官的；感觉的", "从一个座位换到", "捕食者；掠夺者", "提高……的风险"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0239", "subj": "英语", "type": "choice", "q": "「rambunctious」（adj.）的意思是：", "opts": ["喧闹的；难管束的", "同时处理多项任务", "把 A 评为 B", "虚拟的；实际上的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0240", "subj": "英语", "type": "choice", "q": "「randomly」（adv.）的意思是：", "opts": ["做测验", "简言之", "旅游业", "随机地"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0241", "subj": "英语", "type": "choice", "q": "「range from ... to ...」（短语）的意思是：", "opts": ["把 A 评为 B", "范围从……到……", "传送；传播；传染", "提议；主张；命题"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0242", "subj": "英语", "type": "choice", "q": "「rate A as B」（短语）的意思是：", "opts": ["变化；变异；变体", "继续前行；换话题", "提议；主张；命题", "把 A 评为 B"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0243", "subj": "英语", "type": "choice", "q": "「rather than」（短语）的意思是：", "opts": ["n. 奖励；v. 奖励", "而不是（连接平行成分）", "登记表示兴趣；报名意向", "强健的；稳健的；坚固的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0244", "subj": "英语", "type": "choice", "q": "「reach an agreement」（短语）的意思是：", "opts": ["以……为目的", "练习自我……", "打折出售某物", "达成一个……"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0245", "subj": "英语", "type": "choice", "q": "「reach into every part of our lives」（短语）的意思是：", "opts": ["n. 耐心；忍耐力；毅力", "渗透到我们生活的每个角落", "高达数百万；数量以百万计", "听起来真实；让人觉得可信"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0246", "subj": "英语", "type": "choice", "q": "「react to」（短语）的意思是：", "opts": ["开始（且持续）；set in motion 启动", "更好的；优越的（n.）上级；superior to", "对……做出反应；react against 反对", "n. 同情；慰问；sympathise v. 同情"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0247", "subj": "英语", "type": "choice", "q": "「read to discover」（短语）的意思是：", "opts": ["带着干净的……", "通过阅读去发现", "把某人送回学校", "逐步解决；熬过"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0248", "subj": "英语", "type": "choice", "q": "「reasoning」（n.）的意思是：", "opts": ["共同努力去", "肥胖（症）", "推理；论证", "扔掉；浪费"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0249", "subj": "英语", "type": "choice", "q": "「reception」（n.）的意思是：", "opts": ["在……上成功；succeed in doing", "adj. 原始的、远古的；简陋的；n. 原始人", "n. 任务、使命；代表团；v. 派往、执行任务", "接待；前台；反响；reception desk"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0250", "subj": "英语", "type": "choice", "q": "「recipient」（n.）的意思是：", "opts": ["站在别人的……", "对……构成危险", "接受者；收件人", "在校合唱团唱歌"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0251", "subj": "英语", "type": "choice", "q": "「recognizable」（adj.）的意思是：", "opts": ["先驱（vt.）开创", "可辨认的；认得出的", "做出反应并从中学习", "智胜；比……更聪明"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0252", "subj": "英语", "type": "choice", "q": "「recommendation」（n.）的意思是：", "opts": ["推荐；建议；on sb's recommendation", "n. 卫生；卫生设施；sanitary adj. 卫生的", "比例；部分；in proportion to 与……成比例", "感知；看法；public perception 公众认知"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0253", "subj": "英语", "type": "choice", "q": "「redefine」（vt.）的意思是：", "opts": ["为……铺平道路", "v. 重新定义", "使某人极度紧张", "主持人；仲裁者"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0254", "subj": "英语", "type": "choice", "q": "「refer to」（短语）的意思是：", "opts": ["v. 保护、保存；腌制；n. 保护区；preservation n. 保护", "n. 统计资料；统计学；statistical adj. 统计的", "phr. 提到、涉及；查阅；被称作（be referred to as）", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0255", "subj": "英语", "type": "choice", "q": "「refined」（adj.）的意思是：", "opts": ["adj. 自发的；自然的", "精炼的；优雅的；提炼过的", "听起来真实；让人觉得可信", "修改；修订；复习（英式）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0256", "subj": "英语", "type": "choice", "q": "「reflect」（v.）的意思是：", "opts": ["v. 反映、反射；反思、仔细考虑；reflection n. 反映、倒影", "phr. 提到、涉及；查阅；被称作（be referred to as）", "n. 统计资料；统计学；statistical adj. 统计的", "adj. 可持续的、可维持的；sustainability n. 可持续性"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0257", "subj": "英语", "type": "choice", "q": "「reflect a global」（短语）的意思是：", "opts": ["囤积（n.）储备", "反映全球性的……", "克制做……的冲动", "轻松地；轻而易举"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0258", "subj": "英语", "type": "choice", "q": "「reflect on」（短语）的意思是：", "opts": ["把谜题当作", "起重要作用", "怀旧；乡愁", "反思；回想"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0259", "subj": "英语", "type": "choice", "q": "「reflect well on sb」（短语）的意思是：", "opts": ["潜水器（adj.）可潜水的", "为某人增光；使某人显得体面", "精炼的；优雅的；提炼过的", "phr. 建立；设置；安排"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0260", "subj": "英语", "type": "choice", "q": "「refresher course」（短语）的意思是：", "opts": ["继续进行；前进；proceed to do／with sth", "大步；进展（v.）大步走；make strides 取得进展", "保障措施（vt.）保护；safeguard against", "进修课程；补习班；refresher 指帮助重温旧知的东西"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0261", "subj": "英语", "type": "choice", "q": "「register」（v.）的意思是：", "opts": ["登记；注册；显示（n.）登记簿", "在……上大手笔花钱（英式口语）", "v. 磨快、削尖；使敏锐、加剧", "adj. 值得的、值得花时间的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0262", "subj": "英语", "type": "choice", "q": "「register one's interest」（短语）的意思是：", "opts": ["有益健康的；身心健全的", "n./v. 营救、援救", "登记表示兴趣；报名意向", "而不是（连接平行成分）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0263", "subj": "英语", "type": "choice", "q": "「regulate」（vt.）的意思是：", "opts": ["adj. 乐观的，乐观主义的", "n. 敏感性；灵敏度；敏感度", "潜水器（adj.）可潜水的", "v. 管理、控制；调节，调整"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0264", "subj": "英语", "type": "choice", "q": "「regulation」（n.）的意思是：", "opts": ["phr. 使遭受，使经历；取决于", "合并；融合；merge into", "规章；管制；regulations", "踩踏；践踏；trample on"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0265", "subj": "英语", "type": "choice", "q": "「regulatory」（adj.）的意思是：", "opts": ["v. 重新定义", "监管的；规章的", "把某事考虑进去", "敷衍的；马虎的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0266", "subj": "英语", "type": "choice", "q": "「rehabilitation」（n.）的意思是：", "opts": ["源于；由……造成", "过早的；不成熟的", "康复；改造；复兴", "领土；领域；地盘"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0267", "subj": "英语", "type": "choice", "q": "「reinvent」（vt.）的意思是：", "opts": ["彻底改造；重新发明；reinvent oneself", "n. 营养物、养分（n. nutrition 营养）", "造成损害；付出代价；take its toll on", "方向；定位；迎新；sexual orientation"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0268", "subj": "英语", "type": "choice", "q": "「relic」（n.）的意思是：", "opts": ["难以想象的；不可接受的", "n. 个性；性格；名人", "n. 遗迹、遗物、文物", "n. 特征、特点、品质"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0269", "subj": "英语", "type": "choice", "q": "「relieve sb of」（短语）的意思是：", "opts": ["使某人免于；替某人拿", "改作他用；改造再利用", "倾向于；往往会；照顾", "回应；对……做出反应"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0270", "subj": "英语", "type": "choice", "q": "「reluctant」（adj.）的意思是：", "opts": ["不断增加的；mounting evidence", "不情愿的；be reluctant to do", "适度；节制；in moderation 适度地", "接待；前台；反响；reception desk"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0271", "subj": "英语", "type": "choice", "q": "「rely on」（短语）的意思是：", "opts": ["依赖；依靠", "通知；通告", "神经可塑性", "辅导；家教"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0272", "subj": "英语", "type": "choice", "q": "「remain to be seen」（短语）的意思是：", "opts": ["无人的；无人驾驶的", "尚待观察；有待分晓", "提出（建议、观点）", "区分……之间的差别"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0273", "subj": "英语", "type": "choice", "q": "「renewable」（adj.）的意思是：", "opts": ["突破边界；挑战极限", "达到人类的表现水平", "可再生的；可续期的", "最低限度地；极少地"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0274", "subj": "英语", "type": "choice", "q": "「replicate」（vt.）的意思是：", "opts": ["v. 复制、再现、仿制；adj. 复制的", "风景优美的；scenic spot 景点", "熟练；精通；proficiency in", "痴迷；困扰；obsession with"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0275", "subj": "英语", "type": "choice", "q": "「repurpose」（vt.）的意思是：", "opts": ["回应；对……做出反应", "phr. 导致；造成", "改作他用；改造再利用", "揭露；启示；意外发现"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0276", "subj": "英语", "type": "choice", "q": "「rescue」（n.）的意思是：", "opts": ["phr. 处于压力之下", "无法探测的；察觉不到的", "n. 个性；性格；名人", "n./v. 营救、援救"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0277", "subj": "英语", "type": "choice", "q": "「reserve」（vt.）的意思是：", "opts": ["……就到此为止；……也不过如此", "在……上大手笔花钱（英式口语）", "预订；保留（n.）储备；保护区", "phr. 捡起；学会；接人；加速"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0278", "subj": "英语", "type": "choice", "q": "「reserve a room」（短语）的意思是：", "opts": ["共同努力清理", "预订一个房间", "没有不敬之意", "吸收；沉浸于"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0279", "subj": "英语", "type": "choice", "q": "「residual」（adj.）的意思是：", "opts": ["分辨这两种类型", "使……变得困难", "剩余的；残留的", "站在别人的……"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0280", "subj": "英语", "type": "choice", "q": "「resilience」（n.）的意思是：", "opts": ["大理石；弹珠", "韧性；恢复力", "积极性；乐观", "非常重视……"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0281", "subj": "英语", "type": "choice", "q": "「resist the pressure」（短语）的意思是：", "opts": ["抵制压力", "火山学家", "不现实的", "话虽如此"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0282", "subj": "英语", "type": "choice", "q": "「resist the urge to」（短语）的意思是：", "opts": ["范围从……到……", "克制做……的冲动", "有意识地做出……", "在发展中国家发生"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0283", "subj": "英语", "type": "choice", "q": "「resistant」（adj.）的意思是：", "opts": ["抵抗的；抗……的；resistant to", "小测验（vt.）提问；take a quiz", "服从；顺从；in obedience to", "v. 复制、再现、仿制；adj. 复制的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0284", "subj": "英语", "type": "choice", "q": "「resonate」（vi.）的意思是：", "opts": ["修改；修订；复习（英式）", "v. 共鸣，共振；产生联想", "潜水器（adj.）可潜水的", "纺织品（adj.）纺织的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0285", "subj": "英语", "type": "choice", "q": "「resourceful」（adj.）的意思是：", "opts": ["投入；猛冲进；突然陷入", "135 分之一的可能性", "足智多谋的；善于应变的", "n. 奖励；v. 奖励"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0286", "subj": "英语", "type": "choice", "q": "「respiratory」（adj.）的意思是：", "opts": ["n. 挫折、倒退；set back 推迟、阻碍", "呼吸的；respiratory system", "监督；管理；under supervision", "v. 使瘫痪；paralysis n. 瘫痪"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0287", "subj": "英语", "type": "choice", "q": "「respond and learn from」（短语）的意思是：", "opts": ["做出反应并从中学习", "垃圾；废话（英式）", "……的最后一道防线", "尝试做（某项技能）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0288", "subj": "英语", "type": "choice", "q": "「respond to」（短语）的意思是：", "opts": ["揭露；启示；意外发现", "拉远镜头；从宏观上看", "固执己见的；有主见的", "回应；对……做出反应"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0289", "subj": "英语", "type": "choice", "q": "「respondent」（n.）的意思是：", "opts": ["受访者；回答者", "主持人；仲裁者", "展开；逐渐显露", "人格；做人资格"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0290", "subj": "英语", "type": "choice", "q": "「restless」（adj.）的意思是：", "opts": ["琐碎的；微不足道的", "没有通往……的捷径", "可再生的；可续期的", "焦躁不安的；好动的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0291", "subj": "英语", "type": "choice", "q": "「restoration」（n.）的意思是：", "opts": ["修复；恢复；重建", "坚定的；不动摇的", "可行的；行得通的", "源于；由……造成"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0292", "subj": "英语", "type": "choice", "q": "「restore」（vt.）的意思是：", "opts": ["放弃；辞职；quit-quit-quit（过去式同形）", "v. 修复；恢复；restoration n. 修复", "彻底改造；重新发明；reinvent oneself", "转化为；导致；translate into 更常见"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0293", "subj": "英语", "type": "choice", "q": "「restraint」（n.）的意思是：", "opts": ["偏见（vt.）使有偏见；prejudice against", "偏好；偏爱；have a preference for", "阻止某事发生；prevent sb from doing", "克制；限制；without restraint 无节制地"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0294", "subj": "英语", "type": "choice", "q": "「restrict」（vt.）的意思是：", "opts": ["v. 限制；约束", "继续前行；换话题", "推翻；撤销；翻倒", "存钱；把钱留出来"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0295", "subj": "英语", "type": "choice", "q": "「result in」（短语）的意思是：", "opts": ["拉远镜头；从宏观上看", "领养老金者；退休人员", "phr. 导致；造成", "回应；对……做出反应"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0296", "subj": "英语", "type": "choice", "q": "「resurface」（vi.）的意思是：", "opts": ["n. 遗迹、遗物、文物", "把某物转化为自己的……", "n. 奖励；v. 奖励", "重新出现；重新浮出水面"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0297", "subj": "英语", "type": "choice", "q": "「retailer」（n.）的意思是：", "opts": ["明显地", "社会的", "零售商", "雕塑家"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0298", "subj": "英语", "type": "choice", "q": "「retirement」（n.）的意思是：", "opts": ["痴迷；困扰；obsession with", "退休；in retirement 退休后", "v. 复制、再现、仿制；adj. 复制的", "使形象化；想象；英式 visualise"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0299", "subj": "英语", "type": "choice", "q": "「return to baseline」（短语）的意思是：", "opts": ["提供依据／理由", "零碎的空闲时间", "恢复到基线水平", "闲置；无所事事"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0300", "subj": "英语", "type": "choice", "q": "「reveal」（vt.）的意思是：", "opts": ["夸大；cannot be overstated 怎么强调都不为过", "v. 拥有、具有；支配（n. possession 拥有、财产）", "跳出框框地；think out of the box 创新思考", "v. 揭示、透露；显示、露出；revelation n. 揭示"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0301", "subj": "英语", "type": "choice", "q": "「revelation」（n.）的意思是：", "opts": ["固执己见的；有主见的", "使某人免于；替某人拿", "揭露；启示；意外发现", "回应；对……做出反应"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0302", "subj": "英语", "type": "choice", "q": "「revenue」（n.）的意思是：", "opts": ["在……上带头；主导", "收入；税收；营业额", "符合某人的最大利益", "把 A 定位成 B"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0303", "subj": "英语", "type": "choice", "q": "「revise」（v.）的意思是：", "opts": ["过去常常（后接动词原形）", "还清；取得成功；得到回报", "修改；修订；复习（英式）", "纺织品（adj.）纺织的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0304", "subj": "英语", "type": "choice", "q": "「revise one's opinion」（短语）的意思是：", "opts": ["修改某人的……", "天真的；幼稚的", "感官的；感觉的", "慢看；慢慢端详"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0305", "subj": "英语", "type": "choice", "q": "「reward」（n.）的意思是：", "opts": ["足智多谋的；善于应变的", "登记表示兴趣；报名意向", "n. 奖励；v. 奖励", "升级；提升（n.）升级"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0306", "subj": "英语", "type": "choice", "q": "「ring true with」（短语）的意思是：", "opts": ["听起来真实；让人觉得可信", "还清；取得成功；得到回报", "水下的（adv.）在水下", "修改；修订；复习（英式）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0307", "subj": "英语", "type": "choice", "q": "「rise and fall with」（短语）的意思是：", "opts": ["给人错误印象", "错过（机会）", "随……而起落", "稳定；稳定性"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0308", "subj": "英语", "type": "choice", "q": "「robbery」（n.）的意思是：", "opts": ["抢劫；armed robbery 持械抢劫", "抵抗的；抗……的；resistant to", "v. 监控；监测；追踪 n. 监视器；班长", "服从；顺从；in obedience to"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0309", "subj": "英语", "type": "choice", "q": "「robust」（adj.）的意思是：", "opts": ["马赛克；镶嵌画；拼合物", "投入；猛冲进；突然陷入", "强健的；稳健的；坚固的", "无法探测的；察觉不到的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0310", "subj": "英语", "type": "choice", "q": "「rubbish」（n.）的意思是：", "opts": ["客套话；礼节性的话", "垃圾；废话（英式）", "收入；税收；营业额", "智胜；比……更聪明"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0311", "subj": "英语", "type": "choice", "q": "「run for eight weeks」（短语）的意思是：", "opts": ["持续八周", "管弦乐队", "过度自信", "中世纪的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0312", "subj": "英语", "type": "choice", "q": "「run into the millions」（短语）的意思是：", "opts": ["渗透到我们生活的每个角落", "纺织品（adj.）纺织的", "还清；取得成功；得到回报", "高达数百万；数量以百万计"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0313", "subj": "英语", "type": "choice", "q": "「run into trouble」（短语）的意思是：", "opts": ["陷入麻烦", "带来风险", "费力去做", "过度自信"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0314", "subj": "英语", "type": "choice", "q": "「safeguard」（n.）的意思是：", "opts": ["推荐；建议；on sb's recommendation", "继续进行；前进；proceed to do／with sth", "保障措施（vt.）保护；safeguard against", "阻止某事发生；prevent sb from doing"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0315", "subj": "英语", "type": "choice", "q": "「sanitation」（n.）的意思是：", "opts": ["n. 一连串；连续；successive adj. 连续的", "n. 卫生；卫生设施；sanitary adj. 卫生的", "保障措施（vt.）保护；safeguard against", "方向；定位；迎新；sexual orientation"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0316", "subj": "英语", "type": "choice", "q": "「save sb from doing」（短语）的意思是：", "opts": ["开始独自旅行", "把胜利分开看", "打折出售某物", "使某人免于做"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0317", "subj": "英语", "type": "choice", "q": "「save time on」（短语）的意思是：", "opts": ["把 A 评为 B", "在……上节省时间", "在……之间的权衡", "预测；投射；投影"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0318", "subj": "英语", "type": "choice", "q": "「say a word in self-defence」（短语）的意思是：", "opts": ["练习自我……", "把某物分类到", "为自己说句话", "共同努力清理"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0319", "subj": "英语", "type": "choice", "q": "「scale up」（短语）的意思是：", "opts": ["adj. 乐观的，乐观主义的", "phr. 扩大规模，按比例增加", "病毒的；走红的；go viral", "adj. 值得的、值得花时间的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0320", "subj": "英语", "type": "choice", "q": "「scenic」（adj.）的意思是：", "opts": ["风景优美的；scenic spot 景点", "n. 福利、福祉、安康；社会福利（救济）", "退休；in retirement 退休后", "服从；顺从；in obedience to"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0321", "subj": "英语", "type": "choice", "q": "「scholar」（n.）的意思是：", "opts": ["代表……说话；为……辩护；speak for itself 不言自明", "n. 学者；奖学金获得者；scholarship n. 奖学金、学问", "adj. 可持续的、可维持的；sustainability n. 可持续性", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0322", "subj": "英语", "type": "choice", "q": "「sculptor」（n.）的意思是：", "opts": ["翻书页", "随机地", "雕塑家", "本科生"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0323", "subj": "英语", "type": "choice", "q": "「see A as B」（短语）的意思是：", "opts": ["修改；调整；修饰", "把 A 看作 B", "继续前行；换话题", "导航；驾驭；应对"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0324", "subj": "英语", "type": "choice", "q": "「see sb off」（短语）的意思是：", "opts": ["辅导；家教", "起重要作用", "为某人送行", "源于；来自"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0325", "subj": "英语", "type": "choice", "q": "「see sth through」（短语）的意思是：", "opts": ["到了……的地步", "敷衍的；马虎的", "给某人报名参加", "把某事进行到底"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0326", "subj": "英语", "type": "choice", "q": "「see sth through a lens」（短语）的意思是：", "opts": ["符合某人的最大利益", "n. 杰作、代表作", "透过某个视角看事物", "无人的；无人驾驶的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0327", "subj": "英语", "type": "choice", "q": "「see things from」（短语）的意思是：", "opts": ["从……角度看问题", "存钱；把钱留出来", "v. 限制；约束", "提议；主张；命题"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0328", "subj": "英语", "type": "choice", "q": "「seek approval」（短语）的意思是：", "opts": ["重新开始", "火山学家", "承担角色", "寻求批准"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0329", "subj": "英语", "type": "choice", "q": "「self-defense」（n.）的意思是：", "opts": ["兴旺；茁壮成长；thrive on 因……兴旺", "自卫；in self-defense 出于自卫", "不情愿的；be reluctant to do", "adj. 压倒性的、势不可挡的；令人不知所措的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0330", "subj": "英语", "type": "choice", "q": "「self-esteem」（n.）的意思是：", "opts": ["逼自己更努力", "保持在正轨上", "透支；透支额", "自尊；自尊心"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0331", "subj": "英语", "type": "choice", "q": "「self-made」（adj.）的意思是：", "opts": ["透过某个视角看事物", "白手起家的；自制的", "垃圾；废话（英式）", "先驱（vt.）开创"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0332", "subj": "英语", "type": "choice", "q": "「semiconductor」（n.）的意思是：", "opts": ["明显地", "空间的", "火山的", "半导体"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0333", "subj": "英语", "type": "choice", "q": "「send sb back to school」（短语）的意思是：", "opts": ["结果是；证明是", "把某人送回学校", "公用事业；效用", "独自的；孤独的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0334", "subj": "英语", "type": "choice", "q": "「sensitivity」（n.）的意思是：", "opts": ["叙述；故事（adj.）叙事的", "adj. 乐观的，乐观主义的", "n. 敏感性；灵敏度；敏感度", "预订；保留（n.）储备；保护区"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0335", "subj": "英语", "type": "choice", "q": "「sensory」（adj.）的意思是：", "opts": ["捕食者；掠夺者", "感官的；感觉的", "天真的；幼稚的", "把某事进行到底"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0336", "subj": "英语", "type": "choice", "q": "「separate victory」（短语）的意思是：", "opts": ["拖延；拖延症", "心理与社会的", "造成严重破坏", "把胜利分开看"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0337", "subj": "英语", "type": "choice", "q": "「serve as a warning」（短语）的意思是：", "opts": ["拖慢创新", "作为警示", "承担角色", "物种歧视"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0338", "subj": "英语", "type": "choice", "q": "「set a low bar」（短语）的意思是：", "opts": ["灭火；应急处理", "为……铺平道路", "把标准定得很低", "提高……的风险"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0339", "subj": "英语", "type": "choice", "q": "「set boundaries with」（短语）的意思是：", "opts": ["给某人的印象是", "与……设定界限", "公用事业；效用", "成交；卖出一件"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0340", "subj": "英语", "type": "choice", "q": "「set in」（短语）的意思是：", "opts": ["更好的；优越的（n.）上级；superior to", "易受影响的；易感的；susceptible to", "势头；动量；gain momentum 势头增强", "开始（且持续）；set in motion 启动"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0341", "subj": "英语", "type": "choice", "q": "「set money aside」（短语）的意思是：", "opts": ["为……提供新见解", "存钱；把钱留出来", "变化；变异；变体", "方法论；研究方法"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0342", "subj": "英语", "type": "choice", "q": "「set of rules」（短语）的意思是：", "opts": ["一套规则", "不仅仅是", "心理学家", "引发回复"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0343", "subj": "英语", "type": "choice", "q": "「set off again」（短语）的意思是：", "opts": ["不仅仅是", "分享照片", "机械化的", "再次出发"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0344", "subj": "英语", "type": "choice", "q": "「set off from」（短语）的意思是：", "opts": ["从……出发", "为某人送行", "不可否认的", "条约；协定"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0345", "subj": "英语", "type": "choice", "q": "「set one's alarm for」（短语）的意思是：", "opts": ["多亏；幸得", "把闹钟定在", "通知；通告", "拆开；拆解"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0346", "subj": "英语", "type": "choice", "q": "「set our legs into」（短语）的意思是：", "opts": ["迈开腿走进（原表表述不全，按字面记）", "刺激；刺激物（复数 stimuli）", "光谱；范围；a spectrum of", "民意调查；投票（vt.）对……进行调查"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0347", "subj": "英语", "type": "choice", "q": "「set the trend」（短语）的意思是：", "opts": ["坐着不动", "寻求批准", "心理学家", "引领潮流"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0348", "subj": "英语", "type": "choice", "q": "「set up」（短语）的意思是：", "opts": ["phr. 建立；设置；安排", "v. 共鸣，共振；产生联想", "冒险事业；企业（v.）冒险", "潜水器（adj.）可潜水的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0349", "subj": "英语", "type": "choice", "q": "「set up a profile」（短语）的意思是：", "opts": ["先驱（vt.）开创", "建立个人档案／主页", "做出反应并从中学习", "透过某个视角看事物"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0350", "subj": "英语", "type": "choice", "q": "「setback」（n.）的意思是：", "opts": ["n. 任务、使命；代表团；v. 派往、执行任务", "接待；前台；反响；reception desk", "adj. 压倒性的、势不可挡的；令人不知所措的", "n. 挫折、倒退；set back 推迟、阻碍"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0351", "subj": "英语", "type": "choice", "q": "「shake off」（短语）的意思是：", "opts": ["结果；结局", "摆脱；抖掉", "减速；放缓", "说服；信念"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0352", "subj": "英语", "type": "choice", "q": "「share photos」（短语）的意思是：", "opts": ["分享照片", "噩梦般的", "机械化的", "进展缓慢"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0353", "subj": "英语", "type": "choice", "q": "「sharpen」（vt.）的意思是：", "opts": ["预订；保留（n.）储备；保护区", "叙述；故事（adj.）叙事的", "v. 磨快、削尖；使敏锐、加剧", "在……上大手笔花钱（英式口语）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0354", "subj": "英语", "type": "choice", "q": "「shed new light on」（短语）的意思是：", "opts": ["突然出现在脑海中", "修复；恢复；重建", "囤积（n.）储备", "为……提供新见解"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0355", "subj": "英语", "type": "choice", "q": "「shift between」（短语）的意思是：", "opts": ["真诚的；诚挚的", "在……之间切换", "独自的；孤独的", "人格；做人资格"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0356", "subj": "英语", "type": "choice", "q": "「shift from one seat to another」（短语）的意思是：", "opts": ["闲置；无所事事", "表面的；肤浅的", "在校合唱团唱歌", "从一个座位换到"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0357", "subj": "英语", "type": "choice", "q": "「shortcut」（n.）的意思是：", "opts": ["符合标准（criteria 是复数）", "捷径；take a shortcut", "迈开腿走进（原表表述不全，按字面记）", "高估；反义 underestimate"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0358", "subj": "英语", "type": "choice", "q": "「show no sign of」（短语）的意思是：", "opts": ["没有……的迹象", "机械的；呆板的", "机制；机械装置", "站在别人的……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0359", "subj": "英语", "type": "choice", "q": "「show up」（短语）的意思是：", "opts": ["合并；融合；merge into", "规章；管制；regulations", "phr. 出现、露面；显露、显出", "病毒的；走红的；go viral"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0360", "subj": "英语", "type": "choice", "q": "「sign sb up for」（短语）的意思是：", "opts": ["给某人报名参加", "分辨这两种类型", "引发广泛的……", "受访者；回答者"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0361", "subj": "英语", "type": "choice", "q": "「simultaneous」（adj.）的意思是：", "opts": ["健康；养生", "主动提出做", "同时发生的", "共同努力去"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0362", "subj": "英语", "type": "choice", "q": "「sincere」（adj.）的意思是：", "opts": ["原始的；本能的", "真诚的；诚挚的", "从……转到……", "给某人的印象是"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0363", "subj": "英语", "type": "choice", "q": "「sing in the school choir」（短语）的意思是：", "opts": ["剩余的；残留的", "公用事业；效用", "把标准定得很低", "在校合唱团唱歌"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0364", "subj": "英语", "type": "choice", "q": "「sit idle」（短语）的意思是：", "opts": ["站在别人的……", "闲置；无所事事", "凭着良好的……", "哲学的；豁达的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0365", "subj": "英语", "type": "choice", "q": "「sit still」（短语）的意思是：", "opts": ["坐着不动", "物种歧视", "另一方面", "广泛使用"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0366", "subj": "英语", "type": "choice", "q": "「skeptical」（adj.）的意思是：", "opts": ["熟练；精通；proficiency in", "怀疑的；skeptical about", "大多数；the majority of", "phr. 占据（时间、空间）；开始从事"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0367", "subj": "英语", "type": "choice", "q": "「slow down」（短语）的意思是：", "opts": ["减速；放缓", "一对一关注", "根据；基于", "主动提出做"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0368", "subj": "英语", "type": "choice", "q": "「slow down innovation」（短语）的意思是：", "opts": ["引领潮流", "坚持下去", "广泛使用", "拖慢创新"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0369", "subj": "英语", "type": "choice", "q": "「slow looking」（短语）的意思是：", "opts": ["向……寻求支持", "慢看；慢慢端详", "引发广泛的……", "受访者；回答者"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0370", "subj": "英语", "type": "choice", "q": "「slow progress」（短语）的意思是：", "opts": ["进展缓慢", "一套规则", "引领潮流", "过去几年"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0371", "subj": "英语", "type": "choice", "q": "「smash open」（短语）的意思是：", "opts": ["麻雀", "选择", "阳光", "砸开"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0372", "subj": "英语", "type": "choice", "q": "「smoke and mirrors」（短语）的意思是：", "opts": ["船舰；容器；血管", "障眼法；虚张声势", "神经质的；焦虑的", "继续前行；换话题"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0373", "subj": "英语", "type": "choice", "q": "「so much for」（短语）的意思是：", "opts": ["登记；注册；显示（n.）登记簿", "n. 敏感性；灵敏度；敏感度", "在……上大手笔花钱（英式口语）", "……就到此为止；……也不过如此"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0374", "subj": "英语", "type": "choice", "q": "「soak up the」（短语）的意思是：", "opts": ["吸收；沉浸于", "产生深远影响", "错过（机会）", "违法者；罪犯"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0375", "subj": "英语", "type": "choice", "q": "「societal」（adj.）的意思是：", "opts": ["半导体", "旅游业", "激增到", "社会的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0376", "subj": "英语", "type": "choice", "q": "「socioeconomic」（adj.）的意思是：", "opts": ["向……致敬", "同时发生的", "社会经济的", "不可预测性"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0377", "subj": "英语", "type": "choice", "q": "「soil」（n.）的意思是：", "opts": ["一丝不苟的；细致的", "尚待观察；有待分晓", "把某物视为理所当然", "土壤（vt.）弄脏"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0378", "subj": "英语", "type": "choice", "q": "「solitary」（adj.）的意思是：", "opts": ["通过阅读去发现", "从一个座位换到", "独自的；孤独的", "翻动……的书页"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0379", "subj": "英语", "type": "choice", "q": "「solo」（adj.）的意思是：", "opts": ["宁愿做 A 而不做 B（to 是介词）", "迈开腿走进（原表表述不全，按字面记）", "奇迹（vi.）惊叹；marvel at", "独自的（n.）独奏（adv.）独自地"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0380", "subj": "英语", "type": "choice", "q": "「sophisticated」（adj.）的意思是：", "opts": ["phr. 捡起；学会；接人；加速", "phr. 使遭受，使经历；取决于", "adj. 复杂的；精致的；老练的", "phr. 出现、露面；显露、显出"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0381", "subj": "英语", "type": "choice", "q": "「sort sth into」（短语）的意思是：", "opts": ["透支；透支额", "把某物分类到", "造成严重破坏", "看时间；认表"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0382", "subj": "英语", "type": "choice", "q": "「spare moments」（短语）的意思是：", "opts": ["零碎的空闲时间", "结果是；证明是", "出版商；出版者", "引发广泛的……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0383", "subj": "英语", "type": "choice", "q": "「spark a reply」（短语）的意思是：", "opts": ["抵制压力", "引发回复", "寻求批准", "做好准备"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0384", "subj": "英语", "type": "choice", "q": "「sparrow」（n.）的意思是：", "opts": ["麻雀", "寄信", "参加", "难怪"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0385", "subj": "英语", "type": "choice", "q": "「spatial」（adj.）的意思是：", "opts": ["盯着看", "空间的", "简言之", "半导体"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0386", "subj": "英语", "type": "choice", "q": "「speak for」（短语）的意思是：", "opts": ["把目光从……移开；not take one's eyes off 目不转睛", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法", "代表……说话；为……辩护；speak for itself 不言自明", "n. 学者；奖学金获得者；scholarship n. 奖学金、学问"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0387", "subj": "英语", "type": "choice", "q": "「speak highly of」（短语）的意思是：", "opts": ["经常使用", "高度评价", "心理学家", "细微差别"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0388", "subj": "英语", "type": "choice", "q": "「specialization」（n.）的意思是：", "opts": ["独自的；孤独的", "真诚的；诚挚的", "专业化；专门化", "结果是；证明是"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0389", "subj": "英语", "type": "choice", "q": "「speciesism」（n.）的意思是：", "opts": ["花费超过", "转向数据", "步行可达", "物种歧视"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0390", "subj": "英语", "type": "choice", "q": "「specificity」（n.）的意思是：", "opts": ["性格上；气质上", "贬低某人；放下", "特异性；明确性", "定位；位置安排"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0391", "subj": "英语", "type": "choice", "q": "「spectrum」（n.）的意思是：", "opts": ["光谱；范围；a spectrum of", "民意调查；投票（vt.）对……进行调查", "符合标准（criteria 是复数）", "熟练；精通；proficiency in"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0392", "subj": "英语", "type": "choice", "q": "「spend above one's means」（短语）的意思是：", "opts": ["话虽如此", "提高标准", "作为警示", "花费超过"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0393", "subj": "英语", "type": "choice", "q": "「splash out on」（短语）的意思是：", "opts": ["adj. 复杂的；精致的；老练的", "哀悼；mourn for sb", "在……上大手笔花钱（英式口语）", "预订；保留（n.）储备；保护区"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0394", "subj": "英语", "type": "choice", "q": "「spoiled」（adj.）的意思是：", "opts": ["神经质的；焦虑的", "有意识地做出……", "不符合习惯用法的", "被宠坏的；变质的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0395", "subj": "英语", "type": "choice", "q": "「sponge」（n.）的意思是：", "opts": ["潜水器（adj.）可潜水的", "phr. 建立；设置；安排", "海绵（v.）用海绵擦；揩油", "v. 共鸣，共振；产生联想"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0396", "subj": "英语", "type": "choice", "q": "「spontaneous」（adj.）的意思是：", "opts": ["n. 耐心；忍耐力；毅力", "adj. 自发的；自然的", "把 A 看得比 B 重要", "精炼的；优雅的；提炼过的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0397", "subj": "英语", "type": "choice", "q": "「spring from」（短语）的意思是：", "opts": ["源于；来自", "把谜题当作", "向……致敬", "超越；胜过"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0398", "subj": "英语", "type": "choice", "q": "「stability」（n.）的意思是：", "opts": ["达成一个……", "稳定；稳定性", "开始独自旅行", "独自；靠自己"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0399", "subj": "英语", "type": "choice", "q": "「stand in another's shoes」（短语）的意思是：", "opts": ["站在别人的……", "从……转到……", "到了……的地步", "分辨这两种类型"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0400", "subj": "英语", "type": "choice", "q": "「stand tall」（短语）的意思是：", "opts": ["剩余的；残留的", "恢复到基线水平", "把标准定得很低", "挺立；昂首挺胸"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0401", "subj": "英语", "type": "choice", "q": "「staple」（n.）的意思是：", "opts": ["在……上大手笔花钱（英式口语）", "病毒的；走红的；go viral", "主食；主要产品（adj.）主要的", "预订；保留（n.）储备；保护区"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0402", "subj": "英语", "type": "choice", "q": "「stare at」（短语）的意思是：", "opts": ["旅游业", "零售商", "雕塑家", "盯着看"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0403", "subj": "英语", "type": "choice", "q": "「start fresh」（短语）的意思是：", "opts": ["再次出发", "广泛使用", "重新开始", "过度自信"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0404", "subj": "英语", "type": "choice", "q": "「start on a solo trip」（短语）的意思是：", "opts": ["独自；靠自己", "心理与社会的", "车间；研讨会", "开始独自旅行"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0405", "subj": "英语", "type": "choice", "q": "「start over」（短语）的意思是：", "opts": ["证词；见证；evidence", "phr. 重新开始、从头再来", "adj. 乐观的，乐观主义的", "v. 管理、控制；调节，调整"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0406", "subj": "英语", "type": "choice", "q": "「start small」（短语）的意思是：", "opts": ["说服；信念", "在……之前", "介入；干预", "从小处着手"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0407", "subj": "英语", "type": "choice", "q": "「statistics」（n.）的意思是：", "opts": ["夸大；cannot be overstated 怎么强调都不为过", "再怎么强调也不为过（cannot be overstated）", "n. 统计资料；统计学；statistical adj. 统计的", "义务；责任；have an obligation to do"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0408", "subj": "英语", "type": "choice", "q": "「stay healthy」（短语）的意思是：", "opts": ["物种歧视", "保持健康", "走出前门", "陷入麻烦"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0409", "subj": "英语", "type": "choice", "q": "「stay on track」（短语）的意思是：", "opts": ["及时采取行动", "在过去二十年", "把胜利分开看", "保持在正轨上"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0410", "subj": "英语", "type": "choice", "q": "「stay relevant to」（短语）的意思是：", "opts": ["提议；主张；命题", "与……保持相关性", "揭开；发现；揭露", "在……期间；经过"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0411", "subj": "英语", "type": "choice", "q": "「steer the direction of」（短语）的意思是：", "opts": ["原始的；本能的", "捕食者；掠夺者", "出版商；出版者", "引导……的方向"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0412", "subj": "英语", "type": "choice", "q": "「stem from」（短语）的意思是：", "opts": ["……的衰落／倒塌", "喧闹的；难管束的", "源于；由……造成", "领土；领域；地盘"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0413", "subj": "英语", "type": "choice", "q": "「step in」（短语）的意思是：", "opts": ["同时发生的", "介入；干预", "走过；路过", "把技能用于"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0414", "subj": "英语", "type": "choice", "q": "「step into the classroom」（短语）的意思是：", "opts": ["下定决心", "坐着不动", "接受审查", "走进教室"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0415", "subj": "英语", "type": "choice", "q": "「step out the front door」（短语）的意思是：", "opts": ["走出前门", "再次出发", "火山学家", "收紧规定"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0416", "subj": "英语", "type": "choice", "q": "「stereotype」（n.）的意思是：", "opts": ["病毒的；走红的；go viral", "phr. 使遭受，使经历；取决于", "捷径；take a shortcut", "刻板印象（vt.）对……有刻板印象"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0417", "subj": "英语", "type": "choice", "q": "「stick to」（短语）的意思是：", "opts": ["在某事上培训某人", "坚持；遵守；粘住", "导航；驾驭；应对", "提议；主张；命题"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0418", "subj": "英语", "type": "choice", "q": "「stick to it」（短语）的意思是：", "opts": ["中世纪的", "走进教室", "重新开始", "坚持下去"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0419", "subj": "英语", "type": "choice", "q": "「stimulus」（n.）的意思是：", "opts": ["留心的；正念的；mindful of", "刻板印象（vt.）对……有刻板印象", "刺激；刺激物（复数 stimuli）", "v. 维持（原判），维护；支持，赞成"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0420", "subj": "英语", "type": "choice", "q": "「stockpile」（v.）的意思是：", "opts": ["范围从……到……", "囤积（n.）储备", "修改；调整；修饰", "可测量的；显著的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0421", "subj": "英语", "type": "choice", "q": "「stress sb out」（短语）的意思是：", "opts": ["使某人极度紧张", "定位；位置安排", "天真的；幼稚的", "闲置；无所事事"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0422", "subj": "英语", "type": "choice", "q": "「stride」（n.）的意思是：", "opts": ["合作关系；合伙企业；in partnership with", "继续进行；前进；proceed to do／with sth", "大步；进展（v.）大步走；make strides 取得进展", "不可能；办不到（与 out of question 意思相反）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0423", "subj": "英语", "type": "choice", "q": "「strike sb as」（短语）的意思是：", "opts": ["给某人的印象是", "从一个座位换到", "机械的；呆板的", "为……额外付费"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0424", "subj": "英语", "type": "choice", "q": "「struggle」（n.）的意思是：", "opts": ["前景；可能性；job prospects", "v. 挣扎；努力；奋斗 n. 斗争；努力", "人格面具；形象（复数 personae）", "退休；in retirement 退休后"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0425", "subj": "英语", "type": "choice", "q": "「struggle to」（短语）的意思是：", "opts": ["花费超过", "机械化的", "承担角色", "费力去做"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0426", "subj": "英语", "type": "choice", "q": "「struggle to do」（短语）的意思是：", "opts": ["中世纪的", "艰难地做", "经常使用", "抵制压力"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0427", "subj": "英语", "type": "choice", "q": "「struggle to do sth」（短语）的意思是：", "opts": ["大量的；实质的；坚固的", "使……陷入；把……插入", "努力做某事；难以做某事", "重新出现；重新浮出水面"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0428", "subj": "英语", "type": "choice", "q": "「struggle with」（短语）的意思是：", "opts": ["phr. 建立；设置；安排", "折磨；酷刑（vt.）折磨", "为某人增光；使某人显得体面", "与……斗争；在……上有困难"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0429", "subj": "英语", "type": "choice", "q": "「subject to」（短语）的意思是：", "opts": ["phr. 使遭受，使经历；取决于", "病毒的；走红的；go viral", "phr. 出现、露面；显露、显出", "adj. 复杂的；精致的；老练的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0430", "subj": "英语", "type": "choice", "q": "「submarine」（n.）的意思是：", "opts": ["足智多谋的；善于应变的", "考虑到；把……纳入考虑", "难以想象的；不可接受的", "潜艇（adj.）水下的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0431", "subj": "英语", "type": "choice", "q": "「submersible」（n.）的意思是：", "opts": ["使……的生活（变好／变难）", "潜水器（adj.）可潜水的", "适度的；温和的（v.）缓和", "证词；见证；evidence"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0432", "subj": "英语", "type": "choice", "q": "「substance」（n.）的意思是：", "opts": ["障眼法；虚张声势", "神经质的；焦虑的", "与……保持相关性", "物质；实质；要点"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0433", "subj": "英语", "type": "choice", "q": "「substantial」（adj.）的意思是：", "opts": ["大量的；实质的；坚固的", "投入；猛冲进；突然陷入", "潜艇（adj.）水下的", "把某物转化为自己的……"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0434", "subj": "英语", "type": "choice", "q": "「subtitle」（n.）的意思是：", "opts": ["非常重视……", "达成一个……", "字幕；副标题", "违法者；罪犯"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0435", "subj": "英语", "type": "choice", "q": "「subtle」（adj.）的意思是：", "opts": ["微妙的；细微的", "给某人的印象是", "真诚的；诚挚的", "没有……的迹象"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0436", "subj": "英语", "type": "choice", "q": "「succeed in」（短语）的意思是：", "opts": ["不断增加的；mounting evidence", "在……上成功；succeed in doing", "adj. 原始的、远古的；简陋的；n. 原始人", "监督；管理；under supervision"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0437", "subj": "英语", "type": "choice", "q": "「succession」（n.）的意思是：", "opts": ["n. 一连串；连续；successive adj. 连续的", "合作关系；合伙企业；in partnership with", "adj. 未被注意的；go unnoticed 未被注意", "切线；离题；go off on a tangent 突然离题"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0438", "subj": "英语", "type": "choice", "q": "「suffering」（n.）的意思是：", "opts": ["不可预测性", "超越；胜过", "痛苦；苦难", "从……出发"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0439", "subj": "英语", "type": "choice", "q": "「summarize」（vt.）的意思是：", "opts": ["总结；概括；英式 summarise", "监督；疏忽（两个意思相反，看语境）", "独自的（n.）独奏（adv.）独自地", "刺激；刺激物（复数 stimuli）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0440", "subj": "英语", "type": "choice", "q": "「summons」（n.）的意思是：", "opts": ["phr. 发生、举行（不及物，无被动）", "宁愿做 A 而不做 B（to 是介词）", "phr. 占据（时间、空间）；开始从事", "传票；召唤（复数 summonses）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0441", "subj": "英语", "type": "choice", "q": "「sunlight」（n.）的意思是：", "opts": ["阳光", "湿地", "麻雀", "海啸"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0442", "subj": "英语", "type": "choice", "q": "「superficial」（adj.）的意思是：", "opts": ["挺立；昂首挺胸", "与……设定界限", "可见度；知名度", "表面的；肤浅的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0443", "subj": "英语", "type": "choice", "q": "「superior」（adj.）的意思是：", "opts": ["更好的；优越的（n.）上级；superior to", "易受影响的；易感的；susceptible to", "对……做出反应；react against 反对", "n. 同情；慰问；sympathise v. 同情"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0444", "subj": "英语", "type": "choice", "q": "「supervision」（n.）的意思是：", "opts": ["n. 挫折、倒退；set back 推迟、阻碍", "不断增加的；mounting evidence", "监督；管理；under supervision", "接待；前台；反响；reception desk"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0445", "subj": "英语", "type": "choice", "q": "「surge to」（短语）的意思是：", "opts": ["激增到", "火山的", "简言之", "谨慎地"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0446", "subj": "英语", "type": "choice", "q": "「susceptible」（adj.）的意思是：", "opts": ["自卫；in self-defense 出于自卫", "更好的；优越的（n.）上级；superior to", "易受影响的；易感的；susceptible to", "势头；动量；gain momentum 势头增强"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0447", "subj": "英语", "type": "choice", "q": "「sustainable」（adj.）的意思是：", "opts": ["adj. 可持续的、可维持的；sustainability n. 可持续性", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法", "v. 反映、反射；反思、仔细考虑；reflection n. 反映、倒影", "n. 统计资料；统计学；statistical adj. 统计的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0448", "subj": "英语", "type": "choice", "q": "「sweetened」（adj.）的意思是：", "opts": ["引出……的问题", "为……额外付费", "加糖的；甜化的", "提高……的风险"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0449", "subj": "英语", "type": "choice", "q": "「sweetener」（n.）的意思是：", "opts": ["甜味剂；好处（诱饵）", "拉远镜头；从宏观上看", "倾向于；往往会；照顾", "领养老金者；退休人员"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0450", "subj": "英语", "type": "choice", "q": "「sympathy」（n.）的意思是：", "opts": ["开始（且持续）；set in motion 启动", "n. 同情；慰问；sympathise v. 同情", "易受影响的；易感的；susceptible to", "对……做出反应；react against 反对"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0451", "subj": "英语", "type": "choice", "q": "「take account of」（短语）的意思是：", "opts": ["登记表示兴趣；报名意向", "投入；猛冲进；突然陷入", "考虑到；把……纳入考虑", "phr. 处于压力之下"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0452", "subj": "英语", "type": "choice", "q": "「take apart」（短语）的意思是：", "opts": ["反思；回想", "除……之外", "减速；放缓", "拆开；拆解"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0453", "subj": "英语", "type": "choice", "q": "「take bookings」（短语）的意思是：", "opts": ["承担角色", "转向数据", "接受预订", "引发回复"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0454", "subj": "英语", "type": "choice", "q": "「take effect」（短语）的意思是：", "opts": ["达到峰值产量", "产生深远影响", "练习自我……", "生效；起作用"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0455", "subj": "英语", "type": "choice", "q": "「take for granted」（短语）的意思是：", "opts": ["哀悼；mourn for sb", "登记；注册；显示（n.）登记簿", "phr. 认为理所当然；想当然", "主食；主要产品（adj.）主要的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0456", "subj": "英语", "type": "choice", "q": "「take its toll」（短语）的意思是：", "opts": ["n. 障碍、阻碍；obstacle to …的障碍", "更好的；优越的（n.）上级；superior to", "越权；过度扩张；overreach oneself", "造成损害；付出代价；take its toll on"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0457", "subj": "英语", "type": "choice", "q": "「take on roles」（短语）的意思是：", "opts": ["承担角色", "抵制压力", "火山学家", "新陈代谢"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0458", "subj": "英语", "type": "choice", "q": "「take one's eyes off」（短语）的意思是：", "opts": ["v. 使改变、使变形、使转化（n. transformation 转变）", "v. 保护、保存；腌制；n. 保护区；preservation n. 保护", "v. 察觉、注意到；认为、看待；perception n. 知觉、看法", "把目光从……移开；not take one's eyes off 目不转睛"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0459", "subj": "英语", "type": "choice", "q": "「take part in」（短语）的意思是：", "opts": ["参加", "弥补", "海啸", "分子"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0460", "subj": "英语", "type": "choice", "q": "「take place」（短语）的意思是：", "opts": ["光谱；范围；a spectrum of", "谈判；协商；negotiate with", "phr. 发生、举行（不及物，无被动）", "宁愿做 A 而不做 B（to 是介词）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0461", "subj": "英语", "type": "choice", "q": "「take place in」（短语）的意思是：", "opts": ["主动提出做", "在……发生", "反思；回想", "健康；养生"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0462", "subj": "英语", "type": "choice", "q": "「take...for granted」（短语）的意思是：", "opts": ["正念；留心", "通知；通告", "把谜题当作", "推理；论证"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0463", "subj": "英语", "type": "choice", "q": "「take quizzes」（短语）的意思是：", "opts": ["做测验", "零售商", "谨慎地", "翻书页"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0464", "subj": "英语", "type": "choice", "q": "「take shortcuts」（短语）的意思是：", "opts": ["空间的", "搬出去", "走捷径", "做测验"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0465", "subj": "英语", "type": "choice", "q": "「take sth for granted」（短语）的意思是：", "opts": ["巨大；重要性；震级", "有利可图的；有益的", "先驱（vt.）开创", "把某物视为理所当然"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0466", "subj": "英语", "type": "choice", "q": "「take sth into account」（短语）的意思是：", "opts": ["居住者；占用者", "凭着良好的……", "把某事考虑进去", "到了……的地步"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0467", "subj": "英语", "type": "choice", "q": "「take the lead on」（短语）的意思是：", "opts": ["白手起家的；自制的", "在……上带头；主导", "一丝不苟的；细致的", "门槛；阈值；临界点"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0468", "subj": "英语", "type": "choice", "q": "「take timely action」（短语）的意思是：", "opts": ["以……为目的", "没有不敬之意", "错过（机会）", "及时采取行动"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0469", "subj": "英语", "type": "choice", "q": "「take up」（短语）的意思是：", "opts": ["痴迷；困扰；obsession with", "phr. 占据（时间、空间）；开始从事", "总结；概括；英式 summarise", "phr. 发生、举行（不及物，无被动）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0470", "subj": "英语", "type": "choice", "q": "「tangent」（n.）的意思是：", "opts": ["跳出框框地；think out of the box 创新思考", "偏见（vt.）使有偏见；prejudice against", "切线；离题；go off on a tangent 突然离题", "继续进行；前进；proceed to do／with sth"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0471", "subj": "英语", "type": "choice", "q": "「tangible」（adj.）的意思是：", "opts": ["抢劫；armed robbery 持械抢劫", "退休；in retirement 退休后", "adj. 永恒的；永不过时的；无时间限制的", "有形的；切实的；反义 intangible"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0472", "subj": "英语", "type": "choice", "q": "「tap into」（短语）的意思是：", "opts": ["幸福感；健康状况", "成绩单；文字记录", "利用；开发；接通", "可行的；行得通的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0473", "subj": "英语", "type": "choice", "q": "「tell the difference between」（短语）的意思是：", "opts": ["违者处死；以死相逼", "区分……之间的差别", "尝试做（某项技能）", "巨大；重要性；震级"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0474", "subj": "英语", "type": "choice", "q": "「tell the two types」（短语）的意思是：", "opts": ["定位；位置安排", "捕食者；掠夺者", "出版商；出版者", "分辨这两种类型"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0475", "subj": "英语", "type": "choice", "q": "「tell time」（短语）的意思是：", "opts": ["产生深远影响", "字幕；副标题", "看时间；认表", "车间；研讨会"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0476", "subj": "英语", "type": "choice", "q": "「temperamentally」（adv.）的意思是：", "opts": ["性格上；气质上", "几乎没有；极少", "修改某人的……", "监管的；规章的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0477", "subj": "英语", "type": "choice", "q": "「tend to」（短语）的意思是：", "opts": ["省的；地方的；狭隘的", "万神殿；一群杰出人物", "n. 衣柜；全部服装", "倾向于；往往会；照顾"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0478", "subj": "英语", "type": "choice", "q": "「territory」（n.）的意思是：", "opts": ["处罚；罚球；点球", "可测量的；显著的", "领土；领域；地盘", "可行的；能存活的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0479", "subj": "英语", "type": "choice", "q": "「testament」（n.）的意思是：", "opts": ["退休；in retirement 退休后", "怀疑的；skeptical about", "人格面具；形象（复数 personae）", "证明；遗嘱；a testament to"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0480", "subj": "英语", "type": "choice", "q": "「testimony」（n.）的意思是：", "opts": ["证词；见证；evidence", "……就到此为止；……也不过如此", "到目前为止（常配现在完成时）", "adj. 乐观的，乐观主义的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0481", "subj": "英语", "type": "choice", "q": "「textile」（n.）的意思是：", "opts": ["高达数百万；数量以百万计", "纺织品（adj.）纺织的", "水下的（adv.）在水下", "渗透到我们生活的每个角落"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0482", "subj": "英语", "type": "choice", "q": "「thanks to」（短语）的意思是：", "opts": ["多亏；幸得", "介入；干预", "肥胖（症）", "不可否认的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0483", "subj": "英语", "type": "choice", "q": "「that said」（短语）的意思是：", "opts": ["走进教室", "话虽如此", "微生物的", "取得突破"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0484", "subj": "英语", "type": "choice", "q": "「the back and forth of」（短语）的意思是：", "opts": ["……的来回往复", "主持人；仲裁者", "居住者；占用者", "接受者；收件人"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0485", "subj": "英语", "type": "choice", "q": "「the fall of」（短语）的意思是：", "opts": ["处罚；罚球；点球", "障眼法；虚张声势", "为……提供新见解", "……的衰落／倒塌"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0486", "subj": "英语", "type": "choice", "q": "「the last line of」（短语）的意思是：", "opts": ["焦躁不安的；好动的", "一丝不苟的；细致的", "……的最后一道防线", "用……制作切削工具"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0487", "subj": "英语", "type": "choice", "q": "「the silver lining」（短语）的意思是：", "opts": ["实现；具体化；突然出现", "大量的；实质的；坚固的", "重新出现；重新浮出水面", "一线希望；不幸中的好事"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0488", "subj": "英语", "type": "choice", "q": "「therapy」（n.）的意思是：", "opts": ["合并；融合；merge into", "治疗；疗法；therapy for", "踩踏；践踏；trample on", "规章；管制；regulations"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0489", "subj": "英语", "type": "choice", "q": "「think about doing」（短语）的意思是：", "opts": ["推理；论证", "扔掉；浪费", "从……出发", "考虑做某事"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0490", "subj": "英语", "type": "choice", "q": "「think nothing of it」（短语）的意思是：", "opts": ["强迫性的；过分在意的", "省的；地方的；狭隘的", "不把它当回事；不用谢", "甜味剂；好处（诱饵）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0491", "subj": "英语", "type": "choice", "q": "「threshold」（n.）的意思是：", "opts": ["提高意识；唤起关注", "多才多艺；多功能性", "突破边界；挑战极限", "门槛；阈值；临界点"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0492", "subj": "英语", "type": "choice", "q": "「thrifty」（adj.）的意思是：", "opts": ["随机地", "节俭的", "半导体", "零售商"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0493", "subj": "英语", "type": "choice", "q": "「thrive」（vi.）的意思是：", "opts": ["自卫；in self-defense 出于自卫", "激励；激发；motivate sb to do", "接待；前台；反响；reception desk", "兴旺；茁壮成长；thrive on 因……兴旺"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0494", "subj": "英语", "type": "choice", "q": "「throw away」（短语）的意思是：", "opts": ["一对一关注", "扔掉；浪费", "不可否认的", "把谜题当作"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0495", "subj": "英语", "type": "choice", "q": "「tighten rules」（短语）的意思是：", "opts": ["作为警示", "陷入麻烦", "收紧规定", "拖慢创新"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0496", "subj": "英语", "type": "choice", "q": "「time-sensitive」（adj.）的意思是：", "opts": ["挑……的毛病；找出漏洞", "时效性强的；时间紧迫的", "马赛克；镶嵌画；拼合物", "大量的；实质的；坚固的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0497", "subj": "英语", "type": "choice", "q": "「timeless」（adj.）的意思是：", "opts": ["按需定制；made to order 定做", "悲观的；pessimistic about", "抢劫；armed robbery 持械抢劫", "adj. 永恒的；永不过时的；无时间限制的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0498", "subj": "英语", "type": "choice", "q": "「to order」（短语）的意思是：", "opts": ["悲观的；pessimistic about", "按需定制；made to order 定做", "抵抗的；抗……的；resistant to", "adj. 永恒的；永不过时的；无时间限制的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0499", "subj": "英语", "type": "choice", "q": "「to the point」（短语）的意思是：", "opts": ["切题；中肯；to the point of 到了……的程度", "adj. 未被注意的；go unnoticed 未被注意", "进修课程；补习班；refresher 指帮助重温旧知的东西", "义务；责任；have an obligation to do"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0500", "subj": "英语", "type": "choice", "q": "「to the point of」（短语）的意思是：", "opts": ["从一个座位换到", "为……额外付费", "到了……的地步", "修改某人的……"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0501", "subj": "英语", "type": "choice", "q": "「tolerate」（vt.）的意思是：", "opts": ["就在某人眼皮底下", "容忍；忍受；耐受", "产生影响；起作用", "导航；驾驭；应对"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0502", "subj": "英语", "type": "choice", "q": "「torture」（n.）的意思是：", "opts": ["精炼的；优雅的；提炼过的", "听起来真实；让人觉得可信", "纺织品（adj.）纺织的", "折磨；酷刑（vt.）折磨"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0503", "subj": "英语", "type": "choice", "q": "「toss sth in the bin」（短语）的意思是：", "opts": ["方法论；研究方法", "把某物扔进垃圾桶", "坚持；遵守；粘住", "在……之间的权衡"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0504", "subj": "英语", "type": "choice", "q": "「tourism」（n.）的意思是：", "opts": ["做测验", "社会的", "旅游业", "火山的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0505", "subj": "英语", "type": "choice", "q": "「trade-off between」（短语）的意思是：", "opts": ["被宠坏的；变质的", "在……之间的权衡", "一刀切的；通用的", "……的衰落／倒塌"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0506", "subj": "英语", "type": "choice", "q": "「tragedy」（n.）的意思是：", "opts": ["资格；条件；a qualification for", "开始（且持续）；set in motion 启动", "n. 营养物、养分（n. nutrition 营养）", "n. 悲剧；惨事、灾难（反义 comedy 喜剧）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0507", "subj": "英语", "type": "choice", "q": "「train sb on sth」（短语）的意思是：", "opts": ["把 A 看作 B", "把某物扔进垃圾桶", "在某事上培训某人", "导航；驾驭；应对"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0508", "subj": "英语", "type": "choice", "q": "「trait」（n.）的意思是：", "opts": ["马赛克；镶嵌画；拼合物", "n. 特征、特点、品质", "努力做某事；难以做某事", "135 分之一的可能性"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0509", "subj": "英语", "type": "choice", "q": "「trample」（v.）的意思是：", "opts": ["phr. 捡起；学会；接人；加速", "phr. 出现、露面；显露、显出", "踩踏；践踏；trample on", "phr. 使遭受，使经历；取决于"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0510", "subj": "英语", "type": "choice", "q": "「transcend」（vt.）的意思是：", "opts": ["多亏；幸得", "超越；胜过", "微粒；粒子", "引领潮流者"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0511", "subj": "英语", "type": "choice", "q": "「transcript」（n.）的意思是：", "opts": ["坚持；遵守；粘住", "虚拟的；实际上的", "成绩单；文字记录", "流动性；移动能力"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0512", "subj": "英语", "type": "choice", "q": "「transform」（vt.）的意思是：", "opts": ["n. 学者；奖学金获得者；scholarship n. 奖学金、学问", "v. 使改变、使变形、使转化（n. transformation 转变）", "v. 保护、保存；腌制；n. 保护区；preservation n. 保护", "v. 反映、反射；反思、仔细考虑；reflection n. 反映、倒影"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0513", "subj": "英语", "type": "choice", "q": "「transition」（n.）的意思是：", "opts": ["v. 保护、保存；腌制；n. 保护区；preservation n. 保护", "n. 学者；奖学金获得者；scholarship n. 奖学金、学问", "n. 过渡、转变；transition from...to... 从…过渡到…", "v. 反映、反射；反思、仔细考虑；reflection n. 反映、倒影"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0514", "subj": "英语", "type": "choice", "q": "「transitional」（adj.）的意思是：", "opts": ["存钱；把钱留出来", "过渡的；过渡期的", "v. 反对；对抗", "从……角度看问题"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0515", "subj": "英语", "type": "choice", "q": "「translate to」（短语）的意思是：", "opts": ["n. 障碍、阻碍；obstacle to …的障碍", "资格；条件；a qualification for", "转化为；导致；translate into 更常见", "n. 悲剧；惨事、灾难（反义 comedy 喜剧）"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0516", "subj": "英语", "type": "choice", "q": "「transmit」（vt.）的意思是：", "opts": ["传送；传播；传染", "物质；实质；要点", "可行的；行得通的", "船舰；容器；血管"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0517", "subj": "英语", "type": "choice", "q": "「treasure」（n.）的意思是：", "opts": ["修剪；削减（adj.）整齐的", "与……斗争；在……上有困难", "n. 珍宝；财富；v. 珍视", "行人（adj.）平庸的；步行的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0518", "subj": "英语", "type": "choice", "q": "「treaty」（n.）的意思是：", "opts": ["条约；协定", "从小处着手", "起重要作用", "把闹钟定在"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0519", "subj": "英语", "type": "choice", "q": "「trendsetter」（n.）的意思是：", "opts": ["同时发生的", "一对一关注", "通知；通告", "引领潮流者"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0520", "subj": "英语", "type": "choice", "q": "「trial and error」（短语）的意思是：", "opts": ["真诚的；诚挚的", "通过阅读去发现", "反复试验；试错", "独自的；孤独的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0521", "subj": "英语", "type": "choice", "q": "「tricky」（adj.）的意思是：", "opts": ["转化为；导致；translate into 更常见", "不断增加的；mounting evidence", "更好的；优越的（n.）上级；superior to", "adj. 棘手的；狡猾的；trick n. 诡计"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0522", "subj": "英语", "type": "choice", "q": "「trigger a controversy」（短语）的意思是：", "opts": ["高度评价", "经常使用", "引发争议", "心理学家"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0523", "subj": "英语", "type": "choice", "q": "「trigger widespread concern」（短语）的意思是：", "opts": ["特异性；明确性", "把某事进行到底", "机制；机械装置", "引发广泛的……"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0524", "subj": "英语", "type": "choice", "q": "「trillion」（n.）的意思是：", "opts": ["谋生", "万亿", "家禽", "湿地"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0525", "subj": "英语", "type": "choice", "q": "「trim」（vt.）的意思是：", "opts": ["adj. 乐观的，乐观主义的", "n. 珍宝；财富；v. 珍视", "n. 敏感性；灵敏度；敏感度", "修剪；削减（adj.）整齐的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0526", "subj": "英语", "type": "choice", "q": "「trivial」（adj.）的意思是：", "opts": ["用……制作切削工具", "琐碎的；微不足道的", "乘；成倍增加；繁殖", "土壤（vt.）弄脏"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0527", "subj": "英语", "type": "choice", "q": "「try one's hand at」（短语）的意思是：", "opts": ["可再生的；可续期的", "可辨认的；认得出的", "尝试做（某项技能）", "把 A 误认为 B"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0528", "subj": "英语", "type": "choice", "q": "「tsunami」（n.）的意思是：", "opts": ["疟疾", "海啸", "谋生", "家禽"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0529", "subj": "英语", "type": "choice", "q": "「turn out to be」（短语）的意思是：", "opts": ["受访者；回答者", "带着干净的……", "机制；机械装置", "结果是；证明是"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0530", "subj": "英语", "type": "choice", "q": "「turn sth to one's advantage」（短语）的意思是：", "opts": ["把某物转化为自己的……", "潜艇（adj.）水下的", "n. 个性；性格；名人", "投入；猛冲进；突然陷入"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0531", "subj": "英语", "type": "choice", "q": "「turn the pages of」（短语）的意思是：", "opts": ["修改某人的……", "翻动……的书页", "意识到；醒悟到", "给某人的印象是"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0532", "subj": "英语", "type": "choice", "q": "「turn the pages of a book」（短语）的意思是：", "opts": ["翻书页", "空间的", "搬出去", "走捷径"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0533", "subj": "英语", "type": "choice", "q": "「turn to ... for support」（短语）的意思是：", "opts": ["受访者；回答者", "提高……的风险", "向……寻求支持", "监管的；规章的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0534", "subj": "英语", "type": "choice", "q": "「turn to the figures」（短语）的意思是：", "opts": ["微生物的", "转向数据", "物种歧视", "走出前门"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0535", "subj": "英语", "type": "choice", "q": "「tutoring」（n.）的意思是：", "opts": ["除……之外", "根据；基于", "磨损；损耗", "辅导；家教"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0536", "subj": "英语", "type": "choice", "q": "「uncover」（vt.）的意思是：", "opts": ["揭开；发现；揭露", "与……保持相关性", "流动性；移动能力", "方法论；研究方法"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0537", "subj": "英语", "type": "choice", "q": "「undeniable」（adj.）的意思是：", "opts": ["体重不足的", "凝视；窥视", "不可否认的", "为某人送行"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0538", "subj": "英语", "type": "choice", "q": "「under one's nose」（短语）的意思是：", "opts": ["把某物扔进垃圾桶", "就在某人眼皮底下", "在……期间；经过", "v. 反对；对抗"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0539", "subj": "英语", "type": "choice", "q": "「under pressure」（短语）的意思是：", "opts": ["重新出现；重新浮出水面", "登记表示兴趣；报名意向", "phr. 处于压力之下", "135 分之一的可能性"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0540", "subj": "英语", "type": "choice", "q": "「undergo close inspections」（短语）的意思是：", "opts": ["开始独自旅行", "给人错误印象", "没有不敬之意", "接受严格检查"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0541", "subj": "英语", "type": "choice", "q": "「undergo review」（短语）的意思是：", "opts": ["提高标准", "接受预订", "接受审查", "艰难地做"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0542", "subj": "英语", "type": "choice", "q": "「undergraduate」（n.）的意思是：", "opts": ["本科生", "在度假", "谨慎地", "翻书页"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0543", "subj": "英语", "type": "choice", "q": "「underprivileged」（adj.）的意思是：", "opts": ["n. 衣柜；全部服装", "强迫性的；过分在意的", "贫困的；社会地位低的", "揭露；启示；意外发现"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0544", "subj": "英语", "type": "choice", "q": "「underwater」（adj.）的意思是：", "opts": ["水下的（adv.）在水下", "高达数百万；数量以百万计", "听起来真实；让人觉得可信", "修改；修订；复习（英式）"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0545", "subj": "英语", "type": "choice", "q": "「underweight」（adj.）的意思是：", "opts": ["辅导；家教", "体重不足的", "向……致敬", "水银；水星"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0546", "subj": "英语", "type": "choice", "q": "「undetectable」（adj.）的意思是：", "opts": ["无法探测的；察觉不到的", "重新出现；重新浮出水面", "足智多谋的；善于应变的", "难以想象的；不可接受的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0547", "subj": "英语", "type": "choice", "q": "「unfold」（v.）的意思是：", "opts": ["反复试验；试错", "为……额外付费", "展开；逐渐显露", "从一个座位换到"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0548", "subj": "英语", "type": "choice", "q": "「unidiomatic」（adj.）的意思是：", "opts": ["不符合习惯用法的", "方法论；研究方法", "n. 野火；山火", "轻松地；轻而易举"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0549", "subj": "英语", "type": "choice", "q": "「unmanned」（adj.）的意思是：", "opts": ["琐碎的；微不足道的", "无人的；无人驾驶的", "在……上带头；主导", "乘；成倍增加；繁殖"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0550", "subj": "英语", "type": "choice", "q": "「unnoticed」（adj.）的意思是：", "opts": ["adj. 未被注意的；go unnoticed 未被注意", "偏好；偏爱；have a preference for", "放弃；辞职；quit-quit-quit（过去式同形）", "n. 卫生；卫生设施；sanitary adj. 卫生的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0551", "subj": "英语", "type": "choice", "q": "「unpredictability」（n.）的意思是：", "opts": ["为某人送行", "不可预测性", "起关键作用", "源于；来自"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0552", "subj": "英语", "type": "choice", "q": "「unrealistic」（adj.）的意思是：", "opts": ["不现实的", "下定决心", "过去几年", "费力去做"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0553", "subj": "英语", "type": "choice", "q": "「unthinkable」（adj.）的意思是：", "opts": ["135 分之一的可能性", "难以想象的；不可接受的", "n. 遗迹、遗物、文物", "时效性强的；时间紧迫的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0554", "subj": "英语", "type": "choice", "q": "「unwavering」（adj.）的意思是：", "opts": ["偶尔；罕见情况下", "保护某人免受……", "坚定的；不动摇的", "成绩单；文字记录"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0555", "subj": "英语", "type": "choice", "q": "「up to now」（短语）的意思是：", "opts": ["到目前为止（常配现在完成时）", "phr. 扩大规模，按比例增加", "修剪；削减（adj.）整齐的", "v. 管理、控制；调节，调整"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0556", "subj": "英语", "type": "choice", "q": "「upgrade」（vt.）的意思是：", "opts": ["n./v. 营救、援救", "足智多谋的；善于应变的", "投入；猛冲进；突然陷入", "升级；提升（n.）升级"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0557", "subj": "英语", "type": "choice", "q": "「uphold」（vt.）的意思是：", "opts": ["v. 维持（原判），维护；支持，赞成", "迈开腿走进（原表表述不全，按字面记）", "奇迹（vi.）惊叹；marvel at", "留心的；正念的；mindful of"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0558", "subj": "英语", "type": "choice", "q": "「urgency」（n.）的意思是：", "opts": ["接待；前台；反响；reception desk", "紧迫性；a sense of urgency", "小测验（vt.）提问；take a quiz", "v. 使瘫痪；paralysis n. 瘫痪"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0559", "subj": "英语", "type": "choice", "q": "「used to」（短语）的意思是：", "opts": ["高达数百万；数量以百万计", "水下的（adv.）在水下", "adj. 自发的；自然的", "过去常常（后接动词原形）"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0560", "subj": "英语", "type": "choice", "q": "「utility」（n.）的意思是：", "opts": ["公用事业；效用", "翻动……的书页", "使某人极度紧张", "居住者；占用者"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0561", "subj": "英语", "type": "choice", "q": "「validity」（n.）的意思是：", "opts": ["到了……的地步", "引出……的问题", "闲置；无所事事", "有效性；正当性"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0562", "subj": "英语", "type": "choice", "q": "「value A above B」（短语）的意思是：", "opts": ["把 A 看得比 B 重要", "n. 耐心；忍耐力；毅力", "水下的（adv.）在水下", "纺织品（adj.）纺织的"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0563", "subj": "英语", "type": "choice", "q": "「variation」（n.）的意思是：", "opts": ["虚拟的；实际上的", "可测量的；显著的", "在……期间；经过", "变化；变异；变体"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0564", "subj": "英语", "type": "choice", "q": "「vary with」（短语）的意思是：", "opts": ["使某人免于做", "随……而变化", "达到峰值产量", "预订一个房间"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0565", "subj": "英语", "type": "choice", "q": "「vegan」（n.）的意思是：", "opts": ["adj. 乐观的，乐观主义的", "潜水器（adj.）可潜水的", "海绵（v.）用海绵擦；揩油", "纯素食者（adj.）纯素的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0566", "subj": "英语", "type": "choice", "q": "「venture」（n.）的意思是：", "opts": ["phr. 指向；表明，暗示", "与……斗争；在……上有困难", "冒险事业；企业（v.）冒险", "纯素食者（adj.）纯素的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0567", "subj": "英语", "type": "choice", "q": "「versatility」（n.）的意思是：", "opts": ["没有通往……的捷径", "n. 杰作、代表作", "把 A 误认为 B", "多才多艺；多功能性"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0568", "subj": "英语", "type": "choice", "q": "「vessel」（n.）的意思是：", "opts": ["船舰；容器；血管", "过早的；不成熟的", "修复；恢复；重建", "在……期间；经过"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0569", "subj": "英语", "type": "choice", "q": "「viable」（adj.）的意思是：", "opts": ["在发展中国家发生", "认错人；身份误认", "变化；变异；变体", "可行的；能存活的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0570", "subj": "英语", "type": "choice", "q": "「vigorous」（adj.）的意思是：", "opts": ["使正常化；使常态化", "有力的；精力充沛的", "多才多艺；多功能性", "悖论；自相矛盾的事"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0571", "subj": "英语", "type": "choice", "q": "「viral」（adj.）的意思是：", "opts": ["绿洲；避难处（复数 oases）", "规章；管制；regulations", "登记；注册；显示（n.）登记簿", "病毒的；走红的；go viral"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0572", "subj": "英语", "type": "choice", "q": "「virtual」（adj.）的意思是：", "opts": ["虚拟的；实际上的", "在……之间的权衡", "认错人；身份误认", "与……保持相关性"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0573", "subj": "英语", "type": "choice", "q": "「visibility」（n.）的意思是：", "opts": ["把标准定得很低", "主持人；仲裁者", "意识到；醒悟到", "可见度；知名度"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0574", "subj": "英语", "type": "choice", "q": "「visualize」（vt.）的意思是：", "opts": ["风景优美的；scenic spot 景点", "前景；可能性；job prospects", "使形象化；想象；英式 visualise", "谈判；协商；negotiate with"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0575", "subj": "英语", "type": "choice", "q": "「volcanic」（adj.）的意思是：", "opts": ["半导体", "随机地", "走捷径", "火山的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0576", "subj": "英语", "type": "choice", "q": "「volcanologist」（n.）的意思是：", "opts": ["走出前门", "细微差别", "火山学家", "微生物的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0577", "subj": "英语", "type": "choice", "q": "「wake up to」（短语）的意思是：", "opts": ["意识到；醒悟到", "在……之间切换", "感官的；感觉的", "成交；卖出一件"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0578", "subj": "英语", "type": "choice", "q": "「walk past」（短语）的意思是：", "opts": ["推理；论证", "把谜题当作", "走过；路过", "结果；结局"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0579", "subj": "英语", "type": "choice", "q": "「wardrobe」（n.）的意思是：", "opts": ["省的；地方的；狭隘的", "n. 衣柜；全部服装", "phr. 导致；造成", "回应；对……做出反应"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0580", "subj": "英语", "type": "choice", "q": "「wear and tear」（短语）的意思是：", "opts": ["超越；胜过", "一对一关注", "磨损；损耗", "摆脱；抖掉"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0581", "subj": "英语", "type": "choice", "q": "「wear out」（短语）的意思是：", "opts": ["先驱（vt.）开创", "用坏；使疲惫；磨损", "挑衅的；引发思考的", "垃圾；废话（英式）"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0582", "subj": "英语", "type": "choice", "q": "「welfare」（n.）的意思是：", "opts": ["谈判；协商；negotiate with", "使形象化；想象；英式 visualise", "n. 福利、福祉、安康；社会福利（救济）", "v. 复制、再现、仿制；adj. 复制的"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0583", "subj": "英语", "type": "choice", "q": "「well-being」（n.）的意思是：", "opts": ["幸福感；健康状况", "坚持；遵守；粘住", "……的衰落／倒塌", "导航；驾驭；应对"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0584", "subj": "英语", "type": "choice", "q": "「wellness」（n.）的意思是：", "opts": ["走过；路过", "摆脱；抖掉", "健康；养生", "说服；信念"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0585", "subj": "英语", "type": "choice", "q": "「wetland」（n.）的意思是：", "opts": ["湿地", "阳光", "谋生", "弥补"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0586", "subj": "英语", "type": "choice", "q": "「when it comes to」（短语）的意思是：", "opts": ["利用；开发；接通", "变化；变异；变体", "谈到；就……而言", "保护某人免受……"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0587", "subj": "英语", "type": "choice", "q": "「wholesome」（adj.）的意思是：", "opts": ["马赛克；镶嵌画；拼合物", "135 分之一的可能性", "预选赛；资格赛；限定词", "有益健康的；身心健全的"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0588", "subj": "英语", "type": "choice", "q": "「wildfire」（n.）的意思是：", "opts": ["范围从……到……", "继续前行；换话题", "n. 野火；山火", "推翻；撤销；翻倒"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0589", "subj": "英语", "type": "choice", "q": "「with a clean」（短语）的意思是：", "opts": ["带着干净的……", "人格；做人资格", "几乎没有；极少", "专业化；专门化"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0590", "subj": "英语", "type": "choice", "q": "「with cautious」（短语）的意思是：", "opts": ["做测验", "谨慎地", "旅游业", "搬出去"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0591", "subj": "英语", "type": "choice", "q": "「with ease」（短语）的意思是：", "opts": ["轻松地；轻而易举", "源于；由……造成", "就在某人眼皮底下", "传送；传播；传染"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0592", "subj": "英语", "type": "choice", "q": "「with good」（短语）的意思是：", "opts": ["对……构成危险", "单调的；乏味的", "凭着良好的……", "慢看；慢慢端详"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0593", "subj": "英语", "type": "choice", "q": "「with the aim of」（短语）的意思是：", "opts": ["以……为目的", "为……说好话", "拖延；拖延症", "使某人免于做"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0594", "subj": "英语", "type": "choice", "q": "「with the exception of」（短语）的意思是：", "opts": ["把闹钟定在", "怀旧；乡愁", "拆开；拆解", "除……之外"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0595", "subj": "英语", "type": "choice", "q": "「within walking distance」（短语）的意思是：", "opts": ["步行可达", "不现实的", "引领潮流", "高度评价"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0596", "subj": "英语", "type": "choice", "q": "「work in perfect concert」（短语）的意思是：", "opts": ["特异性；明确性", "协调一致地运作", "没有……的迹象", "敷衍的；马虎的"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0597", "subj": "英语", "type": "choice", "q": "「work in sb's best interests」（短语）的意思是：", "opts": ["土壤（vt.）弄脏", "焦躁不安的；好动的", "符合某人的最大利益", "做出反应并从中学习"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0598", "subj": "英语", "type": "choice", "q": "「work through」（短语）的意思是：", "opts": ["为……额外付费", "剩余的；残留的", "受访者；回答者", "逐步解决；熬过"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0599", "subj": "英语", "type": "choice", "q": "「work together to」（短语）的意思是：", "opts": ["条约；协定", "神经可塑性", "共同努力去", "拆开；拆解"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0600", "subj": "英语", "type": "choice", "q": "「work together to clean」（短语）的意思是：", "opts": ["共同努力清理", "为……说好话", "开始独自旅行", "稳定；稳定性"], "a": 0, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0601", "subj": "英语", "type": "choice", "q": "「workshop」（n.）的意思是：", "opts": ["大理石；弹珠", "逼自己更努力", "错过（机会）", "车间；研讨会"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0602", "subj": "英语", "type": "choice", "q": "「worthwhile」（adj.）的意思是：", "opts": ["病毒的；走红的；go viral", "在……上大手笔花钱（英式口语）", "adj. 值得的、值得花时间的", "哀悼；mourn for sb"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0603", "subj": "英语", "type": "choice", "q": "「wreak havoc」（短语）的意思是：", "opts": ["违法者；罪犯", "心理与社会的", "产生深远影响", "造成严重破坏"], "a": 3, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0604", "subj": "英语", "type": "choice", "q": "「yield peak」（短语）的意思是：", "opts": ["大理石；弹珠", "达到峰值产量", "练习自我……", "产生深远影响"], "a": 1, "tag": "词汇/M-Z", "d": "2026-12-04"}
+{"id": "MZ0605", "subj": "英语", "type": "choice", "q": "「zoom out」（短语）的意思是：", "opts": ["回应；对……做出反应", "让听众做好……的准备", "拉远镜头；从宏观上看", "万神殿；一群杰出人物"], "a": 2, "tag": "词汇/M-Z", "d": "2026-12-04"}
