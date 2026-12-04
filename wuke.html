@@ -62,7 +62,8 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .cardbox.small{min-height:0;padding:16px}
 .cardbox.small .cardtext{font-size:19px}
 .modrow button{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
-</style></head><body><div id="app"></div>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head><body><div id="app"></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
 <div class="handle"></div><div id="panelbody"></div></div></div>
 <script>
@@ -685,4 +686,18 @@ setInterval(function(){
 applyRemote(get(remoteKey(), null));
 app.innerHTML = splash();
 syncRemote();
-</script></body></html>
+</script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(root){
+    if(!window.renderMathInElement) return;
+    try{renderMathInElement(root,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','style','textarea','option'],ignoredClasses:['katex','katex-display']});}catch(e){}
+  }
+  var t=null;
+  var obs=new MutationObserver(function(){ if(t) return; t=setTimeout(function(){t=null;render(document.body);},120); });
+  function boot(){ render(document.body); obs.observe(document.body,{childList:true,subtree:true}); }
+  if(window.renderMathInElement) boot(); else window.addEventListener('load',function(){ if(window.renderMathInElement) boot(); });
+})();
+</script>
+</body></html>
