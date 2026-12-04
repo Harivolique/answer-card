@@ -100,6 +100,53 @@ const GAPS = [1, 2, 4, 7, 15, 30, 60];
 const RETIRE_AT = 6;
 function keyOf(mid, id){ return mid + '::' + id; }
 
+function applyRemote(rd){
+  if(!rd) return;
+  (rd.mods || []).forEach(function(m){
+    MODS = MODS.filter(function(x){ return x.name !== m.name; });
+    MODS.push({ id: 'r-' + m.name, name: m.name, items: m.items || [] });
+  });
+  RPAR = rd.params || {};
+}
+function remoteKey(){ return 'remote-v1:' + (CFG.remote || '-'); }
+function remoteLine(){
+  const rd = get(remoteKey(), null);
+  if(!rd) return '';
+  const d = rd.date || '';
+  return '<div class="hint" style="margin:4px 0 0">远端模块 ' + (rd.mods || []).length + ' 个｜参数 ' + ((rd.params && (rd.params.revive || []).length) || 0) + ' 条｜' + d + '</div>';
+}
+async function syncRemote(){
+  const url = CFG.remote;
+  if(!url || !/^https?:/.test(location.protocol)) return;
+  try{
+    const r = await fetch(url, { cache: 'no-store' });
+    if(!r.ok) return;
+    const man = await r.json();
+    const mods = [];
+    for(const m of (man.mods || [])){
+      try{
+        const rr = await fetch(m.file, { cache: 'no-store' });
+        if(!rr.ok) continue;
+        const txt = await rr.text();
+        const items = txt.split('\n').filter(Boolean).map(function(l){
+          try{ return JSON.parse(l); }catch(e){ return null; }
+        }).filter(Boolean);
+        if(items.length) mods.push({ name: m.name, items: items });
+      }catch(e){}
+    }
+    let params = null;
+    if(man.params){
+      try{ const pr = await fetch(man.params, { cache: 'no-store' }); if(pr.ok) params = await pr.json(); }catch(e){}
+    }
+    if(!mods.length && !params) return;
+    const rd = { date: man.date || '', ts: Date.now(), mods: mods, params: params };
+    set(remoteKey(), rd);
+    applyRemote(rd);
+    if(!D.started) app.innerHTML = splash();
+  }catch(e){}
+}
+
+
 /* ---------- 选题池 ---------- */
 function pool(){
   const out = [];
@@ -273,7 +320,7 @@ function splash(){
   const clear = st.due === 0 && st.fresh === 0 && st.later > 0;
   return `<div class="top"><span>${td()} ${wd()}</span><span>${S.minutes ? S.minutes + ' 分钟' : '不限时'}</span></div>
   <h1 id="t">答题器</h1>
-  <div class="sub">${MODS.filter(on).length} 个模块已启用</div>
+  <div class="sub">${MODS.filter(on).length} 个模块已启用</div>${remoteLine()}
   <div class="deck">
     <div><span>到期</span><div class="big-num">${st.due}</div></div>
     <div><span>没练过</span><div class="big-num">${st.fresh}</div></div>
@@ -620,4 +667,6 @@ setInterval(function(){
 }, 1000);
 
 app.innerHTML = splash();
+applyRemote(get(remoteKey(), null));
+syncRemote();
 </script></body></html>
