@@ -373,7 +373,7 @@ function openSheet(){
     <button class="btn" style="font-size:15px;padding:12px" onclick="pasteBox()">粘贴导入</button></div>
     <div class="sec">范围</div>${chips('range', [['due','今天该背的'],['all','全部'],['fresh','没练过'],['wrong','错题']])}
     <div class="sec">题型</div>${chips('type', [['all','都要'],['write','只默写'],['choice','只选择']])}
-    <div class="sec">盲卡（正面背面随机）</div>${chips('card', [[false,'关'],[true,'开']])}
+    ${chips('card', [[false,'选择式'], [true,'盲卡式 · 正反随机']])}
     <div class="sec">学科</div>${chips('subj', subs.map(x => [x, x]))}
     <div class="sec">限时</div>${chips('minutes', [[0,'不限'],[15,'15 分'],[25,'25 分'],[45,'45 分'],[60,'60 分']])}
     <div class="sec">反馈</div>${chips('fb', [['quiet','安静'],['word','短话'],['full','表情包']])}
