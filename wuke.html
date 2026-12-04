@@ -169,13 +169,21 @@ async function syncRemote(){
   const url = CFG.remote;
   if(!url || !/^https?:/.test(location.protocol)) return;
   try{
-    const r = await fetch(url, { cache: 'no-store' });
+    // manifest 每次都绕过 CDN（2KB 而已）；模块文件按 v 取，v 没变就不重拉
+    const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now(), { cache: 'no-store' });
     if(!r.ok) return;
     const man = await r.json();
+    const V = encodeURIComponent(man.v || man.date || String(Date.now()));
+    const cached = get(remoteKey(), null);
+    if(cached && man.v && cached.v === man.v && (cached.mods || []).length){
+      applyRemote(cached);
+      if(!D.started) app.innerHTML = splash();
+      return;
+    }
     const mods = [];
     for(const m of (man.mods || [])){
       try{
-        const rr = await fetch(m.file, { cache: 'no-store' });
+        const rr = await fetch(m.file + '?v=' + V, { cache: 'no-store' });
         if(!rr.ok) continue;
         const txt = await rr.text();
         const items = txt.split('\n').filter(Boolean).map(function(l){
@@ -189,7 +197,7 @@ async function syncRemote(){
       try{ const pr = await fetch(man.params, { cache: 'no-store' }); if(pr.ok) params = await pr.json(); }catch(e){}
     }
     if(!mods.length && !params) return;
-    const rd = { date: man.date || '', ts: Date.now(), mods: mods, params: params };
+    const rd = { date: man.date || '', v: man.v || '', ts: Date.now(), mods: mods, params: params };
     set(remoteKey(), rd);
     applyRemote(rd);
     if(!D.started) app.innerHTML = splash();
