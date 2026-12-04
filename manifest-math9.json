@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-04",
+ "mods": [
+  {
+   "name": "今日新料",
+   "file": "m9.jsonl",
+   "n": 32
+  },
+  {
+   "name": "回炉",
+   "file": "m9r.jsonl",
+   "n": 4
+  }
+ ],
+ "params": "m-params.json"
+}
