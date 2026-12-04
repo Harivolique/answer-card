@@ -54,7 +54,14 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mini{font-size:13px;color:var(--muted);padding:8px 0}
 .quit{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 6px;margin-left:6px;letter-spacing:.1em}
-.modrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.modrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.modrow .full{flex-basis:100%;width:100%}
+.modrow.off{opacity:.45}
+.modrow.off .mname{text-decoration:line-through}
+.modrow.on .mname::before{content:"●";color:var(--ink);margin-right:6px}
+.modrow.off .mname::before{content:"○";color:var(--muted);margin-right:6px}
+.fbrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.fbrow b{font-family:"Songti SC",serif;font-size:18px}
 .cardbox{background:var(--card);border:1px solid var(--line);padding:30px 20px;margin:8px 0 18px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .cardtext{font:600 26px/1.5 "Songti SC","Noto Serif SC",serif;letter-spacing:.02em;word-break:break-word}
 .cardline{width:60px;height:1px;background:var(--line);margin:16px 0}
@@ -82,8 +89,8 @@ function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
 
 const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2', LS_DAY = 'day-' + td();
 let MODS = (CFG.mods || [{ id: 'base', name: '内置清单', items: BASE_ITEMS }]).concat(get(LS_MOD, []));
-let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部',
-                     minutes: CFG.minutes, sound: true, fb: 'full', card: false });
+let S = Object.assign({ disabled: [], range: 'due', type: 'all', subj: '全部',
+                        minutes: CFG.minutes, sound: true, fb: 'full', card: false }, get(LS_ST, {}));
 if(!S.disabled) S.disabled = [];
 if(S.card === undefined) S.card = false;
 if(!S.fb) S.fb = (S.mascot === false ? 'quiet' : 'full');
@@ -126,9 +133,10 @@ function effM(r){
   if(!r || !r.last) return m;
   return decayM(m, daysSince(r.last));
 }
-function bumpM(m, ok){
-  if(ok) return Math.min(MMAXX, Math.round(m + (MMAXX - m) * 0.30));
-  return Math.max(MMIN, Math.round(m * 0.5));
+function bumpM(m, ok, mode){
+  const anki = mode === 'anki';
+  if(ok) return Math.min(MMAXX, Math.round(m + (MMAXX - m) * (anki ? 0.45 : 0.30)));
+  return Math.max(MMIN, Math.round(m * (anki ? 0.45 : 0.55)));
 }
 function mTone(m){ return m >= 600 ? 'good' : (m >= 300 ? 'warn' : 'bad'); }
 function weakMods(limit){
@@ -189,7 +197,7 @@ async function syncRemote(){
         const items = txt.split('\n').filter(Boolean).map(function(l){
           try{ return JSON.parse(l); }catch(e){ return null; }
         }).filter(Boolean);
-        if(items.length) mods.push({ name: m.name, items: items });
+        mods.push({ name: m.name, items: items });   // 空模块也照实替换，别让旧内置顶上来
       }catch(e){}
     }
     let params = null;
@@ -224,18 +232,18 @@ function filtered(){
   });
 }
 function stat(list){
-  const t = td(); let due = 0, fresh = 0, later = 0, retired = 0, sum = 0, low = 0;
+  const t = td(); let due = 0, fresh = 0, later = 0, retired = 0, sum = 0, low = 0, n = 0;
+  let fbYes = 0, fbNo = 0;
   list.forEach(function(x){
     const r = SRS[x._k];
     const m = effM(r);
-    sum += m;
-    if(m < 200) low++;
+    if(x.fb === false) fbNo++; else { fbYes++; sum += m; n++; if(m < 200) low++; }
     if(!r){ fresh++; return; }
     if(r.retired){ retired++; return; }
     if(r.due && r.due <= t) due++; else later++;
   });
   return { due: due, fresh: fresh, later: later, retired: retired, total: list.length,
-           avg: list.length ? Math.round(sum / list.length) : 0, low: low };
+           avg: n ? Math.round(sum / n) : 0, low: low, fbYes: fbYes, fbNo: fbNo };
 }
 function buildQueue(){
   let list = filtered();
@@ -285,9 +293,9 @@ function mix(list){
   }
   return out.concat(rest.slice(ic)).concat(wr.slice(iw));
 }
-function srsMark(item, ok){
+function srsMark(item, ok, mode){
   const r = SRS[item._k] || { n: 0, right: 0, wrong: 0, lapse: 0, due: '', last: '', m: M0 };
-  r.m = bumpM(effM(r), ok);
+  r.m = bumpM(effM(r), ok, mode);
   if(ok){
     r.n = Math.min((r.n || 0) + 1, GAPS.length); r.right++;
     if(r.n >= RETIRE_AT){ r.retired = td(); r.due = ''; }
@@ -403,7 +411,9 @@ function splash(){
     <div><span>没练过</span><div class="big-num">${st.fresh}</div></div>
     <div><span>熟练度</span><div class="big-num">${st.avg}</div></div>
   </div>
-  <div class="mini" style="margin:-10px 0 14px">满分 1000 · 起步 270 · 未到期 ${st.later} 条 · 低于 200 的 ${st.low} 条</div>
+  <div class="mini" style="margin:-10px 0 14px">满分 1000 · 起步 270 · 低于 200 的 ${st.low} 条 · 到期 ${st.due}</div>
+  <div class="fbrow"><span>要反馈（改熟练度）</span><b>${st.fbYes}</b></div>
+  <div class="fbrow"><span>不反馈（只练不记）</span><b>${st.fbNo}</b></div>
   ${clear ? '<div class="hint" style="margin:-8px 0 16px">今天到期的都清完了，剩下的在盒子里睡着。<br>想再练，就点下面这个——它会把全部题放出来。</div>' : ''}
   <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
   <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>`;
@@ -422,7 +432,7 @@ function openSheet(){
   pool().forEach(function(x){ if(subs.indexOf(x.subj) < 0) subs.push(x.subj); });
   const mods = MODS.map(function(m){
     const yes = on(m);
-    return '<div class="modrow"><div>' + esc(m.name) + ' <span class="mini">' + (m.items || []).length + ' 题</span></div>' +
+    return '<div class="modrow ' + (yes ? 'on' : 'off') + '"><div><span class="mname">' + esc(m.name) + '</span> <span class="mini">' + (m.items || []).length + ' 题' + ((m.items || []).filter(function(x){ return x.fb === false; }).length ? ' · 不反馈 ' + (m.items || []).filter(function(x){ return x.fb === false; }).length : '') + '</span></div>' +
       '<div class="row"><button onclick="onlyMod(\'' + m.id + '\')">只练</button>' +
       '<button onclick="toggleMod(\'' + m.id + '\')">' + (yes ? '停用' : '启用') + '</button>' +
       (m.id === 'base' ? '' : '<button onclick="dropMod(\'' + m.id + '\')">删除</button>') + '</div></div>';
@@ -443,6 +453,7 @@ function openSheet(){
     <div class="sec">数据</div>
     <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
     <div class="mini">平均熟练度 <b>${st.avg}</b>／1000 ｜ 低于 200 的 ${st.low} 条</div>
+    <div class="mini">要反馈 <b>${st.fbYes}</b> 条 ｜ 不反馈 <b>${st.fbNo}</b> 条（不反馈的不动熟练度）</div>
     <div class="row">${CFG.self ? '<button class="btn" style="font-size:15px;padding:12px" onclick="exportData()">导出进度</button>' : ''}
     <button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
     <div id="dump"></div>
@@ -451,7 +462,7 @@ function openSheet(){
     ${weakMods(6).map(function(r){
       return '<div class="modrow"><div>' + esc(r.name) + ' <span class="mini">平均 ' + r.avg + ' · ' + r.n + ' 条</span></div>' +
         '<div class="row"><button onclick="onlyMod(\'' + r.id + '\');closeSheet();startRun()">练这个</button></div>' +
-        '<div class="mini" style="width:100%;line-height:1.6;margin-top:2px">' +
+        '<div class="mini full" style="line-height:1.6;margin-top:2px">' +
         r.top.map(function(x){ return '· ' + esc(String(x.q || '').slice(0, 32)) + '（' + x.m + '）'; }).join('<br>') +
         '</div></div>';
     }).join('')}
@@ -567,7 +578,20 @@ function pasteGo(){
   ingest(v, '粘贴 ' + new Date().toLocaleTimeString().slice(0, 5));
 }
 function exportData(){
-  const bag = { date: td(), m0: M0, srs: SRS, today: { ok: D.ok, no: D.no, log: D.log } };
+  const f = D.fb || { anki: 0, choice: 0, ankiOk: 0, choiceOk: 0, skipped: 0 };
+  const bag = {
+    date: td(), m0: M0,
+    today: { ok: D.ok, no: D.no, log: D.log },
+    feedback: {
+      当日作答: D.ok + D.no,
+      要反馈条数: f.anki + f.choice,
+      其中盲卡: f.anki, 盲卡对: f.ankiOk,
+      其中选择题: f.choice, 选择题对: f.choiceOk,
+      不反馈条数: f.skipped,
+      熟练度条目: Object.keys(SRS).length
+    },
+    srs: SRS
+  };
   document.getElementById('dump').innerHTML = '<div class="sec">导出（全选复制）</div><textarea>' + esc(JSON.stringify(bag)) + '</textarea>';
 }
 
@@ -666,8 +690,15 @@ function barTop(){
     '<div class="gauge"><i style="width:' + pct + '%"></i></div></div>';
 }
 function next(ok, item, given){
+  const mode = S.card ? 'anki' : 'choice';
   D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
-  srsMark(item, ok);
+  D.fb = D.fb || { anki: 0, choice: 0, ankiOk: 0, choiceOk: 0, skipped: 0 };
+  if(item.fb === false){ D.fb.skipped++; }
+  else {
+    D.fb[mode]++;
+    if(ok) D.fb[mode === 'anki' ? 'ankiOk' : 'choiceOk']++;
+    srsMark(item, ok, mode);
+  }
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
   D.i++; set(LS_DAY, D); render();
 }
@@ -698,6 +729,7 @@ function finish(){
     '总题 ' + D.i + '/' + QUEUE.length + ' ｜ 对 ' + D.ok + ' ｜ 错 ' + D.no,
     '正确率 ' + (D.i ? Math.round(D.ok / D.i * 100) : 0) + '%',
     '用时 ' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超时 ' + Math.floor(over / 60) + ' 分）' : ''),
+    '要反馈 ' + (function(){ var f = D.fb || {}; return (f.anki || 0) + (f.choice || 0); })() + ' 条 ｜ 不反馈 ' + (function(){ var f = D.fb || {}; return f.skipped || 0; })() + ' 条 ｜ 盲卡 ' + (function(){ var f = D.fb || {}; return f.anki || 0; })() + ' 选择 ' + (function(){ var f = D.fb || {}; return f.choice || 0; })(),
     '记录：' + ((D.log || []).join(' ') || '无'),
     '错题：' + (D.wrong.map(w => w.id).join(' ') || '无'), '']
     .concat(D.wrong.map(w => w.id + '｜' + w.subj + '｜' + w.q + '｜我给：' + (w.given || '空') + '｜标准：' + (w.type === 'choice' && w.opts ? (('ABCD'[w.a] || '') + ' ' + (w.opts[w.a] || '')) : (Array.isArray(w.a) ? w.a.join('／') : String(w.a))))).join('\n');
@@ -710,6 +742,15 @@ function finish(){
     '<div class="kv"><span>错</span><b class="no">' + D.no + '</b></div>' +
     '<div class="kv"><span>正确率</span><b>' + (D.i ? Math.round(D.ok / D.i * 100) : 0) + '%</b></div>' +
     '<div class="kv"><span>用时</span><b>' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超 ' + Math.floor(over / 60) + ' 分）' : '') + '</b></div>' +
+    (function(){
+      var f = D.fb || { anki: 0, choice: 0, ankiOk: 0, choiceOk: 0, skipped: 0 };
+      return '<div class="sec" style="margin-top:20px">今天的反馈</div>' +
+        '<div class="fbrow"><span>要反馈（动了熟练度）</span><b>' + (f.anki + f.choice) + '</b></div>' +
+        '<div class="fbrow"><span>　盲卡</span><b>' + f.anki + '（对 ' + f.ankiOk + '）</b></div>' +
+        '<div class="fbrow"><span>　选择题</span><b>' + f.choice + '（对 ' + f.choiceOk + '）</b></div>' +
+        '<div class="fbrow"><span>不反馈（只练不记）</span><b>' + f.skipped + '</b></div>' +
+        '<div class="mini">盲卡记得算全功，选择题只算七成——同一张卡，质量不一样。</div>';
+    })() +
     '<p class="hint" style="margin-top:18px">把下面这段整段发给鱼，他就知道该往哪儿补。</p>' +
     '<textarea id="out">' + esc(txt) + '</textarea>' +
     '<div class="row"><button class="btn" onclick="copyOut()">复制</button><button class="btn" onclick="resetDay()">清空今天</button></div>' +
