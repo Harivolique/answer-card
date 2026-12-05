@@ -126,14 +126,21 @@ function daysSince(ds){
   const b = new Date(); b.setHours(0, 0, 0, 0);
   return Math.max(0, Math.round((b - a) / 86400000));
 }
+// 稳定度：熟练度的幂函数。低分爬得慢，高分才快。
+// S = 1 + 24·s^1.6（s = m/1000）；270 分约 4.1 天，900 分约 21 天
+function stabOf(m){
+  const s = Math.max(0, Math.min(1, m / MMAXX));
+  return 1 + 24 * Math.pow(s, 1.6);
+}
 function decayM(m, dt){
   if(dt <= 0) return m;
-  const S = 1 + 8 * (m / MMAXX);
-  return Math.max(MMIN, m * Math.exp(-dt / S));
+  return Math.max(MMIN, m * Math.exp(-dt / stabOf(m)));
 }
 function effM(r){
+  if(!r) return M0;
   const m = mOf(r);
-  if(!r || !r.last) return m;
+  if(r.retired) return m;          // 撤下的卡冻结，不再衰减
+  if(!r.last) return m;
   return decayM(m, daysSince(r.last));
 }
 // 0–10 自评：4 分是零点。4 以下掉，4 以上涨。a 是可信度（盲卡 1，选择题 0.75）
