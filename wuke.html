@@ -56,6 +56,9 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .quit{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 6px;margin-left:6px;letter-spacing:.1em}
 .modrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .modrow .full{flex-basis:100%;width:100%}
+.gbar{display:flex;gap:6px;margin:18px 0 6px}
+.gbar button{flex:1;padding:12px 0;font-size:15px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+.gbar button:active{background:var(--ink);color:var(--card)}
 .modrow.off{opacity:.45}
 .modrow.off .mname{text-decoration:line-through}
 .modrow.on .mname::before{content:"●";color:var(--ink);margin-right:6px}
@@ -133,10 +136,21 @@ function effM(r){
   if(!r || !r.last) return m;
   return decayM(m, daysSince(r.last));
 }
-function bumpM(m, ok, mode){
-  const anki = mode === 'anki';
-  if(ok) return Math.min(MMAXX, Math.round(m + (MMAXX - m) * (anki ? 0.45 : 0.30)));
-  return Math.max(MMIN, Math.round(m * (anki ? 0.45 : 0.55)));
+// 0–10 自评：4 分是零点。4 以下掉，4 以上涨。a 是可信度（盲卡 1，选择题 0.75）
+function bumpM(m, g, mode){
+  const a = (mode === 'anki') ? 1 : 0.75;
+  if(g >= 4){
+    const t = (g - 4) / 6;                       // 4→0, 10→1
+    return Math.min(MMAXX, Math.round(m + (MMAXX - m) * 0.50 * a * Math.pow(t, 1.4)));
+  }
+  const t = (4 - g) / 4;                          // 4→0, 0→1
+  return Math.max(MMIN, Math.round(m * (1 - 0.70 * a * Math.pow(t, 1.2))));
+}
+// 下次端上来的间隔：熟练度决定基准，分数决定系数
+function nextGap(m, g){
+  if(g <= 2) return 1;
+  const S = 1 + 20 * (m / MMAXX);
+  return Math.max(1, Math.round(S * (0.25 + g / 15)));
 }
 function mTone(m){ return m >= 600 ? 'good' : (m >= 300 ? 'warn' : 'bad'); }
 function weakMods(limit){
@@ -293,17 +307,14 @@ function mix(list){
   }
   return out.concat(rest.slice(ic)).concat(wr.slice(iw));
 }
-function srsMark(item, ok, mode){
+function srsMark(item, g, mode){
   const r = SRS[item._k] || { n: 0, right: 0, wrong: 0, lapse: 0, due: '', last: '', m: M0 };
-  r.m = bumpM(effM(r), ok, mode);
-  if(ok){
-    r.n = Math.min((r.n || 0) + 1, GAPS.length); r.right++;
-    if(r.n >= RETIRE_AT){ r.retired = td(); r.due = ''; }
-    else r.due = addDays(td(), GAPS[Math.max(r.n - 1, 0)]);
-  } else {
-    r.n = 0; r.wrong++; r.lapse++; r.retired = ''; r.due = addDays(td(), 1);
-  }
-  r.last = td();
+  r.m = bumpM(effM(r), g, mode);
+  r.g = g; r.last = td();
+  if(g >= 4){ r.n = (r.n || 0) + 1; r.right = (r.right || 0) + 1; }
+  else { r.n = 0; r.wrong = (r.wrong || 0) + 1; r.lapse = (r.lapse || 0) + 1; }
+  if(r.m >= 920 && g >= 9){ r.retired = td(); r.due = ''; }
+  else { r.retired = ''; r.due = addDays(td(), nextGap(r.m, g)); }
   SRS[item._k] = r; set(LS_SRS, SRS);
 }
 
@@ -668,20 +679,26 @@ function cardRender(item){
 function cardFlip(){
   app.innerHTML = barTop() + '<div class="tagline">盲卡 · ' + CARD.head + '</div>' +
     '<div class="cardbox"><div class="cardtext">' + esc(CARD.front) + '</div><div class="cardline"></div><div class="cardback">' + esc(CARD.back) + '</div></div>' +
-    '<div class="row"><button class="btn" onclick="cardMark(false)">没记住</button><button class="btn pri" onclick="cardMark(true)">记得</button></div>';
+    '<div class="gbar">' + [0,1,2,3,4,5,6,7,8,9,10].map(function(n){
+      return '<button onclick="cardMark(' + n + ')">' + n + '</button>';
+    }).join('') + '</div>' +
+    '<div class="hint" style="text-align:center;font-size:13px">0 完全忘了 · 4 想起一半 · 7 想起来了 · 10 闭眼就出</div>';
 }
-function cardMark(ok){
-  VERDICT = ok;
+function cardMark(g){
+  VERDICT = g;
+  const ok = g >= 4;
   blip(ok ? 'ok' : 'no');
-  app.innerHTML = barTop() + '<div class="mid ' + (ok ? 'ok' : 'no') + '">' + (ok ? '记得' : '没记住') + '</div>' +
+  const word = g === 10 ? '闭眼就出' : g >= 8 ? '稳' : g >= 6 ? '想起来了' : g === 5 ? '差一点' : g >= 3 ? '卡住了' : '忘了';
+  app.innerHTML = barTop() + '<div class="mid ' + (ok ? 'ok' : 'no') + '">' + g + ' · ' + word + '</div>' +
     '<div class="cardbox small"><div class="cardtext">' + esc(CARD.front) + '</div><div class="cardback">' + esc(CARD.back) + '</div></div>' +
     mascot(ok ? 'ok' : 'no') +
-    '<div style="margin-top:26px"><button class="btn pri" onclick="cardGo(0)">继续</button></div>' +
-    '<button class="btn ghost" onclick="cardGo(1)">手滑了，反着记</button>';
+    '<div style="margin-top:26px"><button class="btn pri" onclick="cardGo()">继续</button></div>' +
+    '<button class="btn ghost" onclick="cardAgain()">重打一次分</button>';
 }
-function cardGo(flip){
-  const ok = flip ? !VERDICT : VERDICT;
-  next(ok, QUEUE[D.i], ok ? '盲卡·记得' : '盲卡·没记住');
+function cardAgain(){ cardFlip(); }
+function cardGo(){
+  const g = (typeof VERDICT === 'number') ? VERDICT : 5;
+  next(g >= 4, QUEUE[D.i], '盲卡·' + g, g);
 }
 function barTop(){
   const pct = QUEUE.length ? Math.round(D.i / QUEUE.length * 100) : 0;
@@ -689,17 +706,20 @@ function barTop(){
     '<div class="top" style="margin-top:8px"><span>剩余题目</span>' + (clockBar() || '<span class="clock">' + (S.minutes ? S.minutes + ':00' : '不限时') + '</span>') + '</div>' +
     '<div class="gauge"><i style="width:' + pct + '%"></i></div></div>';
 }
-function next(ok, item, given){
+function next(ok, item, given, grade){
   const mode = S.card ? 'anki' : 'choice';
-  D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
+  const g = (typeof grade === 'number') ? grade : (ok ? 7 : 2);
+  D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗') + g);
   D.fb = D.fb || { anki: 0, choice: 0, ankiOk: 0, choiceOk: 0, skipped: 0 };
+  D.gs = D.gs || [];
   if(item.fb === false){ D.fb.skipped++; }
   else {
     D.fb[mode]++;
+    D.gs.push(g);
     if(ok) D.fb[mode === 'anki' ? 'ankiOk' : 'choiceOk']++;
-    srsMark(item, ok, mode);
+    srsMark(item, g, mode);
   }
-  if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
+  if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given, g: g }); }
   D.i++; set(LS_DAY, D); render();
 }
 function answer(k){
@@ -749,6 +769,7 @@ function finish(){
         '<div class="fbrow"><span>　盲卡</span><b>' + f.anki + '（对 ' + f.ankiOk + '）</b></div>' +
         '<div class="fbrow"><span>　选择题</span><b>' + f.choice + '（对 ' + f.choiceOk + '）</b></div>' +
         '<div class="fbrow"><span>不反馈（只练不记）</span><b>' + f.skipped + '</b></div>' +
+        '<div class="fbrow"><span>今天平均自评</span><b>' + (function(){ var a = D.gs || []; return a.length ? (a.reduce(function(x,y){return x+y;},0)/a.length).toFixed(1) : '—'; })() + ' / 10</b></div>' +
         '<div class="mini">盲卡记得算全功，选择题只算七成——同一张卡，质量不一样。</div>';
     })() +
     '<p class="hint" style="margin-top:18px">把下面这段整段发给鱼，他就知道该往哪儿补。</p>' +
