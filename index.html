@@ -144,7 +144,7 @@ async function loadPack(){
   try{
     const latest = await fetchJson('pack/latest.json');
     PACK.day = latest.day || td();
-    const rows = parseJL(await fetchText('pack/pack-' + PACK.day + '.jsonl'));
+    const rows = parseJL(await fetchText('pack/阈值包-' + PACK.day + '.jsonl'));
     const map = {};
     pool().forEach(function(x){ map[x.id] = x; });
     PACK.items = rows.map(function(r){ return map[r.id]; }).filter(Boolean);
@@ -298,14 +298,21 @@ function clockBar(){
   return c.over > 0 ? '<span class="clock crit">超时 ' + fmt(c.over) + '</span>'
                     : '<span class="clock ' + c.cls + '">剩 ' + fmt(c.left) + '</span>';
 }
-let T0 = 0, LIM = 0;
-function newCardTimer(){ T0 = Date.now(); LIM = 7000 + Math.floor(Math.random() * 5001); }
+let T0 = 0, LIM = 0, cardTimer = null, autoT = null, STAGE = 'front';
+function clearTimers(){ clearTimeout(cardTimer); clearTimeout(autoT); cardTimer = autoT = null; }
+function newCardTimer(){
+  clearTimers();
+  STAGE = 'front';
+  T0 = Date.now();
+  LIM = 7000 + Math.floor(Math.random() * 5001);
+  cardTimer = setTimeout(function(){ if(STAGE === 'front') flip(); }, LIM);
+}
 function tickCard(){
   const el = document.getElementById('pc');
   if(!el || !T0) return;
-  const over = Math.floor((Date.now() - T0 - LIM) / 1000);
-  if(over >= 0){ el.textContent = '超 ' + over + 's'; el.className = 'ck crit'; }
-  else { el.textContent = Math.ceil((LIM - (Date.now() - T0)) / 1000) + 's'; el.className = 'ck'; }
+  const total = (STAGE === 'front') ? LIM : 7000;
+  const left = Math.ceil((total - (Date.now() - T0)) / 1000);
+  el.textContent = Math.max(0, left) + 's';
 }
 
 /* ---------- 开场屏 ---------- */
@@ -519,11 +526,16 @@ function startPack(){
   closeSheet(); render();
 }
 function goNext(){
+  clearTimers();
   const p = pending; pending = null;
-  if(p){
-    p.ok = (p.score > 0) ? (p.score >= 7) : true;   // 自评 1—6 算没记住，明天再见；不评就当过
-    next(p.ok, p.item, p.given, p.score, p.ms);
-  } else render();
+  if(!p) return render();
+  if(!p.score){                       // 没自评：留个痕，不动熟练度
+    D.rows = D.rows || [];
+    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now() });
+    D.i++; set(LS_DAY, D); return render();
+  }
+  p.ok = (p.score >= 7);              // 自评 1—6 算没记住，明天再见
+  next(p.ok, p.item, p.given, p.score, p.ms);
 }
 function render(){
   if(!D.started) return void (app.innerHTML = splash());
@@ -545,7 +557,8 @@ function render(){
     '<div class="q">' + item.q + '</div>';
   if(item.img) body += '<img src="' + item.img + '" style="width:100%;border-radius:2px;margin:0 0 18px">';
   body += '<button class="btn pri" onclick="flip()">翻面看答案</button>' +
-    '<div class="hint" style="margin-top:12px">先在脑里过一遍，再翻。翻完自评一下，不用打字。</div>';
+    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>' +
+    '<div class="hint" style="margin-top:10px">到点自己翻面；翻完 7 秒自动走下一张。</div>';
   app.innerHTML = body;
   tickCard();
 }
@@ -576,18 +589,30 @@ function answerText(item){
 function rateBlock(){
   return '<div class="sec" style="margin:22px 0 6px">这一张记得几分</div>' +
     '<div class="rate">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<button onclick="rate(' + n + ')">' + n + '</button>'; }).join('') + '</div>' +
-    '<button class="btn ghost" onclick="goNext()">不评，直接过</button>';
+    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>';
 }
 function flip(){
+  if(STAGE !== 'front') return;
   const item = QUEUE[D.i];
   const ms = T0 ? Math.max(0, Date.now() - T0) : 0;
+  clearTimeout(cardTimer); cardTimer = null;
+  STAGE = 'back'; T0 = Date.now();
   pending = { ok: true, item: item, given: '', tail: '', ms: ms, score: 0 };
   blip('ok');
-  app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') + '</div>' +
+  app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
+    ' · <span class="ck" id="pc">7s</span></div>' +
     '<div class="hint" style="font-size:15px;margin:0 0 14px">' + item.q + '</div>' +
     '<div class="q" style="font-size:23px;border-top:1px solid var(--line);padding-top:16px">' + esc(answerText(item)) + '</div>' +
     mascot('ok') +
     rateBlock();
+  autoT = setTimeout(function(){ if(STAGE === 'back') goNext(); }, 7000);
+}
+function skipCard(){
+  clearTimers();
+  const item = QUEUE[D.i];
+  if(!item) return render();
+  pending = { ok: true, item: item, given: '', tail: '', ms: T0 ? Math.max(0, Date.now() - T0) : 0, score: 0 };
+  goNext();
 }
 function rate(n){ if(pending) pending.score = n; goNext(); }
 function timeUp(){
@@ -617,6 +642,7 @@ function finish(){
 function copyOut(){ const t = document.getElementById('out'); t.select(); try{ document.execCommand('copy'); alert('已复制'); }catch(e){ alert('长按全选'); } }
 function resetDay(){
   if(!confirm('清空今天的进度？')) return;
+  clearTimers();
   closeSheet();
   del(LS_DAY);
   D = blankDay(); DSRC = 'self';
@@ -626,6 +652,7 @@ function resetDay(){
   app.innerHTML = splash();
 }
 function quitSheet(){
+  clearTimers();
   quitBack = app.innerHTML;
   app.innerHTML = '<h1>先停一下？</h1>' +
     '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想从零再开，就选清空。</p>' +
@@ -633,8 +660,9 @@ function quitSheet(){
     '<button class="btn" onclick="backHome(false)">清空今天的进度，回主界面</button>' +
     '<button class="btn ghost" onclick="quitCancel()">取消，继续做</button>';
 }
-function quitCancel(){ if(quitBack){ app.innerHTML = quitBack; quitBack = null; } else render(); }
+function quitCancel(){ quitBack = null; render(); }
 function backHome(keep){
+  clearTimers();
   pending = null; quitBack = null;
   if(!keep){
     del(LS_DAY);
