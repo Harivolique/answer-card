@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>阈值知识包</title>
+<style>
+:root{--bg:#0f1114;--ink:#efeae2;--ink2:#9a938a;--line:#26292e;--acc:#c8963e;--ok:#7fae7a;--no:#c0605a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif;
+ padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 12px)}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px;font-size:13px;color:var(--ink2)}
+h1{font-size:16px;margin:0;color:var(--ink);font-weight:600}
+main{max-width:720px;margin:0 auto}
+.q{font-size:19px;line-height:1.7;margin:26px 0 20px;min-height:90px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border:1px solid var(--line);
+ border-radius:12px;background:transparent;color:var(--ink);font-size:15px;line-height:1.6}
+.opt:active{background:#171a1e}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--no);color:var(--no)}
+.opt.dim{opacity:.45}
+.bar{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--ink2);margin-top:18px}
+.bar b{color:var(--ink);font-weight:600}
+button.act{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px}
+#done{display:none;margin-top:30px}
+#done p{color:var(--ink2);font-size:13px}
+a.dl{display:inline-block;margin-top:8px;padding:12px 18px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1>阈值知识包</h1><span id="meta">载入中</span></header>
+<main>
+  <div id="live">
+    <div class="q" id="q">—</div>
+    <div id="opts"></div>
+    <div class="bar"><span>第 <b id="i">0</b> / <b id="n">0</b></span><span>对 <b id="ok">0</b></span><span>错 <b id="bad">0</b></span></div>
+  </div>
+  <div id="done">
+    <div class="q">这一包走完了。</div>
+    <p id="sum"></p>
+    <a class="dl" id="export" href="#">导出反馈数据</a>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let pack=[],qs=[],idx=0,log=[],day='';
+const LKEY='packlog';
+
+async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json();}
+async function text(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.text();}
+
+function parseJL(t){return t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{try{return JSON.parse(s)}catch(e){return null}}).filter(Boolean);}
+
+async function boot(){
+  try{
+    let latest={day:''};
+    try{latest=await j('pack/latest.json')}catch(e){}
+    day=latest.day||new Date().toISOString().slice(0,10);
+    const man=await j('manifest-wuke.json');
+    const files=[...new Set(man.mods.map(m=>m.file))];
+    const packRows=parseJL(await text('pack/pack-'+day+'.jsonl'));
+    const want=new Map(packRows.map(r=>[r.id,r.src||'']));
+    const all=[];
+    await Promise.all(files.map(async f=>{
+      const rows=parseJL(await text(f));
+      for(const r of rows) if(want.has(r.id)) all.push(r);
+    }));
+    const order=new Map(packRows.map((r,i)=>[r.id,i]));
+    qs=all.sort((a,b)=>order.get(a.id)-order.get(b.id));
+    $('#meta').textContent=day+' · '+qs.length+' 题';
+    $('#n').textContent=qs.length;
+    if(!qs.length){$('#q').textContent='这一包是空的。';return;}
+    log=[];idx=0;show();
+  }catch(e){
+    $('#meta').textContent='载入失败';
+    $('#q').textContent=String(e.message||e);
+  }
+}
+
+function show(){
+  if(idx>=qs.length){finish();return;}
+  const r=qs[idx];
+  $('#q').textContent=r.q;
+  const box=$('#opts');box.innerHTML='';
+  (r.opts||[]).forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+o;
+    b.onclick=()=>pick(i,b);
+    box.appendChild(b);
+  });
+  $('#i').textContent=idx+1;
+}
+
+function pick(i,btn){
+  const r=qs[idx];
+  const right=(i===r.a);
+  [...document.querySelectorAll('.opt')].forEach((b,k)=>{
+    if(k===r.a)b.classList.add('ok');
+    else if(k===i)b.classList.add('no');
+    else b.classList.add('dim');
+    b.onclick=null;
+  });
+  log.push({id:r.id,right:right?1:0,ts:Date.now(),tag:r.tag||''});
+  if(right)$('#ok').textContent=+$('#ok').textContent+1; else $('#bad').textContent=+$('#bad').textContent+1;
+  setTimeout(()=>{idx++;show();},right?450:1300);
+}
+
+function finish(){
+  $('#live').style.display='none';$('#done').style.display='block';
+  const ok=log.filter(x=>x.right).length;
+  $('#sum').textContent='共 '+log.length+' 条，对 '+ok+'，错 '+(log.length-ok)+'。导出后把这个文件拷给他。';
+  const blob=new Blob([JSON.stringify({day:day,source:'pack',rows:log})],{type:'application/json'});
+  $('#export').href=URL.createObjectURL(blob);
+  $('#export').download='pack-feedback-'+day+'.json';
+  try{localStorage.setItem(LKEY,JSON.stringify(log))}catch(e){}
+}
+boot();
+</script>
+</body>
+</html>
