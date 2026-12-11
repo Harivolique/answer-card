@@ -60,13 +60,13 @@ async function boot(){
     const files=[...new Set(man.mods.map(m=>m.file))];
     const packRows=parseJL(await text('pack/pack-'+day+'.jsonl'));
     const want=new Map(packRows.map(r=>[r.id,r.src||'']));
-    const all=[];
+    const all=new Map();
     await Promise.all(files.map(async f=>{
       const rows=parseJL(await text(f));
-      for(const r of rows) if(want.has(r.id)) all.push(r);
+      for(const r of rows) if(want.has(r.id)&&!all.has(r.id)) all.set(r.id,r);
     }));
     const order=new Map(packRows.map((r,i)=>[r.id,i]));
-    qs=all.sort((a,b)=>order.get(a.id)-order.get(b.id));
+    qs=[...all.values()].sort((a,b)=>order.get(a.id)-order.get(b.id));
     $('#meta').textContent=day+' · '+qs.length+' 题';
     $('#n').textContent=qs.length;
     if(!qs.length){$('#q').textContent='这一包是空的。';return;}
