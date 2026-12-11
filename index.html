@@ -93,7 +93,8 @@ if(!S.disabled) S.disabled = [];
 if(!S.fb) S.fb = 'full';
 S.type = 'all';   // 全是 Anki 卡，不再分选择／默写
 function on(m){ return S.disabled.indexOf(m.id) < 0; }
-let SRS = get(LS_SRS, {});
+/* 到期与熟练度以库为准：线上 srs.json 是 tools/导出线上状态.py 从 记忆状态.json 生成的 */
+let SRSQ = { items: {}, due: {}, order: {} };
 let D = get(LS_DAY, null) || blankDay();
 if(!D.rows) D.rows = [];
 if(!D.qkeys) D.qkeys = [];
@@ -134,10 +135,23 @@ async function boot(){
   }
   CFG.mascot = MK;
   MODS = CFG.mods.concat(get(LS_MOD, []));
+  await loadSRS();
   await loadPack();
   restoreQueue();
   if(D.started && D.i > 0 && D.i < (D.total || 0) && QUEUE.length > D.i) render();
   else app.innerHTML = splash();
+}
+
+async function loadSRS(){
+  try{
+    const d = await fetchJson('srs.json');
+    const items = d.items || {}, due = d.due || [];
+    const order = {};
+    due.forEach(function(id, i){ order[id] = i; });
+    SRSQ = { items: items, due: order, order: order };
+  }catch(e){
+    SRSQ = { items: {}, due: {}, order: {} };
+  }
 }
 
 async function loadPack(){
@@ -181,12 +195,12 @@ function filtered(){
   });
 }
 function stat(list){
-  const t = td(); let due = 0, fresh = 0, later = 0, retired = 0;
+  let due = 0, fresh = 0, later = 0, retired = 0;
   list.forEach(function(x){
-    const r = SRS[x._k];
-    if(!r){ fresh++; return; }
-    if(r.retired){ retired++; return; }
-    if(r.due && r.due <= t) due++; else later++;
+    const m = SRSQ.items[x.id];
+    if(m === undefined || m === null){ fresh++; return; }
+    if(m >= 0.92){ retired++; return; }
+    if(SRSQ.due[x.id] !== undefined) due++; else later++;
   });
   return { due: due, fresh: fresh, later: later, retired: retired, total: list.length };
 }
@@ -196,16 +210,16 @@ function buildQueue(){
     const ids = {}; (D.wrong || []).forEach(function(w){ ids[w.k] = 1; });
     list = list.filter(function(x){ return ids[x._k]; });
   } else if(S.range === 'fresh'){
-    list = list.filter(function(x){ return !SRS[x._k]; });
+    list = list.filter(function(x){ return SRSQ.items[x.id] === undefined; });
   } else if(S.range === 'due'){
-    const t = td(), due = [], fresh = [];
+    const due = [], fresh = [];
     list.forEach(function(x){
-      const r = SRS[x._k];
-      if(!r){ fresh.push(x); return; }
-      if(r.retired) return;
-      if(r.due && r.due <= t) due.push(x);
+      const m = SRSQ.items[x.id];
+      if(m === undefined || m === null){ fresh.push(x); return; }
+      if(m >= 0.92) return;
+      if(SRSQ.due[x.id] !== undefined) due.push(x);
     });
-    due.sort(function(a, b){ return (SRS[a._k].due || '').localeCompare(SRS[b._k].due || ''); });
+    due.sort(function(a, b){ return (SRSQ.order[a.id] || 0) - (SRSQ.order[b.id] || 0); });
     fresh.sort(function(a, b){ return ((a.d || '') + a._k).localeCompare((b.d || '') + b._k); });
     list = due.concat(fresh);
   }
@@ -213,18 +227,8 @@ function buildQueue(){
 }
 /* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
 function mix(list){ return list; }
-function srsMark(item, ok){
-  const r = SRS[item._k] || { n: 0, right: 0, wrong: 0, lapse: 0, due: '', last: '' };
-  if(ok){
-    r.n = Math.min((r.n || 0) + 1, GAPS.length); r.right++;
-    if(r.n >= RETIRE_AT){ r.retired = td(); r.due = ''; }
-    else r.due = addDays(td(), GAPS[Math.max(r.n - 1, 0)]);
-  } else {
-    r.n = 0; r.wrong++; r.lapse++; r.retired = ''; r.due = addDays(td(), 1);
-  }
-  r.last = td();
-  SRS[item._k] = r; set(LS_SRS, SRS);
-}
+/* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
+function srsMark(item, ok){}
 
 /* ---------- 判分与声音 ---------- */
 function norm(s){ return (s || '').toLowerCase().replace(/[\s，。,.;；:：、·'"“”‘’()（）\-—_]/g, ''); }
