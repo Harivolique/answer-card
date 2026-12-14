@@ -62,6 +62,12 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .rate{display:flex;gap:6px;margin:8px 0 12px}
 .rate button{flex:1;font:inherit;font-size:15px;padding:13px 0;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
 .rate button:active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msrch{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink)}
+.mgroup{margin:16px 0 2px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:4px}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--ink)}
+.mrow .mn{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.mrow button{width:auto;margin:0;padding:5px 10px;font-size:12px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
 </style></head><body><div id="app"></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
 <div class="handle"></div><div id="panelbody"></div></div></div>
@@ -103,6 +109,8 @@ let DSRC = D.src || 'self';
 let pending = null;
 let quitBack = null;
 let PACK = { day: '', items: [], loaded: false };
+let MODQ = { q: '', subj: '全部' };
+let MODPICK = {};
 const app = document.getElementById('app');
 const esc = s => (s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
@@ -340,6 +348,127 @@ function splash(){
 }
 function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
 
+/* ---------- 模块浏览器：按学科/类型/册分组，可搜、可多选 ---------- */
+const SUBJ_ORDER = ['语文','数学','英语','政治','生物','其他'];
+function modInfo(m){
+  const it = (m.items && m.items[0]) || {};
+  const subj = it.subj || '其他';
+  const p = (it.tag || '').split('/');
+  const cat = p[1] || '其他';
+  const id = m.id || '';
+  let book = '';
+  if(subj === '政治'){
+    const a = id.match(/^ZZ-术(\d)/) || id.match(/^ZZ-(\d)\./);
+    if(a) book = '第' + a[1] + '册';
+  } else if(subj === '生物'){
+    let a = id.match(/^SW-必(\d)/);
+    if(a) book = '必修' + a[1];
+    else {
+      a = id.match(/^SW-选(\d)/);
+      if(a) book = '选必' + a[1];
+      else if(id.indexOf('SW-M') === 0) book = '触发器';
+    }
+  } else if(subj === '语文'){
+    const a = id.match(/^YW-([A-Z])/);
+    if(a) book = a[1] + '类';
+    else if(id.indexOf('YW-教材') === 0) book = '教材';
+  } else if(subj === '数学'){
+    book = /^SX-\d\d$/.test(id) ? '公式集' : '详细章节';
+  }
+  return { subj: subj, cat: cat, book: book, label: subj + ' · ' + cat + (book ? ' · ' + book : '') };
+}
+function modFiltered(){
+  const q = (MODQ.q || '').trim().toLowerCase();
+  return MODS.filter(function(m){
+    const info = modInfo(m);
+    if(MODQ.subj !== '全部' && info.subj !== MODQ.subj) return false;
+    if(q && (m.name + ' ' + m.id + ' ' + info.label).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function modSubjBar(){
+  const subs = ['全部'];
+  MODS.forEach(function(m){ const s = modInfo(m).subj; if(subs.indexOf(s) < 0) subs.push(s); });
+  subs.sort(function(a, b){
+    if(a === '全部') return -1; if(b === '全部') return 1;
+    const ia = SUBJ_ORDER.indexOf(a), ib = SUBJ_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  return subs.map(function(s){
+    return '<button class="' + (MODQ.subj === s ? 'chip on' : 'chip') + '" style="margin:0" onclick="setModSubj(\'' + s + '\')">' + s + '</button>';
+  }).join('');
+}
+function pickCount(){
+  return Object.keys(MODPICK).filter(function(k){ return MODPICK[k]; }).length;
+}
+function renderPickCount(){
+  const pn = document.getElementById('pickn');
+  if(pn) pn.textContent = pickCount();
+  const en = document.getElementById('enablen');
+  if(en) en.textContent = MODS.filter(on).length;
+}
+function renderModList(){
+  const box = document.getElementById('modlist');
+  if(!box) return;
+  const sb = document.getElementById('msubj');
+  if(sb) sb.innerHTML = modSubjBar();
+  const list = modFiltered();
+  const groups = {};
+  list.forEach(function(m){
+    const info = modInfo(m);
+    if(!groups[info.label]) groups[info.label] = [];
+    groups[info.label].push(m);
+  });
+  const keys = Object.keys(groups).sort(function(a, b){
+    const sa = SUBJ_ORDER.indexOf(a.split(' · ')[0]), sb2 = SUBJ_ORDER.indexOf(b.split(' · ')[0]);
+    const ia = sa < 0 ? 99 : sa, ib = sb2 < 0 ? 99 : sb2;
+    if(ia !== ib) return ia - ib;
+    return a.localeCompare(b, 'zh');
+  });
+  let shown = 0, html = '';
+  keys.forEach(function(k){
+    const arr = groups[k];
+    arr.sort(function(a, b){ return String(a.id).localeCompare(String(b.id), 'zh', { numeric: true }); });
+    html += '<div class="mgroup">' + esc(k) + ' <span class="mini" style="padding:0">' + arr.length + ' 个模块</span></div>';
+    arr.forEach(function(m){
+      if(shown >= 150) return;
+      html += '<div class="mrow"><input type="checkbox" ' + (MODPICK[m.id] ? 'checked' : '') +
+        ' onchange="togglePick(\'' + m.id + '\')">' +
+        '<div class="mn">' + esc(m.name) + '<span class="mini" style="padding:0"> ' + esc(m.id) + ' · ' + (m.items || []).length + ' 题</span></div>' +
+        '<button onclick="onlyMod(\'' + m.id + '\')">只练</button></div>';
+      shown++;
+    });
+  });
+  if(!shown) html = '<div class="mini">没有匹配的模块。</div>';
+  else if(list.length > shown) html += '<div class="mini">只显示前 ' + shown + ' 个，还有 ' + (list.length - shown) + ' 个，搜关键词缩小范围。</div>';
+  box.innerHTML = html;
+  renderPickCount();
+}
+function setModSubj(s){ MODQ.subj = s; renderModList(); }
+function togglePick(id){ MODPICK[id] = MODPICK[id] ? 0 : 1; renderPickCount(); }
+function pickShown(){
+  modFiltered().forEach(function(m){ MODPICK[m.id] = 1; });
+  renderModList();
+}
+function clearPick(){ MODPICK = {}; renderModList(); }
+function trainPicked(){
+  const ids = Object.keys(MODPICK).filter(function(k){ return MODPICK[k]; });
+  if(!ids.length){ alert('先勾选要练的模块。'); return; }
+  const keep = {}; ids.forEach(function(i){ keep[i] = 1; });
+  S.disabled = MODS.filter(function(m){ return !keep[m.id]; }).map(function(m){ return m.id; });
+  set(LS_ST, S);
+  D = blankDay(); D.src = 'self';
+  set(LS_DAY, D);
+  closeSheet();
+  startRun();
+}
+function enableAllMods(){
+  S.disabled = [];
+  set(LS_ST, S);
+  MODPICK = {};
+  openSheet();
+}
+
 /* ---------- 菜单 ---------- */
 function chips(key, pairs){
   return '<div class="chips">' + pairs.map(function(p){
@@ -350,20 +479,20 @@ function chips(key, pairs){
 function openSheet(){
   const subs = ['全部'];
   pool().forEach(function(x){ if(subs.indexOf(x.subj) < 0) subs.push(x.subj); });
-  const mods = MODS.map(function(m){
-    const yes = on(m);
-    return '<div class="modrow"><div>' + esc(m.name) + ' <span class="mini">' + (m.items || []).length + ' 题</span></div>' +
-      '<div class="row"><button onclick="onlyMod(\'' + m.id + '\')">只练</button>' +
-      '<button onclick="toggleMod(\'' + m.id + '\')">' + (yes ? '停用' : '启用') + '</button>' +
-      (m.id === 'base' ? '' : '<button onclick="dropMod(\'' + m.id + '\')">删除</button>') + '</div></div>';
-  }).join('');
   const st = stat(filtered());
   document.getElementById('panelbody').innerHTML = `
     <div class="sec">阈值包</div>
     <div class="mini">${PACK.loaded ? PACK.day + ' · ' + PACK.items.length + ' 张' : '今天没有包'}</div>
     <div class="row"><button class="btn" style="font-size:15px;padding:12px" onclick="closeSheet();startPack()">练这一包</button>
     <button class="btn" style="font-size:15px;padding:12px" onclick="loadPack().then(function(){openSheet()})">重新取包</button></div>
-    <div class="sec">模块</div>${mods}
+    <div class="sec">模块 <span class="mini" style="padding:0">已选 <b id="pickn">0</b> · 当前启用 <span id="enablen">0</span></span></div>
+    <input id="mq" class="msrch" placeholder="搜模块名、编号或分类" value="${esc(MODQ.q)}" oninput="MODQ.q=this.value;renderModList()">
+    <div class="chips" id="msubj"></div>
+    <div class="row" style="margin-top:8px"><button class="btn" style="font-size:13px;padding:9px" onclick="pickShown()">全选当前结果</button>
+    <button class="btn" style="font-size:13px;padding:9px" onclick="clearPick()">清空已选</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn pri" style="font-size:15px;padding:11px" onclick="trainPicked()">只练选中的模块</button>
+    <button class="btn" style="font-size:15px;padding:11px" onclick="enableAllMods()">启用全部</button></div>
+    <div id="modlist"></div>
     <div class="sec">加模块</div>
     <div class="row"><label class="btn" style="font-size:15px;padding:12px">选文件<input type="file" accept=".jsonl,.json,.txt,.md" multiple style="display:none" onchange="importFiles(this)"></label>
     <button class="btn" style="font-size:15px;padding:12px" onclick="pasteBox()">粘贴导入</button></div>
@@ -383,6 +512,7 @@ function openSheet(){
     <div id="dump"></div>
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
+  renderModList();
 }
 function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
 function setOpt(el){
