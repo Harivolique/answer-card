@@ -94,7 +94,7 @@ if(!S.fb) S.fb = 'full';
 S.type = 'all';   // 全是 Anki 卡，不再分选择／默写
 function on(m){ return S.disabled.indexOf(m.id) < 0; }
 /* 到期与熟练度以库为准：线上 srs.json 是 tools/导出线上状态.py 从 记忆状态.json 生成的 */
-let SRSQ = { items: {}, due: {}, order: {} };
+let SRSQ = { seen: {}, due: [], order: {} };
 let D = get(LS_DAY, null) || blankDay();
 if(!D.rows) D.rows = [];
 if(!D.qkeys) D.qkeys = [];
@@ -142,16 +142,8 @@ async function boot(){
 }
 
 async function loadSRS(){
-  try{
-    const d = await fetchJson('srs.json');
-    const items = d.items || {}, due = d.due || [];
-    const order = {};
-    due.forEach(function(id, i){ order[id] = i; });
-    SRSQ = { items: items, due: Object.assign({}, order), order: order };
-  }catch(e){
-    SRSQ = { items: {}, due: {}, order: {} };
-  }
-  loadSRSLocal();
+  /* 同学版自己一套：不读主人的 srs.json，不记熟练度，只练自己这台设备上的。 */
+  SRSQ = { seen: {}, due: [], order: {} };
 }
 
 async function loadPack(){
@@ -197,11 +189,9 @@ function filtered(){
 }
 function stat(list){
   let due = 0, fresh = 0, later = 0;
-  const now = Date.now();
   list.forEach(function(x){
-    const m = SRSQ.items[x.id];
-    if(!m || typeof m !== 'object'){ fresh++; return; }
-    if(R_of(m, now) <= 0.9) due++; else later++;
+    if(!SRSQ.seen[x.id]){ fresh++; return; }
+    if(SRSQ.order[x.id] !== undefined) due++; else later++;
   });
   return { due: due, fresh: fresh, later: later, retired: 0, total: list.length };
 }
@@ -211,15 +201,14 @@ function buildQueue(){
     const ids = {}; (D.wrong || []).forEach(function(w){ ids[w.k] = 1; });
     list = list.filter(function(x){ return ids[x._k]; });
   } else if(S.range === 'fresh'){
-    list = list.filter(function(x){ return !SRSQ.items[x.id]; });
+    list = list.filter(function(x){ return !SRSQ.seen[x.id]; });
   } else if(S.range === 'due'){
-    const now = Date.now(), due = [], fresh = [];
+    const due = [], fresh = [];
     list.forEach(function(x){
-      const m = SRSQ.items[x.id];
-      if(!m || typeof m !== 'object'){ fresh.push(x); return; }
-      if(R_of(m, now) <= 0.9) due.push(x);
+      if(!SRSQ.seen[x.id]){ fresh.push(x); return; }
+      if(SRSQ.order[x.id] !== undefined) due.push(x);
     });
-    due.sort(function(a, b){ return R_of(SRSQ.items[a.id], now) - R_of(SRSQ.items[b.id], now); });
+    due.sort(function(a, b){ return SRSQ.order[a.id] - SRSQ.order[b.id]; });
     fresh.sort(function(a, b){ return ((a.d || '') + a._k).localeCompare((b.d || '') + b._k); });
     list = due.concat(fresh);
   }
@@ -228,53 +217,7 @@ function buildQueue(){
 /* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
 function mix(list){ return list; }
 /* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
-/* ---------- 记忆模型：FSRS v4.5 精简（D 难度、S 稳定度、R 可检索性） ---------- */
-const LS_SRS2 = 'srs-local-v1';
-const FSRS = { w: [0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61], F: 19 / 81 };
-function loadSRSLocal(){
-  try{ const d = get(LS_SRS2, null); if(d && d.items) SRSQ = d; }catch(e){}
-}
-function R_of(m, now){
-  if(!m || typeof m !== 'object' || !m.s || !m.last) return 1;
-  const t = Math.max(0, ((now || Date.now()) - m.last) / 86400000);
-  return Math.pow(1 + FSRS.F * t / m.s, -0.5);
-}
-function dR_of(m, now){
-  if(!m || typeof m !== 'object' || !m.s || !m.last) return 0;
-  const t = Math.max(0, ((now || Date.now()) - m.last) / 86400000);
-  return 0.5 * FSRS.F / m.s * Math.pow(1 + FSRS.F * t / m.s, -1.5);
-}
-function grade4(score){ return score <= 3 ? 1 : (score <= 6 ? 2 : (score <= 8 ? 3 : 4)); }
-function srsMark(item, ok, score){
-  score = (typeof score === 'number' && score > 0) ? score : (ok ? 8 : 2);
-  const g = grade4(score), now = Date.now(), id = item.id, w = FSRS.w;
-  let m = SRSQ.items[id];
-  if(!m || typeof m !== 'object'){
-    m = { s: w[g - 1], d: Math.max(1, Math.min(10, 1 + 9 * (4 - g) / 3)), last: now, reps: 1, lapses: (g === 1 ? 1 : 0) };
-  } else {
-    const R = R_of(m, now);
-    if(g >= 2){
-      const growth = Math.exp(w[8]) * (11 - m.d) * Math.pow(Math.max(0.1, m.s), -w[9]) * (Math.exp(w[10] * (1 - R)) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1);
-      m.s = Math.max(0.1, m.s * (1 + growth));
-      m.d = Math.max(1, Math.min(10, m.d - 0.86 * (g - 3)));
-    } else {
-      const sn = 2.18 * Math.pow(m.d, -0.05) * (Math.pow(m.s + 1, 0.34) - 1) * Math.exp(1.26 * (1 - R));
-      m.s = Math.max(0.1, Math.min(m.s, sn));
-      m.d = Math.min(10, m.d + 0.86);
-      m.lapses = (m.lapses || 0) + 1;
-    }
-    m.reps = (m.reps || 0) + 1;
-    m.last = now;
-  }
-  m.s = Math.round(m.s * 100) / 100;
-  m.d = Math.round(m.d * 100) / 100;
-  m.r = Math.round(R_of(m, now) * 10000) / 10000;
-  SRSQ.items[id] = m;
-  SRSQ.due[id] = addDays(td(), Math.max(1, Math.round(m.s)));
-  SRSQ.order[id] = now;
-  set(LS_SRS2, SRSQ);
-}
-
+/* 熟练度修正只在本地库算：页面只收到期表与包，只发评分行，不在这里算。 */
 /* ---------- 判分与声音 ---------- */
 function norm(s){ return (s || '').toLowerCase().replace(/[\s，。,.;；:：、·'"“”‘’()（）\-—_]/g, ''); }
 function judge(item, ans){
@@ -555,8 +498,8 @@ function packAll(){
   const rows = [];
   st.forEach(function(x){ (x.rows || []).forEach(function(r){ rows.push(r); }); });
   ((D && D.rows) || []).forEach(function(r){ rows.push(r); });
-  if(!rows.length && !Object.keys(SRSQ.items || {}).length){ alert('现在没有可打包的数据。'); return; }
-  const payload = { v: 1, day: td(), sentAt: new Date().toISOString(), rows: rows, srs: SRSQ.items || {}, due: SRSQ.due || {} };
+  if(!rows.length){ alert('现在没有可打包的数据。'); return; }
+  const payload = { v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows };
   const txt = JSON.stringify(payload);
   const d = new Date();
   const pad = function(n){ return String(n).padStart(2, '0'); };
@@ -581,8 +524,8 @@ function packAll(){
   } else {
     alert('已下载：' + name + '\n没填网站令牌，这个文件需要你从「文件」发给鱼。');
   }
-  del(LS_STASH); del(LS_DAY); del(LS_SRS2);
-  SRSQ = { items: {}, due: {}, order: {} }; D = blankDay(); QUEUE = [];
+  del(LS_STASH); del(LS_DAY);
+  D = blankDay(); QUEUE = [];
   closeSheet(); render();
 }
 function exportData(){
@@ -623,7 +566,7 @@ function goNext(){
   if(!p) return render();
   if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
-    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now() });
+    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), src: D.src || 'self' });
     D.i++; set(LS_DAY, D); return render();
   }
   if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
@@ -667,8 +610,7 @@ function next(ok, item, given, score, ms){
   D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
   D.rows = D.rows || [];
   const right = (score > 0 && score < 7) ? 0 : 1;
-  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now() });
-  srsMark(item, ok, score);
+  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), src: D.src || 'self' });
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
   D.i++; set(LS_DAY, D); render();
 }
