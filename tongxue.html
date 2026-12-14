@@ -209,8 +209,8 @@ async function loadPack(){
 function restoreQueue(){
   if(!D.started || !(D.qkeys || []).length) return;
   const map = {};
-  pool().forEach(function(x){ map[x._k] = x; });
-  const q = D.qkeys.map(function(k){ return map[k]; }).filter(Boolean);
+  pool().forEach(function(x){ map[x._k] = x; map['#' + x.id] = x; });
+  const q = D.qkeys.map(function(k){ return map[k] || map['#' + String(k).split('::').pop()]; }).filter(Boolean);
   if(q.length > D.i) QUEUE = q;
 }
 
@@ -385,7 +385,9 @@ function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
 const SUBJ_ORDER = ['语文','数学','英语','政治','生物','其他'];
 function modInfo(m){
   if(m.subj){
-    return { subj: m.subj, cat: m.cat || m.name || '', book: '', label: m.subj };
+    const _cat = m.cat || m.name || '';
+    const _book = m.book || '';
+    return { subj: m.subj, cat: _cat, book: _book, label: m.subj + ' · ' + _cat + (_book ? ' · ' + _book : '') };
   }
   const it = (m.items && m.items[0]) || {};
   const subj = it.subj || '其他';
@@ -418,7 +420,7 @@ function modFiltered(){
   return MODS.filter(function(m){
     const info = modInfo(m);
     if(MODQ.subj !== '全部' && info.subj !== MODQ.subj) return false;
-    if(q && (m.name + ' ' + m.id + ' ' + info.label + ' ' + (m.cat || '')).toLowerCase().indexOf(q) < 0) return false;
+    if(q && (m.name + ' ' + m.id + ' ' + info.label + ' ' + (m.cat || '') + ' ' + (m.book || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
 }
@@ -467,7 +469,7 @@ function renderModList(){
     arr.sort(function(a, b){ return String(a.id).localeCompare(String(b.id), 'zh', { numeric: true }); });
     html += '<div class="mgroup">' + esc(k) + ' <span class="mini" style="padding:0">' + arr.length + ' 个模块</span></div>';
     arr.forEach(function(m){
-      if(shown >= 150) return;
+      if(shown >= 400) return;
       html += '<div class="mrow"><input type="checkbox" ' + (MODPICK[m.id] ? 'checked' : '') +
         ' onchange="togglePick(\'' + m.id + '\')">' +
         '<div class="mn">' + esc(m.name) + '<span class="mini" style="padding:0"> ' + esc(m.id) + ' · ' + (m.items || []).length + ' 题</span></div>' +
