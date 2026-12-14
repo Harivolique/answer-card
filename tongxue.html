@@ -147,7 +147,7 @@ async function loadSRS(){
     const items = d.items || {}, due = d.due || [];
     const order = {};
     due.forEach(function(id, i){ order[id] = i; });
-    SRSQ = { items: items, due: order, order: order };
+    SRSQ = { items: items, due: Object.assign({}, order), order: order };
   }catch(e){
     SRSQ = { items: {}, due: {}, order: {} };
   }
