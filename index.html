@@ -111,6 +111,7 @@ if(!D.qkeys) D.qkeys = [];
 let QUEUE = [];
 let DSRC = D.src || 'self';
 let pending = null;
+let undoStack = [];
 let quitBack = null;
 let PACK = { day: '', items: [], loaded: false };
 let MODQ = { q: '', subj: '全部' };
@@ -748,6 +749,7 @@ function startRun(){
       return;
     }
     D = blankDay(); D.src = 'self'; D.t0 = Date.now();
+    undoStack = [];
     D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
     D.started = true; set(LS_DAY, D);
   }
@@ -757,6 +759,7 @@ function startPack(){
   if(!PACK.loaded || !PACK.items.length){ alert('今天没有包。'); return; }
   QUEUE = mix(PACK.items);
   DSRC = 'pack';
+  undoStack = [];
   D = blankDay(); D.src = 'pack'; D.t0 = Date.now();
   D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
   D.started = true; set(LS_DAY, D);
@@ -766,6 +769,8 @@ function goNext(){
   clearTimers();
   const p = pending; pending = null;
   if(!p) return render();
+  undoStack.push({ d: JSON.parse(JSON.stringify(D)), queue: QUEUE.slice(), dsrc: DSRC });
+  if(undoStack.length > 80) undoStack.shift();
   if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
     D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), src: D.src || 'self' });
@@ -774,6 +779,11 @@ function goNext(){
   if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
   p.ok = (p.score >= 7);              // 自评 1—6 算没记住，明天再见
   next(p.ok, p.item, p.given, p.score, p.ms);
+}
+function cardMeta(item){
+  if(item && item._mod) return item.subj + ' · ' + item._mod;
+  const t = String((item && item.tag) || '').split('/').filter(Boolean).pop() || '';
+  return ((item && item.subj) || '') + (t ? ' · ' + t : '');
 }
 function render(){
   if(!D.started) return void (app.innerHTML = splash());
@@ -790,13 +800,14 @@ function render(){
     return;
   }
   newCardTimer();
-  let body = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
+  let body = barTop() + '<div class="tagline">' + esc(cardMeta(item)) +
     ' · <span class="ck" id="pc">' + Math.ceil(LIM / 1000) + 's</span></div>' +
     '<div class="q">' + esc(item.q) + '</div>';
   if(item.img) body += '<img src="' + item.img + '" style="width:100%;border-radius:2px;margin:0 0 18px">';
   body += '<button class="btn pri" onclick="flip()">翻面看答案</button>' +
     '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>' +
-    '<div class="hint" style="margin-top:10px">到点自己翻面；翻完 7 秒自动走下一张。</div>';
+    (undoStack.length ? '<button class="btn ghost" onclick="undoLast()">撤销上一张</button>' : '') +
+    '<div class="hint" style="margin-top:10px">到点自己翻面，翻完 7 秒自动下一张 · 桌面：空格翻面、1—0 自评、退格撤销</div>';
   app.innerHTML = body;
   tickCard();
 }
@@ -824,9 +835,10 @@ function answerText(item){
   return item.a == null ? '' : String(item.a);
 }
 function rateBlock(){
-  return '<div class="sec" style="margin:22px 0 6px">这一张记得几分</div>' +
+  return '<div class="sec" style="margin:22px 0 6px">这一张记得几分 · 1—6 没记住，7—10 算过</div>' +
     '<div class="rate">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<button onclick="rate(' + n + ')">' + n + '</button>'; }).join('') + '</div>' +
-    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>';
+    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>' +
+    (undoStack.length ? '<button class="btn ghost" onclick="undoLast()">撤销上一张</button>' : '');
 }
 function flip(forced){
   if(STAGE !== 'front') return;
@@ -836,7 +848,7 @@ function flip(forced){
   STAGE = 'back'; T0 = Date.now();
   pending = { ok: true, item: item, given: '', tail: '', ms: ms, score: 0, timeoutFront: !!forced };
   blip('ok');
-  app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
+  app.innerHTML = barTop() + '<div class="tagline">' + esc(cardMeta(item)) +
     ' · <span class="ck" id="pc">7s</span></div>' +
     '<div class="hint" style="font-size:15px;margin:0 0 14px">' + esc(item.q) + '</div>' +
     '<div class="q" style="font-size:23px;border-top:1px solid var(--line);padding-top:16px">' + esc(answerText(item)) + '</div>' +
@@ -852,6 +864,24 @@ function skipCard(){
   goNext();
 }
 function rate(n){ if(pending) pending.score = n; goNext(); }
+function undoLast(){
+  const s = undoStack.pop();
+  if(!s) return false;
+  clearTimers(); pending = null; quitBack = null;
+  D = s.d; QUEUE = s.queue; DSRC = s.dsrc; STAGE = 'front';
+  set(LS_DAY, D); render();
+  return true;
+}
+function retryWrong(){
+  const ks = {}; (D.wrong || []).forEach(function(w){ ks[w.k] = 1; });
+  const list = filtered().filter(function(x){ return ks[x._k]; });
+  if(!list.length){ alert('错题不在当前筛选里，回主界面换一下范围再练。'); return; }
+  undoStack = [];
+  QUEUE = mix(list); DSRC = 'self';
+  D = blankDay(); D.src = 'self'; D.t0 = Date.now();
+  D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
+  D.started = true; set(LS_DAY, D); render();
+}
 function timeUp(){
   app.innerHTML = barTop() + '<div class="mid">时间到</div><p class="hint" style="text-align:center">到这里 ' + D.i + '/' + QUEUE.length + ' 张。<br>按计划停，没做完的留着下次。</p>' +
     mascot('end') + '<div class="row"><button class="btn" onclick="finish()">收工 · 看结果</button><button class="btn" onclick="S.minutes+=5;set(LS_ST,S);D.gate=0;set(LS_DAY,D);render()">再 5 分钟</button></div>';
@@ -875,7 +905,9 @@ function finish(){
     '<div class="row"><button class="btn" onclick="stashData()">暂存</button><button class="btn pri" onclick="packAll()">全部打包发出</button></div>' +
     '<textarea id="out" style="display:none">' + esc(JSON.stringify(bag())) + '</textarea>' +
     '<div class="row" style="margin-top:10px"><button class="btn" onclick="copyOut()">复制今天</button><button class="btn" onclick="resetDay()">清空今天</button></div>' +
-    '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>';
+    ((D.wrong || []).length ? '<button class="btn" style="margin-top:12px" onclick="retryWrong()">再练错的 ' + D.wrong.length + ' 张</button>' : '') +
+    '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>' +
+    (undoStack.length ? '<button class="btn ghost" onclick="undoLast()">撤销上一张</button>' : '');
 }
 function copyOut(){ const t = document.getElementById('out'); t.select(); try{ document.execCommand('copy'); alert('已复制'); }catch(e){ alert('长按全选'); } }
 function resetDay(){
@@ -885,7 +917,7 @@ function resetDay(){
   del(LS_DAY);
   D = blankDay(); DSRC = 'self';
   set(LS_DAY, D);
-  pending = null;
+  pending = null; undoStack = [];
   QUEUE = [];
   app.innerHTML = splash();
 }
@@ -901,7 +933,7 @@ function quitSheet(){
 function quitCancel(){ quitBack = null; render(); }
 function backHome(keep){
   clearTimers();
-  pending = null; quitBack = null;
+  pending = null; quitBack = null; undoStack = [];
   if(!keep){
     del(LS_DAY);
     D = blankDay(); DSRC = 'self';
@@ -910,6 +942,27 @@ function backHome(keep){
   QUEUE = [];
   app.innerHTML = splash();
 }
+
+/* ---------- 键盘（桌面）：空格/回车翻面，1—9、0=10 自评，退格或 Ctrl/⌘+Z 撤销，Esc 退出 ---------- */
+document.addEventListener('keydown', function(e){
+  const tg = String((e.target && e.target.tagName) || '').toLowerCase();
+  if(tg === 'input' || tg === 'textarea' || e.isComposing) return;
+  if(document.getElementById('sheet').classList.contains('on')) return;
+  if(quitBack){ if(e.key === 'Escape'){ e.preventDefault(); quitCancel(); } return; }
+  if(!D.started) return;
+  if(e.key === 'Escape'){ e.preventDefault(); quitSheet(); return; }
+  if(e.key === ' ' || e.key === 'Enter'){
+    if(STAGE === 'front' && QUEUE[D.i]){ e.preventDefault(); flip(); }
+    return;
+  }
+  if(/^[0-9]$/.test(e.key)){
+    if(STAGE === 'back' && QUEUE[D.i]){ e.preventDefault(); rate(e.key === '0' ? 10 : Number(e.key)); }
+    return;
+  }
+  if(e.key === 'Backspace' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z')){
+    if(undoStack.length){ e.preventDefault(); undoLast(); }
+  }
+});
 
 /* ---------- 每秒 ---------- */
 setInterval(function(){
