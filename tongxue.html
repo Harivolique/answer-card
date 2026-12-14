@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>记忆机器·同学版</title>
+<style>
+:root{--ink:#231f19;--muted:#7b7467;--line:#ddd5c4;--bg:#f4efe3;--card:#fffdf6;--ok:#2c6b4f;--no:#9e3a2b;--hi:#9b3a2c;--warn:#a3701c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow-x:hidden;
+ font:17px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+#app{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+h1{font:600 30px/1.25 "Songti SC","Noto Serif SC",serif;letter-spacing:.04em;margin:20px 0 6px}
+.sub{color:var(--muted);font-size:14px;letter-spacing:.02em}
+.big-num{font:600 46px/1.1 "Songti SC","Noto Serif SC",serif;font-variant-numeric:tabular-nums}
+.deck{display:flex;gap:30px;margin:26px 0 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.deck div{min-width:72px}
+.deck span{display:block;font-size:12px;color:var(--muted);letter-spacing:.12em}
+.btn{display:block;width:100%;font:inherit;font-size:18px;font-weight:600;padding:17px;
+ border-radius:2px;border:1px solid var(--ink);background:var(--card);margin:12px 0;text-align:center;color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:active{opacity:.7}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);font-size:14px;font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.bar{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:5;border-bottom:1px solid var(--line)}
+.clock{font-variant-numeric:tabular-nums;font-size:19px;font-weight:600;color:var(--ink)}
+.clock.warn{color:var(--warn)} .clock.crit{color:var(--no)}
+.gauge{height:2px;background:var(--line);margin-top:10px;overflow:hidden}
+.gauge>i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.tagline{font-size:11px;color:var(--muted);margin:26px 0 8px;letter-spacing:.14em}
+.q{font:600 23px/1.55 "Songti SC","Noto Serif SC",serif;margin:0 0 24px;overflow-wrap:anywhere;word-break:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start}
+.opt b{color:var(--hi);flex:0 0 24px;font-family:"Songti SC",serif}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:16px;border-radius:2px;border:1px solid var(--line);background:var(--card)}
+.row{display:flex;gap:10px}
+.row .btn{margin:0}
+.mid{font:600 40px/1.2 "Songti SC","Noto Serif SC",serif;text-align:center;padding:56px 0 36px;letter-spacing:.06em}
+.mid.ok{color:var(--ok)} .mid.no{color:var(--no)}
+.mascot{display:flex;gap:12px;align-items:center;margin:18px 0 4px}
+.mascot img{width:80px;height:80px;border-radius:2px;object-fit:cover;border:1px solid var(--line);flex:0 0 80px;filter:saturate(.85)}
+.mascot span{font-size:15px}
+.hint{font-size:13px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+.ok{color:var(--ok)} .no{color:var(--no)}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.kv b{font-family:"Songti SC",serif;font-size:20px}
+textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:2px;padding:12px;background:var(--card)}
+/* 菜单 */
+#sheet{position:fixed;inset:0;background:rgba(35,31,25,.4);z-index:40;display:none;align-items:flex-end}
+#sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-height:92%;overflow:auto;border-radius:2px 2px 0 0;padding:12px 20px 28px;border-top:1px solid var(--line)}
+.handle{width:44px;height:2px;background:var(--line);margin:6px auto 16px}
+.sec{margin:22px 0 6px;font-size:11px;color:var(--muted);letter-spacing:.18em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border-radius:2px;border:1px solid var(--line);
+ background:var(--card);color:var(--muted);width:auto;margin:0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mini{font-size:13px;color:var(--muted);padding:8px 0}
+.quit{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:2px 6px;margin-left:6px;letter-spacing:.1em}
+.modrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.modrow button{width:auto;margin:0;padding:6px 12px;font-size:13px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
+/* 新增：单张计时与 1—10 自评 */
+.ck{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);letter-spacing:0}
+.ck.crit{color:var(--no)}
+.rate{display:flex;gap:6px;margin:8px 0 12px}
+.rate button{flex:1;font:inherit;font-size:15px;padding:13px 0;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.rate button:active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style></head><body><div id="app"></div>
+<div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
+<div class="handle"></div><div id="panelbody"></div></div></div>
+<script>
+/* ---------- 存储 ---------- */
+const MEM = {};
+function get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return k in MEM ? MEM[k] : d; } }
+function set(k, v){ const s = JSON.stringify(v); try{ localStorage.setItem(k, s); }catch(e){ MEM[k] = v; } }
+function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
+
+const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2';
+
+/* ---------- 日期与盒子 ---------- */
+function td(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function wd(){ return ['周日','周一','周二','周三','周四','周五','周六'][new Date().getDay()]; }
+function addDays(ds, n){ const p = ds.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const GAPS = [1, 2, 4, 7, 15, 30, 60];
+const RETIRE_AT = 6;
+function keyOf(mid, id){ return mid + '::' + id; }
+const LS_DAY = 'day-' + td();
+
+/* ---------- 状态 ---------- */
+function blankDay(){ return { i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
+let CFG = { mods: [], mascot: null };
+let MODS = [];
+let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部', minutes: 45, sound: true, fb: 'full' });
+if(!S.disabled) S.disabled = [];
+if(!S.fb) S.fb = 'full';
+S.type = 'all';   // 全是 Anki 卡，不再分选择／默写
+function on(m){ return S.disabled.indexOf(m.id) < 0; }
+/* 到期与熟练度以库为准：线上 srs.json 是 tools/导出线上状态.py 从 记忆状态.json 生成的 */
+let SRSQ = { items: {}, due: {}, order: {} };
+let D = get(LS_DAY, null) || blankDay();
+if(!D.rows) D.rows = [];
+if(!D.qkeys) D.qkeys = [];
+let QUEUE = [];
+let DSRC = D.src || 'self';
+let pending = null;
+let quitBack = null;
+let PACK = { day: '', items: [], loaded: false };
+const app = document.getElementById('app');
+const esc = s => (s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+/* ---------- 表情包 ---------- */
+const MK = {
+  imgs: Array.from({ length: 10 }, (_, i) => 'm/q' + String(i + 1).padStart(2, '0') + '.jpg'),
+  lines: ['嗯哼，过。','诶，对了。','稳。','这条过了。','手感在回来。','记一下这个。','行，下一题。','欸，好。','嗯，就这个。','过了，走。','漂亮。','这条归你了。','有点东西。','顺。','就这样。','记住了啊。','这条不亏。','对得挺利索。','嗯，存进脑子了。','下一题，接着来。'],
+  noLines: ['嗯，记一下。','这条回头再看。','差一点，别慌。','这个坑记着。','没事，明天还会见。','看一眼标准，过了。','嗯哼，先存着。','错得有用。','这条留到回炉。','这个错法记下来。'],
+  bigLines: ['第五条，稳得很。','连对，手感在了。','这个节奏别停。','一口气五条，行。','嗯，状态回来了。','连过五条，接着来。','这波顺，别打断。','五条了，记住这个感觉。'],
+  restLines: ['换口气，眼睛看远处。','停二十秒，别急着下一题。','喝口水，别硬顶。','这口气换完，接着来。'],
+  endLines: ['到点就停，剩下的留着。','按计划收工，这才叫稳。','时间到了，收手也是一种本事。','闸拉了，别恋战。','就到这儿，明天还有。'],
+  idx: { ok: [5, 8, 1, 9, 6], big: [0, 7, 3], no: [], break: [1, 3], end: [5, 1] }
+};
+
+/* ---------- 取题库与包 ---------- */
+function parseJL(t){ return t.split('\n').map(s => s.trim()).filter(Boolean).map(s => { try{ return JSON.parse(s); }catch(e){ return null; } }).filter(Boolean); }
+async function fetchText(u){ const r = await fetch(u, { cache: 'no-store' }); if(!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }
+async function fetchJson(u){ return JSON.parse(await fetchText(u)); }
+
+async function boot(){
+  app.innerHTML = '<div class="top"><span>' + td() + ' ' + wd() + '</span></div><h1>记忆机器·同学版</h1><div class="sub">取题库…</div>';
+  try{
+    const b = await fetchJson('bank.json');
+    CFG.mods = (b.mods || []).map(m => ({ id: m.id, name: m.name, items: m.items || [] }));
+  }catch(e){
+    MODS = [];
+    app.innerHTML = '<h1>记忆机器·同学版</h1><div class="sub">题库没取到：' + esc(String(e.message || e)) + '</div>' +
+      '<button class="btn" onclick="boot()">再取一次</button>';
+    return;
+  }
+  CFG.mascot = MK;
+  MODS = CFG.mods.concat(get(LS_MOD, []));
+  await loadSRS();
+  restoreQueue();
+  if(D.started && D.i > 0 && D.i < (D.total || 0) && QUEUE.length > D.i) render();
+  else app.innerHTML = splash();
+}
+
+async function loadSRS(){
+  try{
+    const d = await fetchJson('srs.json');
+    const items = d.items || {}, due = d.due || [];
+    const order = {};
+    due.forEach(function(id, i){ order[id] = i; });
+    SRSQ = { items: items, due: order, order: order };
+  }catch(e){
+    SRSQ = { items: {}, due: {}, order: {} };
+  }
+  loadSRSLocal();
+}
+
+async function loadPack(){
+  try{
+    const latest = await fetchJson('pack/latest.json');
+    PACK.day = latest.day || td();
+    const rows = parseJL(await fetchText('pack/阈值包-' + PACK.day + '.jsonl'));
+    const map = {};
+    pool().forEach(function(x){ map[x.id] = x; });
+    PACK.items = rows.map(function(r){ return map[r.id]; }).filter(Boolean);
+    PACK.loaded = PACK.items.length > 0;
+  }catch(e){
+    PACK.loaded = false;
+  }
+}
+
+function restoreQueue(){
+  if(!D.started || !(D.qkeys || []).length) return;
+  const map = {};
+  pool().forEach(function(x){ map[x._k] = x; });
+  const q = D.qkeys.map(function(k){ return map[k]; }).filter(Boolean);
+  if(q.length > D.i) QUEUE = q;
+}
+
+/* ---------- 选题池 ---------- */
+function pool(){
+  const out = [];
+  MODS.forEach(function(m){
+    if(!on(m)) return;
+    (m.items || []).forEach(function(it){
+      out.push(Object.assign({}, it, { _k: keyOf(m.id, it.id), _mod: m.name, _mid: m.id }));
+    });
+  });
+  return out;
+}
+function filtered(){
+  return pool().filter(function(x){
+    if(x.type === 'choice') return false;   /* 选择题路径已停用 */
+    if(S.subj !== '全部' && x.subj !== S.subj) return false;
+    if(S.type !== 'all' && x.type !== S.type) return false;
+    return true;
+  });
+}
+function stat(list){
+  let due = 0, fresh = 0, later = 0, retired = 0;
+  list.forEach(function(x){
+    const m = SRSQ.items[x.id];
+    if(m === undefined || m === null){ fresh++; return; }
+    if(m >= 0.92){ retired++; return; }
+    if(SRSQ.due[x.id] !== undefined) due++; else later++;
+  });
+  return { due: due, fresh: fresh, later: later, retired: retired, total: list.length };
+}
+function buildQueue(){
+  let list = filtered();
+  if(S.range === 'wrong'){
+    const ids = {}; (D.wrong || []).forEach(function(w){ ids[w.k] = 1; });
+    list = list.filter(function(x){ return ids[x._k]; });
+  } else if(S.range === 'fresh'){
+    list = list.filter(function(x){ return SRSQ.items[x.id] === undefined; });
+  } else if(S.range === 'due'){
+    const due = [], fresh = [];
+    list.forEach(function(x){
+      const m = SRSQ.items[x.id];
+      if(m === undefined || m === null){ fresh.push(x); return; }
+      if(m >= 0.92) return;
+      if(SRSQ.due[x.id] !== undefined) due.push(x);
+    });
+    due.sort(function(a, b){ return (SRSQ.order[a.id] || 0) - (SRSQ.order[b.id] || 0); });
+    fresh.sort(function(a, b){ return ((a.d || '') + a._k).localeCompare((b.d || '') + b._k); });
+    list = due.concat(fresh);
+  }
+  return mix(list);
+}
+/* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
+function mix(list){ return list; }
+/* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
+const LS_SRS2 = 'srs-local-v1';
+function loadSRSLocal(){
+  try{ const d = get(LS_SRS2, null); if(d && d.items) SRSQ = d; }catch(e){}
+}
+function srsMark(item, ok, score){
+  score = (typeof score === 'number' && score > 0) ? score : (ok ? 8 : 2);
+  const id = item.id;
+  let m = SRSQ.items[id]; if(m === undefined || m === null) m = 0;
+  if(score >= 4){
+    const t = (score - 4) / 6;
+    m = m + (1 - m) * 0.35 * Math.pow(t, 1.2);
+  } else {
+    m = m * (1 - 0.5 * Math.pow((4 - score) / 4, 1.2));
+  }
+  m = Math.max(0, Math.min(1, Math.round(m * 1000) / 1000));
+  SRSQ.items[id] = m;
+  const idx = (score >= 7) ? Math.min(GAPS.length - 1, Math.floor(m * GAPS.length)) : 0;
+  SRSQ.due[id] = addDays(td(), GAPS[idx]);
+  SRSQ.order[id] = Date.now() + Object.keys(SRSQ.items).length;
+  set(LS_SRS2, SRSQ);
+}
+
+/* ---------- 判分与声音 ---------- */
+function norm(s){ return (s || '').toLowerCase().replace(/[\s，。,.;；:：、·'"“”‘’()（）\-—_]/g, ''); }
+function judge(item, ans){
+  if(item.type === 'choice') return ans === item.a;
+  const a = norm(ans); if(!a) return false;
+  const poolA = (item.a || []).map(norm);
+  if(poolA.some(x => a === x)) return true;
+  const kw = (item.kw || []).map(norm).filter(Boolean);
+  if(kw.length) return kw.every(k => a.includes(k));
+  return poolA.some(x => a.includes(x) || x.includes(a));
+}
+let AC = null;
+function blip(kind){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    if(kind === 'ok'){
+      o.type = 'sine'; o.frequency.setValueAtTime(784, t); o.frequency.exponentialRampToValueAtTime(1175, t + .1);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+      o.start(t); o.stop(t + .22);
+    } else {
+      o.type = 'triangle'; o.frequency.setValueAtTime(360, t); o.frequency.exponentialRampToValueAtTime(220, t + .16);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .24);
+      o.start(t); o.stop(t + .26);
+    }
+  }catch(e){}
+}
+function pickRand(a){ return a[Math.floor(Math.random() * a.length)]; }
+function mascot(kind){
+  const M = CFG.mascot; if(S.fb === 'quiet' || !M) return '';
+  const lp = kind === 'end' ? (M.endLines || M.lines)
+    : kind === 'break' ? (M.restLines || M.lines)
+    : kind === 'no' ? (M.noLines || M.lines)
+    : kind === 'big' ? (M.bigLines || M.lines) : M.lines;
+  const ip = (S.fb === 'word') ? [] : ((M.idx && M.idx[kind]) || []);
+  const img = ip.length ? '<img src="' + pickRand(ip.map(i => M.imgs[i])) + '">' : '';
+  return '<div class="mascot">' + img + '<span>' + pickRand(lp) + '</span></div>';
+}
+
+/* ---------- 彩蛋 ---------- */
+const EGG = ['鱼在这儿，别怕。','这条鱼今天没吃白饭。','纸是米色的，字是黑的，脑子是你的。','慢一点也没关系，别停。','做完这页，去喝水。','我不催你，我就在旁边游。','错的才值钱，对的只是路过。','别跟题较劲，跟遗忘较劲。','这页做完，鱼给你记一功。'];
+function eggLine(msg){
+  const d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;font-size:14px;z-index:99;opacity:0;transition:opacity .3s;max-width:86%';
+  document.body.appendChild(d);
+  requestAnimationFrame(function(){ d.style.opacity = '1'; });
+  setTimeout(function(){ d.style.opacity = '0'; setTimeout(function(){ d.remove(); }, 400); }, 2600);
+}
+let pressT = null;
+document.addEventListener('pointerdown', function(e){
+  if(e.target && e.target.id === 't'){ pressT = setTimeout(function(){ eggLine(pickRand(EGG)); }, 700); }
+});
+document.addEventListener('pointerup', function(){ clearTimeout(pressT); });
+document.addEventListener('pointercancel', function(){ clearTimeout(pressT); });
+
+/* ---------- 计时：总时长 + 单张 7—12 秒 ---------- */
+function nowSec(){ return Math.floor((Date.now() - (D.t0 || Date.now())) / 1000); }
+function fmt(s){ s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function clockInfo(){
+  if(!S.minutes) return null;
+  const left = S.minutes * 60 - nowSec();
+  return left > 0 ? { left: left, cls: left <= 300 ? 'crit' : (left <= 600 ? 'warn' : '') } : { left: 0, over: -left, cls: 'crit' };
+}
+function clockBar(){
+  const c = clockInfo(); if(!c) return '';
+  return c.over > 0 ? '<span class="clock crit">超时 ' + fmt(c.over) + '</span>'
+                    : '<span class="clock ' + c.cls + '">剩 ' + fmt(c.left) + '</span>';
+}
+let T0 = 0, LIM = 0, cardTimer = null, autoT = null, STAGE = 'front';
+function clearTimers(){ clearTimeout(cardTimer); clearTimeout(autoT); cardTimer = autoT = null; }
+function newCardTimer(){
+  clearTimers();
+  STAGE = 'front';
+  T0 = Date.now();
+  LIM = 7000 + Math.floor(Math.random() * 5001);
+  cardTimer = setTimeout(function(){ if(STAGE === 'front') flip(); }, LIM);
+}
+function tickCard(){
+  const el = document.getElementById('pc');
+  if(!el || !T0) return;
+  const total = (STAGE === 'front') ? LIM : 7000;
+  const left = Math.ceil((total - (Date.now() - T0)) / 1000);
+  el.textContent = Math.max(0, left) + 's';
+}
+
+/* ---------- 开场屏 ---------- */
+function splash(){
+  const st = stat(filtered());
+  const done = D.started && D.total > 0 && D.i >= D.total;
+  const lbl = done ? '再来一轮' : (D.started && D.i > 0 ? '继续 · 第 ' + (D.i + 1) + ' 题' : '开始');
+  const clear = st.due === 0 && st.fresh === 0 && st.later > 0;
+  return `<div class="top"><span>${td()} ${wd()}</span><span>${S.minutes ? S.minutes + ' 分钟' : '不限时'}</span></div>
+  <h1 id="t">记忆机器·同学版</h1>
+  <div class="mini" style="margin:-4px 0 10px">只有自己练的那一半，没有阈值包、不往外发数据。</div>
+  <div class="sub">${MODS.filter(on).length} 个模块已启用</div>
+  <div class="deck">
+    <div><span>到期</span><div class="big-num">${st.due}</div></div>
+    <div><span>没练过</span><div class="big-num">${st.fresh}</div></div>
+    <div><span>未到期</span><div class="big-num">${st.later}</div></div>
+  </div>
+  ${clear ? '<div class="hint" style="margin:-8px 0 16px">今天到期的都清完了，剩下的在盒子里睡着。<br>想再练，就点下面这个——它会把全部题放出来。</div>' : ''}
+  <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
+  <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>`;
+}
+function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
+
+/* ---------- 菜单 ---------- */
+function chips(key, pairs){
+  return '<div class="chips">' + pairs.map(function(p){
+    const yes = String(S[key]) === String(p[0]) ? 'chip on' : 'chip';
+    return '<button class="' + yes + '" data-k="' + key + '" data-v="' + p[0] + '" onclick="setOpt(this)">' + p[1] + '</button>';
+  }).join('') + '</div>';
+}
+function openSheet(){
+  const subs = ['全部'];
+  pool().forEach(function(x){ if(subs.indexOf(x.subj) < 0) subs.push(x.subj); });
+  const mods = MODS.map(function(m){
+    const yes = on(m);
+    return '<div class="modrow"><div>' + esc(m.name) + ' <span class="mini">' + (m.items || []).length + ' 题</span></div>' +
+      '<div class="row"><button onclick="onlyMod(\'' + m.id + '\')">只练</button>' +
+      '<button onclick="toggleMod(\'' + m.id + '\')">' + (yes ? '停用' : '启用') + '</button>' +
+      (m.id === 'base' ? '' : '<button onclick="dropMod(\'' + m.id + '\')">删除</button>') + '</div></div>';
+  }).join('');
+  const st = stat(filtered());
+  document.getElementById('panelbody').innerHTML = `
+    <div class="sec">模块</div>${mods}
+    <div class="sec">加模块</div>
+    <div class="row"><label class="btn" style="font-size:15px;padding:12px">选文件<input type="file" accept=".jsonl,.json,.txt,.md" multiple style="display:none" onchange="importFiles(this)"></label>
+    <button class="btn" style="font-size:15px;padding:12px" onclick="pasteBox()">粘贴导入</button></div>
+    <div class="sec">选择题</div><div class="mini">选择题路径已停用，点了没用。全部按盲卡走。</div>
+    <div class="sec">范围</div>${chips('range', [['due','今天该背的'],['all','全部'],['fresh','没练过'],['wrong','错题']])}
+    <div class="sec">学科</div>${chips('subj', subs.map(x => [x, x]))}
+    <div class="sec">限时</div>${chips('minutes', [[0,'不限'],[15,'15 分'],[25,'25 分'],[45,'45 分'],[60,'60 分']])}
+    <div class="sec">开关</div>${chips('sound', [[true,'声音开'],[false,'声音关']])}
+    <div class="sec">数据</div>
+    <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
+    <div class="row"><button class="btn" style="font-size:14px;padding:10px" onclick="resetDay()">清空今天</button></div>
+    <button class="btn ghost" onclick="closeSheet()">收起</button>`;
+  document.getElementById('sheet').classList.add('on');
+}
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
+function setOpt(el){
+  const k = el.dataset.k, v = el.dataset.v, old = S[k];
+  S[k] = (k === 'sound') ? (v === 'true') : (k === 'minutes' ? Number(v) : v);
+  if((k === 'range' || k === 'type' || k === 'subj') && String(old) !== String(S[k])){
+    D = blankDay(); DSRC = 'self';
+    set(LS_DAY, D);
+  }
+  set(LS_ST, S); openSheet();
+}
+function onlyMod(id){
+  S.disabled = MODS.filter(m => m.id !== id).map(m => m.id);
+  D = blankDay(); DSRC = 'self';
+  set(LS_DAY, D);
+  set(LS_ST, S); closeSheet(); startRun();
+}
+function toggleMod(id){
+  const i = S.disabled.indexOf(id);
+  if(i < 0) S.disabled.push(id); else S.disabled.splice(i, 1);
+  set(LS_ST, S); openSheet();
+}
+function dropMod(id){
+  if(!confirm('删除这个模块？')) return;
+  MODS = MODS.filter(m => m.id !== id);
+  S.disabled = S.disabled.filter(x => x !== id);
+  set(LS_MOD, MODS.filter(m => m.id !== 'base'));
+  set(LS_ST, S); openSheet();
+}
+
+/* ---------- 导入（题库、原文、阈值包编号 三种都吃） ---------- */
+function autoMake(txt, subj){
+  const out = [], seen = {}; let n = 0;
+  txt.replace(/\r/g, '').split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(function(line){
+    const s0 = line.replace(/^[\d０-９]+[.、．)）]\s*/, '').replace(/^[【\[][^】\]]{1,12}[】\]]\s*/, '');
+    const sents = s0.split(/(?<=[。！？!?；;])/).map(x => x.trim()).filter(x => x.length >= 6);
+    sents.forEach(function(sent){
+      const bare = sent.replace(/[。！？!?；;]$/, '');
+      const parts = bare.split(/[，,]/).map(x => x.trim()).filter(Boolean);
+      if(parts.length >= 2){
+        for(let k = 0; k < parts.length - 1; k++){
+          const stem = parts.slice(0, k + 1).join('，'), ans = parts.slice(k + 1).join('，');
+          if(stem.length < 3 || ans.length < 2) continue;
+          const q = '补出下句：' + stem + '，＿＿＿＿';
+          if(seen[q]) continue; seen[q] = 1;
+          out.push({ id: 'A' + String(++n).padStart(3, '0'), subj: subj, type: 'write', q: q, a: [ans], tag: '默写/自动挖空', d: td() });
+        }
+      } else if(bare.length >= 8){
+        const cut = Math.max(4, bare.length - 4), q = '补全：' + bare.slice(0, cut) + '＿＿';
+        if(seen[q]) return; seen[q] = 1;
+        out.push({ id: 'A' + String(++n).padStart(3, '0'), subj: subj, type: 'write', q: q, a: [bare.slice(cut)], tag: '默写/自动挖空', d: td() });
+      }
+    });
+  });
+  return out;
+}
+function ingest(txt, name){
+  const rows = txt.split(/\r?\n/).filter(x => x.trim());
+  if(!rows.length){ alert('没东西可导。'); return; }
+  let items = [], objs = [], asJson = true;
+  rows.forEach(function(ln){ try{ objs.push(JSON.parse(ln)); }catch(e){ asJson = false; } });
+  if(asJson && objs.length){
+    const onlyId = objs.every(function(d){ return d && d.id && !d.q; });
+    if(onlyId){
+      const map = {}; pool().forEach(function(x){ map[x.id] = x; });
+      items = objs.map(function(d){ return map[d.id]; }).filter(Boolean);
+      if(!items.length){ alert('这些编号在题库里一个都对不上。'); return; }
+    } else {
+      items = objs.filter(function(d){ return d && d.id && d.q && d.type && d.subj; });
+    }
+  } else {
+    const sb = (prompt('这批原文是哪一科？（语文／数学／英语／政治／生物）', '语文') || '语文').trim();
+    items = autoMake(txt, sb);
+  }
+  if(!items.length){ alert('没认出可用内容。'); return; }
+  items.forEach(function(d){ if(!d.d) d.d = td(); });
+  const mod = { id: 'm' + Date.now(), name: name || ('模块 ' + (MODS.length + 1)), items: items };
+  MODS.push(mod);
+  S.disabled = S.disabled.filter(x => x !== mod.id);
+  set(LS_MOD, MODS.filter(m => m.id !== 'base'));
+  set(LS_ST, S);
+  alert('已加入「' + mod.name + '」，' + items.length + ' 题。');
+  openSheet();
+}
+function importFiles(inp){
+  const fs = Array.prototype.slice.call(inp.files || []);
+  if(!fs.length) return;
+  let left = fs.length, parts = [], names = [];
+  fs.forEach(function(f){
+    names.push(f.name.replace(/\.(jsonl|json|txt|md)$/i, ''));
+    const r = new FileReader();
+    r.onload = function(e){ parts.push(String(e.target.result || '')); if(--left === 0) ingest(parts.join('\n'), names[0]); };
+    r.readAsText(f, 'utf-8');
+  });
+  inp.value = '';
+}
+function pasteBox(){
+  const d = document.createElement('div');
+  d.id = 'pb'; d.style.cssText = 'position:fixed;inset:0;background:rgba(35,31,25,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;width:100%;max-width:620px">' +
+    '<div class="sec">粘贴：题库 JSON 一行一条、阈值包编号，或直接贴原文</div>' +
+    '<textarea id="pt" placeholder="粘在这里"></textarea>' +
+    '<div class="row" style="margin-top:10px"><button class="btn" onclick="pasteGo()">导入</button>' +
+    '<button class="btn" onclick="document.getElementById(\'pb\').remove()">关掉</button></div></div>';
+  document.body.appendChild(d);
+  setTimeout(function(){ const t = document.getElementById('pt'); if(t) t.focus(); }, 60);
+}
+function pasteGo(){
+  const t = document.getElementById('pt'), v = t ? t.value : '';
+  document.getElementById('pb').remove();
+  ingest(v, '粘贴 ' + new Date().toLocaleTimeString().slice(0, 5));
+}
+function bag(){
+  return { day: td(), source: D.src || DSRC, rows: D.rows || [] };
+}
+/* ---------- 数据打包与发出 ---------- */
+const LS_STASH = 'stash-v1', LS_GH = 'gh-token-v1';
+function ghTok(){ try{ return localStorage.getItem(LS_GH) || ''; }catch(e){ return ''; } }
+function setGhTok(){
+  const t = prompt('GitHub 令牌（只对 answer-card 仓库有写权限的 fine-grained token）：', ghTok());
+  if(t !== null){ try{ localStorage.setItem(LS_GH, t.trim()); }catch(e){} }
+}
+function stashData(){
+  const st = get(LS_STASH, []);
+  const rows = (D && D.rows) ? D.rows : [];
+  if(!rows.length){ alert('这一轮没有数据。'); return; }
+  st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
+  set(LS_STASH, st);
+  del(LS_DAY); D = blankDay(); QUEUE = [];
+  alert('已暂存 ' + rows.length + ' 条。要发的时候点「全部打包」。');
+  render();
+}
+function packAll(){
+  const st = get(LS_STASH, []);
+  const rows = [];
+  st.forEach(function(x){ (x.rows || []).forEach(function(r){ rows.push(r); }); });
+  ((D && D.rows) || []).forEach(function(r){ rows.push(r); });
+  if(!rows.length && !Object.keys(SRSQ.items || {}).length){ alert('现在没有可打包的数据。'); return; }
+  const payload = { v: 1, day: td(), sentAt: new Date().toISOString(), rows: rows, srs: SRSQ.items || {}, due: SRSQ.due || {} };
+  const txt = JSON.stringify(payload);
+  const d = new Date();
+  const pad = function(n){ return String(n).padStart(2, '0'); };
+  const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+  const name = '记忆数据-五科-全量-' + stamp + '.json';
+  try{
+    const blob = new Blob([txt], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }catch(e){}
+  const tok = ghTok();
+  if(tok){
+    const b64 = btoa(unescape(encodeURIComponent(txt)));
+    fetch('https://api.github.com/repos/Harivolique/answer-card/contents/drop/' + encodeURIComponent(name), {
+      method: 'PUT',
+      headers: { 'Authorization': 'token ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: '记忆数据 ' + name, content: b64 })
+    }).then(function(r){
+      if(r.ok) alert('已发出：' + name + '\n已下载到本机，同时传到网站 drop/。');
+      else alert('已下载：' + name + '\n传网站失败（' + r.status + '），把下载的文件发给鱼。');
+    }).catch(function(){ alert('已下载：' + name + '\n传网站失败（网络），把下载的文件发给鱼。'); });
+  } else {
+    alert('已下载：' + name + '\n没填网站令牌，这个文件需要你从「文件」发给鱼。');
+  }
+  del(LS_STASH); del(LS_DAY); del(LS_SRS2);
+  SRSQ = { items: {}, due: {}, order: {} }; D = blankDay(); QUEUE = [];
+  closeSheet(); render();
+}
+function exportData(){
+  const box = document.getElementById('dump');
+  if(!box) return;
+  box.innerHTML = '<div class="sec">导出（整段复制）</div><textarea>' + esc(JSON.stringify(bag())) + '</textarea>';
+}
+
+/* ---------- 做题 ---------- */
+function startRun(){
+  DSRC = 'self';
+  const resume = D.started && D.i > 0 && D.i < (D.total || 0) && (D.qkeys || []).length && QUEUE.length > D.i;
+  if(!resume){
+    QUEUE = buildQueue();
+    if(!QUEUE.length){
+      if(S.range === 'due') alert('今天该背的都清完了，盒子里那些还没到期。\n想再练，把范围切成「全部」再来。');
+      else alert('这个筛选下没有题，换一个范围试试。');
+      return;
+    }
+    D = blankDay(); D.src = 'self'; D.t0 = Date.now();
+    D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
+    D.started = true; set(LS_DAY, D);
+  }
+  closeSheet(); render();
+}
+function startPack(){
+  if(!PACK.loaded || !PACK.items.length){ alert('今天没有包。'); return; }
+  QUEUE = PACK.items.slice();
+  DSRC = 'pack';
+  D = blankDay(); D.src = 'pack'; D.t0 = Date.now();
+  D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
+  D.started = true; set(LS_DAY, D);
+  closeSheet(); render();
+}
+function goNext(){
+  clearTimers();
+  const p = pending; pending = null;
+  if(!p) return render();
+  if(!p.score){                       // 没自评：留个痕，不动熟练度
+    D.rows = D.rows || [];
+    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now() });
+    D.i++; set(LS_DAY, D); return render();
+  }
+  p.ok = (p.score >= 7);              // 自评 1—6 算没记住，明天再见
+  next(p.ok, p.item, p.given, p.score, p.ms);
+}
+function render(){
+  if(!D.started) return void (app.innerHTML = splash());
+  const c = clockInfo();
+  if(c && c.left <= 0 && D.gate !== S.minutes){ D.gate = S.minutes; set(LS_DAY, D); return void timeUp(); }
+  const item = QUEUE[D.i];
+  if(!item) return finish();
+  if(D.i > 0 && D.i % 25 === 0 && D.brk !== D.i){
+    D.brk = D.i; set(LS_DAY, D);
+    app.innerHTML = barTop() + '<div class="mid">换气 20 秒</div><p class="hint" style="text-align:center">到这里 ' + D.i + ' 张。<br>手放开屏幕，深呼吸三次。</p>' +
+      mascot('break') + '<div class="row"><button class="btn" onclick="render()">接着做</button></div>';
+    clearTimeout(window.__brk);
+    window.__brk = setTimeout(function(){ if(D.brk === D.i) render(); }, 20000);
+    return;
+  }
+  newCardTimer();
+  let body = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
+    ' · <span class="ck" id="pc">' + Math.ceil(LIM / 1000) + 's</span></div>' +
+    '<div class="q">' + item.q + '</div>';
+  if(item.img) body += '<img src="' + item.img + '" style="width:100%;border-radius:2px;margin:0 0 18px">';
+  body += '<button class="btn pri" onclick="flip()">翻面看答案</button>' +
+    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>' +
+    '<div class="hint" style="margin-top:10px">到点自己翻面；翻完 7 秒自动走下一张。</div>';
+  app.innerHTML = body;
+  tickCard();
+}
+function barTop(){
+  const pct = QUEUE.length ? Math.round(D.i / QUEUE.length * 100) : 0;
+  const lab = DSRC === 'pack' ? '阈值包' : '剩余题目';
+  const passed = (D.rows || []).filter(function(r){ return (r.score || 0) >= 7; }).length;
+  return '<div class="bar"><div class="top"><span>' + D.i + '/' + QUEUE.length + '</span><span>过 ' + passed + '<button class="quit" onclick="quitSheet()">退出</button></span></div>' +
+    '<div class="top" style="margin-top:8px"><span>' + lab + '</span>' + (clockBar() || '<span class="clock">' + (S.minutes ? S.minutes + ':00' : '不限时') + '</span>') + '</div>' +
+    '<div class="gauge"><i style="width:' + pct + '%"></i></div></div>';
+}
+function next(ok, item, given, score, ms){
+  D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
+  D.rows = D.rows || [];
+  const right = (score > 0 && score < 7) ? 0 : 1;
+  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now() });
+  srsMark(item, ok, score);
+  if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
+  D.i++; set(LS_DAY, D); render();
+}
+function answerText(item){
+  if(!item) return '';
+  if(item.type === 'choice' && item.opts && typeof item.a === 'number') return item.opts[item.a] || '';
+  if(item.back) return item.back;
+  if(Array.isArray(item.a)) return item.a.join(' ／ ');
+  return item.a == null ? '' : String(item.a);
+}
+function rateBlock(){
+  return '<div class="sec" style="margin:22px 0 6px">这一张记得几分</div>' +
+    '<div class="rate">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<button onclick="rate(' + n + ')">' + n + '</button>'; }).join('') + '</div>' +
+    '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>';
+}
+function flip(){
+  if(STAGE !== 'front') return;
+  const item = QUEUE[D.i];
+  const ms = T0 ? Math.max(0, Date.now() - T0) : 0;
+  clearTimeout(cardTimer); cardTimer = null;
+  STAGE = 'back'; T0 = Date.now();
+  pending = { ok: true, item: item, given: '', tail: '', ms: ms, score: 0 };
+  blip('ok');
+  app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
+    ' · <span class="ck" id="pc">7s</span></div>' +
+    '<div class="hint" style="font-size:15px;margin:0 0 14px">' + item.q + '</div>' +
+    '<div class="q" style="font-size:23px;border-top:1px solid var(--line);padding-top:16px">' + esc(answerText(item)) + '</div>' +
+    mascot('ok') +
+    rateBlock();
+  autoT = setTimeout(function(){ if(STAGE === 'back') goNext(); }, 7000);
+}
+function skipCard(){
+  clearTimers();
+  const item = QUEUE[D.i];
+  if(!item) return render();
+  pending = { ok: true, item: item, given: '', tail: '', ms: T0 ? Math.max(0, Date.now() - T0) : 0, score: 0 };
+  goNext();
+}
+function rate(n){ if(pending) pending.score = n; goNext(); }
+function timeUp(){
+  app.innerHTML = barTop() + '<div class="mid">时间到</div><p class="hint" style="text-align:center">到这里 ' + D.i + '/' + QUEUE.length + ' 张。<br>按计划停，没做完的留着下次。</p>' +
+    mascot('end') + '<div class="row"><button class="btn" onclick="finish()">收工 · 看结果</button><button class="btn" onclick="S.minutes+=5;set(LS_ST,S);D.gate=0;set(LS_DAY,D);render()">再 5 分钟</button></div>';
+}
+function finish(){
+  const over = S.minutes ? Math.max(0, nowSec() - S.minutes * 60) : 0;
+  const rows = D.rows || [];
+  const passed = rows.filter(function(r){ return (r.score || 0) >= 7; }).length;
+  const weak = rows.filter(function(r){ return r.score > 0 && r.score < 7; }).length;
+  const scored = rows.filter(function(r){ return (r.score || 0) > 0; });
+  const avg = scored.length ? (scored.reduce(function(a, r){ return a + r.score; }, 0) / scored.length).toFixed(1) : '—';
+  const word = passed >= rows.length * 0.9 ? '这一包几乎都过了，收得干净。' : passed >= rows.length * 0.7 ? '稳，弱的几张明天再见。' : passed >= rows.length * 0.5 ? '过半了，明天再收一遍。' : '生面孔多，慢慢来，别泄气。';
+  app.innerHTML = barTop() + '<h1>做完了</h1>' +
+    '<p class="hint" style="margin:-2px 0 18px">' + word + '</p>' +
+    '<div class="kv"><span>看了</span><b>' + D.i + '/' + QUEUE.length + '</b></div>' +
+    '<div class="kv"><span>过（7 分以上）</span><b class="ok">' + passed + '</b></div>' +
+    '<div class="kv"><span>没记住（1—6）</span><b class="no">' + weak + '</b></div>' +
+    '<div class="kv"><span>平均自评</span><b>' + avg + '</b></div>' +
+    '<div class="kv"><span>用时</span><b>' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超 ' + Math.floor(over / 60) + ' 分）' : '') + '</b></div>' +
+    '<p class="hint" style="margin-top:18px">练完了。这一版的记录只留在你自己这台设备里。</p>' +
+    '<div class="row"><button class="btn" onclick="resetDay()">清空今天</button></div>' +
+    '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>';
+}
+function copyOut(){ const t = document.getElementById('out'); t.select(); try{ document.execCommand('copy'); alert('已复制'); }catch(e){ alert('长按全选'); } }
+function resetDay(){
+  if(!confirm('清空今天的进度？')) return;
+  clearTimers();
+  closeSheet();
+  del(LS_DAY);
+  D = blankDay(); DSRC = 'self';
+  set(LS_DAY, D);
+  pending = null;
+  QUEUE = [];
+  app.innerHTML = splash();
+}
+function quitSheet(){
+  clearTimers();
+  quitBack = app.innerHTML;
+  app.innerHTML = '<h1>先停一下？</h1>' +
+    '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想从零再开，就选清空。</p>' +
+    '<button class="btn pri" onclick="backHome(true)">保留进度，回主界面</button>' +
+    '<button class="btn" onclick="backHome(false)">清空今天的进度，回主界面</button>' +
+    '<button class="btn ghost" onclick="quitCancel()">取消，继续做</button>';
+}
+function quitCancel(){ quitBack = null; render(); }
+function backHome(keep){
+  clearTimers();
+  pending = null; quitBack = null;
+  if(!keep){
+    del(LS_DAY);
+    D = blankDay(); DSRC = 'self';
+    set(LS_DAY, D);
+  }
+  QUEUE = [];
+  app.innerHTML = splash();
+}
+
+/* ---------- 每秒 ---------- */
+setInterval(function(){
+  const el = document.querySelector('.clock');
+  if(el){ const c = clockInfo(); if(c){ if(c.over > 0){ el.className = 'clock crit'; el.textContent = '超时 ' + fmt(c.over); } else { el.className = 'clock ' + c.cls; el.textContent = '剩 ' + fmt(c.left); } } }
+  tickCard();
+}, 500);
+
+boot();
+</script></body></html>
