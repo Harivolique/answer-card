@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>答题器</title>
+<title>记忆机器</title>
 <style>
 :root{--ink:#231f19;--muted:#7b7467;--line:#ddd5c4;--bg:#f4efe3;--card:#fffdf6;--ok:#2c6b4f;--no:#9e3a2b;--hi:#9b3a2c;--warn:#a3701c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -123,13 +123,13 @@ async function fetchText(u){ const r = await fetch(u, { cache: 'no-store' }); if
 async function fetchJson(u){ return JSON.parse(await fetchText(u)); }
 
 async function boot(){
-  app.innerHTML = '<div class="top"><span>' + td() + ' ' + wd() + '</span></div><h1>答题器</h1><div class="sub">取题库…</div>';
+  app.innerHTML = '<div class="top"><span>' + td() + ' ' + wd() + '</span></div><h1>记忆机器</h1><div class="sub">取题库…</div>';
   try{
     const b = await fetchJson('bank.json');
     CFG.mods = (b.mods || []).map(m => ({ id: m.id, name: m.name, items: m.items || [] }));
   }catch(e){
     MODS = [];
-    app.innerHTML = '<h1>答题器</h1><div class="sub">题库没取到：' + esc(String(e.message || e)) + '</div>' +
+    app.innerHTML = '<h1>记忆机器</h1><div class="sub">题库没取到：' + esc(String(e.message || e)) + '</div>' +
       '<button class="btn" onclick="boot()">再取一次</button>';
     return;
   }
@@ -152,6 +152,7 @@ async function loadSRS(){
   }catch(e){
     SRSQ = { items: {}, due: {}, order: {} };
   }
+  loadSRSLocal();
 }
 
 async function loadPack(){
@@ -189,6 +190,7 @@ function pool(){
 }
 function filtered(){
   return pool().filter(function(x){
+    if(x.type === 'choice') return false;   /* 选择题路径已停用 */
     if(S.subj !== '全部' && x.subj !== S.subj) return false;
     if(S.type !== 'all' && x.type !== S.type) return false;
     return true;
@@ -228,7 +230,27 @@ function buildQueue(){
 /* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
 function mix(list){ return list; }
 /* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
-function srsMark(item, ok){}
+const LS_SRS2 = 'srs-local-v1';
+function loadSRSLocal(){
+  try{ const d = get(LS_SRS2, null); if(d && d.items) SRSQ = d; }catch(e){}
+}
+function srsMark(item, ok, score){
+  score = (typeof score === 'number' && score > 0) ? score : (ok ? 8 : 2);
+  const id = item.id;
+  let m = SRSQ.items[id]; if(m === undefined || m === null) m = 0;
+  if(score >= 4){
+    const t = (score - 4) / 6;
+    m = m + (1 - m) * 0.35 * Math.pow(t, 1.2);
+  } else {
+    m = m * (1 - 0.5 * Math.pow((4 - score) / 4, 1.2));
+  }
+  m = Math.max(0, Math.min(1, Math.round(m * 1000) / 1000));
+  SRSQ.items[id] = m;
+  const idx = (score >= 7) ? Math.min(GAPS.length - 1, Math.floor(m * GAPS.length)) : 0;
+  SRSQ.due[id] = addDays(td(), GAPS[idx]);
+  SRSQ.order[id] = Date.now() + Object.keys(SRSQ.items).length;
+  set(LS_SRS2, SRSQ);
+}
 
 /* ---------- 判分与声音 ---------- */
 function norm(s){ return (s || '').toLowerCase().replace(/[\s，。,.;；:：、·'"“”‘’()（）\-—_]/g, ''); }
@@ -329,7 +351,7 @@ function splash(){
     ? '<button class="btn" onclick="startPack()">今天的阈值包 · ' + PACK.items.length + ' 张</button>'
     : '<button class="btn" style="opacity:.45" onclick="loadPack().then(function(){app.innerHTML=splash()})">今天没有阈值包 · 点一下再取</button>';
   return `<div class="top"><span>${td()} ${wd()}</span><span>${S.minutes ? S.minutes + ' 分钟' : '不限时'}</span></div>
-  <h1 id="t">答题器</h1>
+  <h1 id="t">记忆机器</h1>
   <div class="sub">${MODS.filter(on).length} 个模块已启用</div>
   <div class="deck">
     <div><span>到期</span><div class="big-num">${st.due}</div></div>
@@ -370,6 +392,7 @@ function openSheet(){
     <div class="sec">加模块</div>
     <div class="row"><label class="btn" style="font-size:15px;padding:12px">选文件<input type="file" accept=".jsonl,.json,.txt,.md" multiple style="display:none" onchange="importFiles(this)"></label>
     <button class="btn" style="font-size:15px;padding:12px" onclick="pasteBox()">粘贴导入</button></div>
+    <div class="sec">选择题</div><div class="mini">选择题路径已停用，点了没用。全部按盲卡走。</div>
     <div class="sec">范围</div>${chips('range', [['due','今天该背的'],['all','全部'],['fresh','没练过'],['wrong','错题']])}
     <div class="sec">学科</div>${chips('subj', subs.map(x => [x, x]))}
     <div class="sec">限时</div>${chips('minutes', [[0,'不限'],[15,'15 分'],[25,'25 分'],[45,'45 分'],[60,'60 分']])}
@@ -377,8 +400,11 @@ function openSheet(){
     <div class="sec">开关</div>${chips('sound', [[true,'声音开'],[false,'声音关']])}
     <div class="sec">数据</div>
     <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
-    <div class="row"><button class="btn" style="font-size:15px;padding:12px" onclick="exportData()">导出今天</button>
-    <button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
+    <div class="row"><button class="btn" style="font-size:15px;padding:12px" onclick="stashData()">暂存</button>
+    <button class="btn pri" style="font-size:15px;padding:12px" onclick="packAll()">全部打包发出</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" style="font-size:14px;padding:10px" onclick="setGhTok()">设网站令牌</button>
+    <button class="btn" style="font-size:14px;padding:10px" onclick="exportData()">导出今天</button>
+    <button class="btn" style="font-size:14px;padding:10px" onclick="resetDay()">清空今天</button></div>
     <div id="dump"></div>
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
@@ -497,6 +523,58 @@ function pasteGo(){
 function bag(){
   return { day: td(), source: D.src || DSRC, rows: D.rows || [] };
 }
+/* ---------- 数据打包与发出 ---------- */
+const LS_STASH = 'stash-v1', LS_GH = 'gh-token-v1';
+function ghTok(){ try{ return localStorage.getItem(LS_GH) || ''; }catch(e){ return ''; } }
+function setGhTok(){
+  const t = prompt('GitHub 令牌（只对 answer-card 仓库有写权限的 fine-grained token）：', ghTok());
+  if(t !== null){ try{ localStorage.setItem(LS_GH, t.trim()); }catch(e){} }
+}
+function stashData(){
+  const st = get(LS_STASH, []);
+  const rows = (D && D.rows) ? D.rows : [];
+  if(!rows.length){ alert('这一轮没有数据。'); return; }
+  st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
+  set(LS_STASH, st);
+  del(LS_DAY); D = blankDay(); QUEUE = [];
+  alert('已暂存 ' + rows.length + ' 条。要发的时候点「全部打包」。');
+  render();
+}
+function packAll(){
+  const st = get(LS_STASH, []);
+  const rows = [];
+  st.forEach(function(x){ (x.rows || []).forEach(function(r){ rows.push(r); }); });
+  ((D && D.rows) || []).forEach(function(r){ rows.push(r); });
+  if(!rows.length && !Object.keys(SRSQ.items || {}).length){ alert('现在没有可打包的数据。'); return; }
+  const payload = { v: 1, day: td(), sentAt: new Date().toISOString(), rows: rows, srs: SRSQ.items || {}, due: SRSQ.due || {} };
+  const txt = JSON.stringify(payload);
+  const d = new Date();
+  const pad = function(n){ return String(n).padStart(2, '0'); };
+  const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+  const name = '记忆数据-五科-全量-' + stamp + '.json';
+  try{
+    const blob = new Blob([txt], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }catch(e){}
+  const tok = ghTok();
+  if(tok){
+    const b64 = btoa(unescape(encodeURIComponent(txt)));
+    fetch('https://api.github.com/repos/Harivolique/answer-card/contents/drop/' + encodeURIComponent(name), {
+      method: 'PUT',
+      headers: { 'Authorization': 'token ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: '记忆数据 ' + name, content: b64 })
+    }).then(function(r){
+      if(r.ok) alert('已发出：' + name + '\n已下载到本机，同时传到网站 drop/。');
+      else alert('已下载：' + name + '\n传网站失败（' + r.status + '），把下载的文件发给鱼。');
+    }).catch(function(){ alert('已下载：' + name + '\n传网站失败（网络），把下载的文件发给鱼。'); });
+  } else {
+    alert('已下载：' + name + '\n没填网站令牌，这个文件需要你从「文件」发给鱼。');
+  }
+  del(LS_STASH); del(LS_DAY); del(LS_SRS2);
+  SRSQ = { items: {}, due: {}, order: {} }; D = blankDay(); QUEUE = [];
+  closeSheet(); render();
+}
 function exportData(){
   const box = document.getElementById('dump');
   if(!box) return;
@@ -579,7 +657,7 @@ function next(ok, item, given, score, ms){
   D.rows = D.rows || [];
   const right = (score > 0 && score < 7) ? 0 : 1;
   D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now() });
-  srsMark(item, ok);
+  srsMark(item, ok, score);
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
   D.i++; set(LS_DAY, D); render();
 }
@@ -638,9 +716,10 @@ function finish(){
     '<div class="kv"><span>没记住（1—6）</span><b class="no">' + weak + '</b></div>' +
     '<div class="kv"><span>平均自评</span><b>' + avg + '</b></div>' +
     '<div class="kv"><span>用时</span><b>' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超 ' + Math.floor(over / 60) + ' 分）' : '') + '</b></div>' +
-    '<p class="hint" style="margin-top:18px">把下面这段整段发给鱼，他就知道该往哪儿补。</p>' +
-    '<textarea id="out">' + esc(JSON.stringify(bag())) + '</textarea>' +
-    '<div class="row"><button class="btn" onclick="copyOut()">复制</button><button class="btn" onclick="resetDay()">清空今天</button></div>' +
+    '<p class="hint" style="margin-top:18px">练完了，把数据收一收，发给鱼。</p>' +
+    '<div class="row"><button class="btn" onclick="stashData()">暂存</button><button class="btn pri" onclick="packAll()">全部打包发出</button></div>' +
+    '<textarea id="out" style="display:none">' + esc(JSON.stringify(bag())) + '</textarea>' +
+    '<div class="row" style="margin-top:10px"><button class="btn" onclick="copyOut()">复制今天</button><button class="btn" onclick="resetDay()">清空今天</button></div>' +
     '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>';
 }
 function copyOut(){ const t = document.getElementById('out'); t.select(); try{ document.execCommand('copy'); alert('已复制'); }catch(e){ alert('长按全选'); } }
