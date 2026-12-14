@@ -68,9 +68,13 @@ textarea{width:100%;height:200px;font:13px/1.6 ui-monospace,Menlo,monospace;bord
 .mrow input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--ink)}
 .mrow .mn{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
 .mrow button{width:auto;margin:0;padding:5px 10px;font-size:12px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center}
-</style></head><body><div id="app"></div>
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0}
+</style>
+<link rel="stylesheet" href="katex/katex.min.css">
+</head><body><div id="app"></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
 <div class="handle"></div><div id="panelbody"></div></div></div>
+<script src="katex/katex.min.js"></script>
 <script>
 /* ---------- 存储 ---------- */
 const MEM = {};
@@ -113,6 +117,40 @@ let MODQ = { q: '', subj: '全部' };
 let MODPICK = {};
 const app = document.getElementById('app');
 const esc = s => (s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+/* ---------- 公式渲染（离线 KaTeX） ---------- */
+function typesetMath(root){
+  if(!window.katex || !root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = []; let n;
+  while(n = walker.nextNode()){ if(n.nodeValue && n.nodeValue.indexOf('$') >= 0) nodes.push(n); }
+  nodes.forEach(function(tn){
+    const host = tn.parentNode;
+    if(!host || (host.closest && host.closest('.katex'))) return;
+    const str = tn.nodeValue;
+    const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+    let last = 0, m, hit = false, frag = document.createDocumentFragment();
+    while((m = re.exec(str))){
+      hit = true;
+      if(m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+      const disp = m[1] != null, tex = disp ? m[1] : m[2];
+      try{
+        const sp = document.createElement('span');
+        sp.innerHTML = katex.renderToString(tex, {displayMode: disp, throwOnError: false, strict: 'ignore'});
+        sp.className = (disp ? 'math-display' : 'math-inline');
+        frag.appendChild(sp);
+      }catch(e){
+        frag.appendChild(document.createTextNode(m[0]));
+      }
+      last = m.index + m[0].length;
+    }
+    if(!hit) return;
+    if(last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+    host.replaceChild(frag, tn);
+  });
+}
+const MATH_OBS = new MutationObserver(function(){ typesetMath(app); });
+MATH_OBS.observe(app, {childList: true, subtree: true});
 
 /* ---------- 表情包 ---------- */
 const MK = {
@@ -723,7 +761,7 @@ function render(){
   newCardTimer();
   let body = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
     ' · <span class="ck" id="pc">' + Math.ceil(LIM / 1000) + 's</span></div>' +
-    '<div class="q">' + item.q + '</div>';
+    '<div class="q">' + esc(item.q) + '</div>';
   if(item.img) body += '<img src="' + item.img + '" style="width:100%;border-radius:2px;margin:0 0 18px">';
   body += '<button class="btn pri" onclick="flip()">翻面看答案</button>' +
     '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>' +
@@ -769,7 +807,7 @@ function flip(forced){
   blip('ok');
   app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
     ' · <span class="ck" id="pc">7s</span></div>' +
-    '<div class="hint" style="font-size:15px;margin:0 0 14px">' + item.q + '</div>' +
+    '<div class="hint" style="font-size:15px;margin:0 0 14px">' + esc(item.q) + '</div>' +
     '<div class="q" style="font-size:23px;border-top:1px solid var(--line);padding-top:16px">' + esc(answerText(item)) + '</div>' +
     mascot('ok') +
     rateBlock();
