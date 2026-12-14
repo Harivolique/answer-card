@@ -172,7 +172,7 @@ async function boot(){
   app.innerHTML = '<div class="top"><span>' + td() + ' ' + wd() + '</span></div><h1>记忆机器·同学版</h1><div class="sub">取题库…</div>';
   try{
     const b = await fetchJson('bank.json');
-    CFG.mods = (b.mods || []).map(m => ({ id: m.id, name: m.name, subj: m.subj || '', cat: m.cat || '', items: m.items || [] }));
+    CFG.mods = (b.mods || []).map(m => ({ id: m.id, name: m.name, subj: m.subj || '', cat: m.cat || '', book: m.book || '', items: m.items || [] }));
   }catch(e){
     MODS = [];
     app.innerHTML = '<h1>记忆机器·同学版</h1><div class="sub">题库没取到：' + esc(String(e.message || e)) + '</div>' +
