@@ -269,8 +269,15 @@ function buildQueue(){
   }
   return mix(list);
 }
-/* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
-function mix(list){ return list; }
+/* 每次开始训练都重新洗牌：Fisher–Yates，自然打乱，不保留模块内顺序 */
+function mix(list){
+  const a = (list || []).slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 /* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
 /* 熟练度修正只在本地库算：页面只收到期表与包，只发评分行，不在这里算。 */
 /* ---------- 判分与声音 ---------- */
@@ -746,7 +753,7 @@ function startRun(){
 }
 function startPack(){
   if(!PACK.loaded || !PACK.items.length){ alert('今天没有包。'); return; }
-  QUEUE = PACK.items.slice();
+  QUEUE = mix(PACK.items);
   DSRC = 'pack';
   D = blankDay(); D.src = 'pack'; D.t0 = Date.now();
   D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
