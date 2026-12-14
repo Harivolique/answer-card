@@ -196,14 +196,14 @@ function filtered(){
   });
 }
 function stat(list){
-  let due = 0, fresh = 0, later = 0, retired = 0;
+  let due = 0, fresh = 0, later = 0;
+  const now = Date.now();
   list.forEach(function(x){
     const m = SRSQ.items[x.id];
-    if(m === undefined || m === null){ fresh++; return; }
-    if(m >= 0.92){ retired++; return; }
-    if(SRSQ.due[x.id] !== undefined) due++; else later++;
+    if(!m || typeof m !== 'object'){ fresh++; return; }
+    if(R_of(m, now) <= 0.9) due++; else later++;
   });
-  return { due: due, fresh: fresh, later: later, retired: retired, total: list.length };
+  return { due: due, fresh: fresh, later: later, retired: 0, total: list.length };
 }
 function buildQueue(){
   let list = filtered();
@@ -211,16 +211,15 @@ function buildQueue(){
     const ids = {}; (D.wrong || []).forEach(function(w){ ids[w.k] = 1; });
     list = list.filter(function(x){ return ids[x._k]; });
   } else if(S.range === 'fresh'){
-    list = list.filter(function(x){ return SRSQ.items[x.id] === undefined; });
+    list = list.filter(function(x){ return !SRSQ.items[x.id]; });
   } else if(S.range === 'due'){
-    const due = [], fresh = [];
+    const now = Date.now(), due = [], fresh = [];
     list.forEach(function(x){
       const m = SRSQ.items[x.id];
-      if(m === undefined || m === null){ fresh.push(x); return; }
-      if(m >= 0.92) return;
-      if(SRSQ.due[x.id] !== undefined) due.push(x);
+      if(!m || typeof m !== 'object'){ fresh.push(x); return; }
+      if(R_of(m, now) <= 0.9) due.push(x);
     });
-    due.sort(function(a, b){ return (SRSQ.order[a.id] || 0) - (SRSQ.order[b.id] || 0); });
+    due.sort(function(a, b){ return R_of(SRSQ.items[a.id], now) - R_of(SRSQ.items[b.id], now); });
     fresh.sort(function(a, b){ return ((a.d || '') + a._k).localeCompare((b.d || '') + b._k); });
     list = due.concat(fresh);
   }
@@ -229,25 +228,50 @@ function buildQueue(){
 /* Anki 卡：不混排、不热身，一张接一张，节奏别断 */
 function mix(list){ return list; }
 /* 本机不再自己算盒子：练完只出反馈，熟练度和到期都由本地库更新后再导出 */
+/* ---------- 记忆模型：FSRS v4.5 精简（D 难度、S 稳定度、R 可检索性） ---------- */
 const LS_SRS2 = 'srs-local-v1';
+const FSRS = { w: [0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61], F: 19 / 81 };
 function loadSRSLocal(){
   try{ const d = get(LS_SRS2, null); if(d && d.items) SRSQ = d; }catch(e){}
 }
+function R_of(m, now){
+  if(!m || typeof m !== 'object' || !m.s || !m.last) return 1;
+  const t = Math.max(0, ((now || Date.now()) - m.last) / 86400000);
+  return Math.pow(1 + FSRS.F * t / m.s, -0.5);
+}
+function dR_of(m, now){
+  if(!m || typeof m !== 'object' || !m.s || !m.last) return 0;
+  const t = Math.max(0, ((now || Date.now()) - m.last) / 86400000);
+  return 0.5 * FSRS.F / m.s * Math.pow(1 + FSRS.F * t / m.s, -1.5);
+}
+function grade4(score){ return score <= 3 ? 1 : (score <= 6 ? 2 : (score <= 8 ? 3 : 4)); }
 function srsMark(item, ok, score){
   score = (typeof score === 'number' && score > 0) ? score : (ok ? 8 : 2);
-  const id = item.id;
-  let m = SRSQ.items[id]; if(m === undefined || m === null) m = 0;
-  if(score >= 4){
-    const t = (score - 4) / 6;
-    m = m + (1 - m) * 0.35 * Math.pow(t, 1.2);
+  const g = grade4(score), now = Date.now(), id = item.id, w = FSRS.w;
+  let m = SRSQ.items[id];
+  if(!m || typeof m !== 'object'){
+    m = { s: w[g - 1], d: Math.max(1, Math.min(10, 1 + 9 * (4 - g) / 3)), last: now, reps: 1, lapses: (g === 1 ? 1 : 0) };
   } else {
-    m = m * (1 - 0.5 * Math.pow((4 - score) / 4, 1.2));
+    const R = R_of(m, now);
+    if(g >= 2){
+      const growth = Math.exp(w[8]) * (11 - m.d) * Math.pow(Math.max(0.1, m.s), -w[9]) * (Math.exp(w[10] * (1 - R)) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1);
+      m.s = Math.max(0.1, m.s * (1 + growth));
+      m.d = Math.max(1, Math.min(10, m.d - 0.86 * (g - 3)));
+    } else {
+      const sn = 2.18 * Math.pow(m.d, -0.05) * (Math.pow(m.s + 1, 0.34) - 1) * Math.exp(1.26 * (1 - R));
+      m.s = Math.max(0.1, Math.min(m.s, sn));
+      m.d = Math.min(10, m.d + 0.86);
+      m.lapses = (m.lapses || 0) + 1;
+    }
+    m.reps = (m.reps || 0) + 1;
+    m.last = now;
   }
-  m = Math.max(0, Math.min(1, Math.round(m * 1000) / 1000));
+  m.s = Math.round(m.s * 100) / 100;
+  m.d = Math.round(m.d * 100) / 100;
+  m.r = Math.round(R_of(m, now) * 10000) / 10000;
   SRSQ.items[id] = m;
-  const idx = (score >= 7) ? Math.min(GAPS.length - 1, Math.floor(m * GAPS.length)) : 0;
-  SRSQ.due[id] = addDays(td(), GAPS[idx]);
-  SRSQ.order[id] = Date.now() + Object.keys(SRSQ.items).length;
+  SRSQ.due[id] = addDays(td(), Math.max(1, Math.round(m.s)));
+  SRSQ.order[id] = now;
   set(LS_SRS2, SRSQ);
 }
 
@@ -330,7 +354,7 @@ function newCardTimer(){
   STAGE = 'front';
   T0 = Date.now();
   LIM = 7000 + Math.floor(Math.random() * 5001);
-  cardTimer = setTimeout(function(){ if(STAGE === 'front') flip(); }, LIM);
+  cardTimer = setTimeout(function(){ if(STAGE === 'front') flip(true); }, LIM);
 }
 function tickCard(){
   const el = document.getElementById('pc');
@@ -390,7 +414,7 @@ function openSheet(){
     <div class="sec">限时</div>${chips('minutes', [[0,'不限'],[15,'15 分'],[25,'25 分'],[45,'45 分'],[60,'60 分']])}
     <div class="sec">开关</div>${chips('sound', [[true,'声音开'],[false,'声音关']])}
     <div class="sec">数据</div>
-    <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
+    <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 合计 ${st.total}</div>
     <div class="row"><button class="btn" style="font-size:14px;padding:10px" onclick="resetDay()">清空今天</button></div>
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
@@ -597,11 +621,12 @@ function goNext(){
   clearTimers();
   const p = pending; pending = null;
   if(!p) return render();
-  if(!p.score){                       // 没自评：留个痕，不动熟练度
+  if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
     D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now() });
     D.i++; set(LS_DAY, D); return render();
   }
+  if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
   p.ok = (p.score >= 7);              // 自评 1—6 算没记住，明天再见
   next(p.ok, p.item, p.given, p.score, p.ms);
 }
@@ -659,13 +684,13 @@ function rateBlock(){
     '<div class="rate">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<button onclick="rate(' + n + ')">' + n + '</button>'; }).join('') + '</div>' +
     '<button class="btn ghost" onclick="skipCard()">跳过这一张</button>';
 }
-function flip(){
+function flip(forced){
   if(STAGE !== 'front') return;
   const item = QUEUE[D.i];
   const ms = T0 ? Math.max(0, Date.now() - T0) : 0;
   clearTimeout(cardTimer); cardTimer = null;
   STAGE = 'back'; T0 = Date.now();
-  pending = { ok: true, item: item, given: '', tail: '', ms: ms, score: 0 };
+  pending = { ok: true, item: item, given: '', tail: '', ms: ms, score: 0, timeoutFront: !!forced };
   blip('ok');
   app.innerHTML = barTop() + '<div class="tagline">' + esc(item.subj) + ' · ' + esc(item.tag || '') +
     ' · <span class="ck" id="pc">7s</span></div>' +
