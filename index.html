@@ -351,6 +351,9 @@ function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
 /* ---------- 模块浏览器：按学科/类型/册分组，可搜、可多选 ---------- */
 const SUBJ_ORDER = ['语文','数学','英语','政治','生物','其他'];
 function modInfo(m){
+  if(m.subj){
+    return { subj: m.subj, cat: m.cat || m.name || '', book: '', label: m.subj };
+  }
   const it = (m.items && m.items[0]) || {};
   const subj = it.subj || '其他';
   const p = (it.tag || '').split('/');
@@ -382,7 +385,7 @@ function modFiltered(){
   return MODS.filter(function(m){
     const info = modInfo(m);
     if(MODQ.subj !== '全部' && info.subj !== MODQ.subj) return false;
-    if(q && (m.name + ' ' + m.id + ' ' + info.label).toLowerCase().indexOf(q) < 0) return false;
+    if(q && (m.name + ' ' + m.id + ' ' + info.label + ' ' + (m.cat || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
 }
