@@ -184,7 +184,7 @@ async function boot(){
   MODS = CFG.mods.concat(get(LS_MOD, []));
   await loadSRS();
   restoreQueue();
-  if(D.started && D.i > 0 && D.i < (D.total || 0) && QUEUE.length > D.i) render();
+  if(D.started && D.i > 0 && QUEUE.length){ if(D.i >= (D.total || 0)) finish(); else render(); }
   else app.innerHTML = splash();
 }
 
@@ -212,7 +212,7 @@ function restoreQueue(){
   const map = {};
   pool().forEach(function(x){ map[x._k] = x; map['#' + x.id] = x; });
   const q = D.qkeys.map(function(k){ return map[k] || map['#' + String(k).split('::').pop()]; }).filter(Boolean);
-  if(q.length > D.i) QUEUE = q;
+  if(q.length && q.length >= D.i) QUEUE = q;
 }
 
 /* ---------- 选题池 ---------- */
@@ -670,15 +670,23 @@ function stashData(){
   if(!rows.length){ alert('这一轮没有数据。'); return; }
   st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
   set(LS_STASH, st);
-  del(LS_DAY); D = blankDay(); QUEUE = [];
-  alert('已暂存 ' + rows.length + ' 条。要发的时候点「全部打包」。');
+  set(LS_DAY, D);
+  alert('已暂存 ' + rows.length + ' 条，进度还在本机。下次进来接着做；要发的时候点「全部打包发出」。');
+  closeSheet();
   render();
 }
 function packAll(){
   const st = get(LS_STASH, []);
-  const rows = [];
-  st.forEach(function(x){ (x.rows || []).forEach(function(r){ rows.push(r); }); });
-  ((D && D.rows) || []).forEach(function(r){ rows.push(r); });
+  const rows = [], seenRow = {};
+  function addRows(list){
+    (list || []).forEach(function(r){
+      const k = String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0);
+      if(seenRow[k]) return;
+      seenRow[k] = 1; rows.push(r);
+    });
+  }
+  st.forEach(function(x){ addRows(x.rows); });
+  addRows(D && D.rows);
   if(!rows.length){ alert('现在没有可打包的数据。'); return; }
   const payload = { v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows };
   const txt = JSON.stringify(payload);
@@ -717,9 +725,10 @@ function exportData(){
 
 /* ---------- 做题 ---------- */
 function startRun(){
-  DSRC = 'self';
+  if(!QUEUE.length) restoreQueue();
   const resume = D.started && D.i > 0 && D.i < (D.total || 0) && (D.qkeys || []).length && QUEUE.length > D.i;
   if(!resume){
+    DSRC = 'self';
     QUEUE = buildQueue();
     if(!QUEUE.length){
       if(S.range === 'due') alert('今天该背的都清完了，盒子里那些还没到期。\n想再练，把范围切成「全部」再来。');
@@ -730,11 +739,17 @@ function startRun(){
     undoStack = [];
     D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
     D.started = true; set(LS_DAY, D);
+  } else {
+    DSRC = D.src || 'self';
   }
   closeSheet(); render();
 }
 function startPack(){
   if(!PACK.loaded || !PACK.items.length){ alert('今天没有包。'); return; }
+  if(!QUEUE.length) restoreQueue();
+  if(D.started && D.src === 'pack' && D.i > 0 && D.i < (D.total || 0) && (D.qkeys || []).length && QUEUE.length > D.i){
+    DSRC = 'pack'; closeSheet(); render(); return;
+  }
   QUEUE = mix(PACK.items);
   DSRC = 'pack';
   D = blankDay(); D.src = 'pack'; D.t0 = Date.now();
