@@ -362,11 +362,15 @@ function clockBar(){
 }
 let T0 = 0, LIM = 0, cardTimer = null, autoT = null, STAGE = 'front';
 function clearTimers(){ clearTimeout(cardTimer); clearTimeout(autoT); cardTimer = autoT = null; }
-function newCardTimer(){
+function cardLimit(item){
+  const enWord = item && item.subj === '英语' && (item.tag === '英语/单词' || item._mod === '单词');
+  return enWord ? 7000 : 15000;
+}
+function newCardTimer(item){
   clearTimers();
   STAGE = 'front';
   T0 = Date.now();
-  LIM = 7000 + Math.floor(Math.random() * 5001);
+  LIM = cardLimit(item);
   cardTimer = setTimeout(function(){ if(STAGE === 'front') flip(true); }, LIM);
 }
 function tickCard(){
@@ -807,7 +811,7 @@ function render(){
     window.__brk = setTimeout(function(){ if(D.brk === D.i) render(); }, 20000);
     return;
   }
-  newCardTimer();
+  newCardTimer(item);
   let body = barTop() + '<div class="tagline">' + esc(cardMeta(item)) +
     ' · <span class="ck" id="pc">' + Math.ceil(LIM / 1000) + 's</span></div>' +
     '<div class="q">' + esc(item.q) + '</div>';
@@ -917,7 +921,7 @@ function finish(){
 }
 function copyOut(){ const t = document.getElementById('out'); t.select(); try{ document.execCommand('copy'); alert('已复制'); }catch(e){ alert('长按全选'); } }
 function resetDay(){
-  if(!confirm('清空今天的进度？')) return;
+  if(!confirm('确定清空今天的进度吗？清空后不能恢复。')) return;
   clearTimers();
   closeSheet();
   del(LS_DAY);
@@ -938,6 +942,7 @@ function quitSheet(){
 }
 function quitCancel(){ quitBack = null; render(); }
 function backHome(keep){
+  if(!keep && !confirm('确定清空今天的进度吗？清空后不能恢复。')) return;
   clearTimers();
   pending = null; quitBack = null; undoStack = [];
   if(!keep){
