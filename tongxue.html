@@ -83,6 +83,8 @@ function set(k, v){ const s = JSON.stringify(v); try{ localStorage.setItem(k, s)
 function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
 
 const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2';
+function pad2(n){ return String(n).padStart(2, '0'); }
+function dstr(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
 /* ---------- 日期与盒子 ---------- */
 function td(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -92,10 +94,10 @@ function addDays(ds, n){ const p = ds.split('-').map(Number); const d = new Date
 const GAPS = [1, 2, 4, 7, 15, 30, 60];
 const RETIRE_AT = 6;
 function keyOf(mid, id){ return mid + '::' + id; }
-const LS_DAY = 'day-' + td();
+const LS_DAY = 'day-v2';
 
 /* ---------- 状态 ---------- */
-function blankDay(){ return { i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
+function blankDay(){ return { day: td(), i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
 let CFG = { mods: [], mascot: null };
 let MODS = [];
 let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部', minutes: 45, sound: true, fb: 'full' });
@@ -105,7 +107,20 @@ S.type = 'all';   // 全是 Anki 卡，不再分选择／默写
 function on(m){ return S.disabled.indexOf(m.id) < 0; }
 /* 到期与熟练度以库为准：线上 srs.json 是 tools/导出线上状态.py 从 记忆状态.json 生成的 */
 let SRSQ = { seen: {}, due: [], order: {} };
-let D = get(LS_DAY, null) || blankDay();
+let D = get(LS_DAY, null);
+if(!D){
+  /* 兼容旧版按日期存的进度：取最近一天有内容的搬过来，跨天不再丢 */
+  try{
+    const olds = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf('day-') === 0 && k !== LS_DAY) olds.push(k);
+    }
+    olds.sort().reverse();
+    for(const k of olds){ const v = get(k, null); if(v && (v.started || (v.rows || []).length)){ D = v; break; } }
+  }catch(e){}
+}
+if(!D) D = blankDay();
 if(!D.rows) D.rows = [];
 if(!D.qkeys) D.qkeys = [];
 let QUEUE = [];
@@ -184,6 +199,7 @@ async function boot(){
   MODS = CFG.mods.concat(get(LS_MOD, []));
   await loadSRS();
   restoreQueue();
+  if(D.started && D.day !== td()){ D.day = td(); D.t0 = Date.now(); D.gate = 0; set(LS_DAY, D); }
   if(D.started && D.i > 0 && QUEUE.length){ if(D.i >= (D.total || 0)) finish(); else render(); }
   else app.innerHTML = splash();
 }
@@ -765,7 +781,7 @@ function goNext(){
   if(undoStack.length > 80) undoStack.shift();
   if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
-    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), src: D.src || 'self' });
+    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
     D.i++; set(LS_DAY, D); return render();
   }
   if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
@@ -815,7 +831,7 @@ function next(ok, item, given, score, ms){
   D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
   D.rows = D.rows || [];
   const right = (score > 0 && score < 7) ? 0 : 1;
-  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), src: D.src || 'self' });
+  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
   D.i++; set(LS_DAY, D); render();
 }

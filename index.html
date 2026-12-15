@@ -83,6 +83,8 @@ function set(k, v){ const s = JSON.stringify(v); try{ localStorage.setItem(k, s)
 function del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEM[k]; } }
 
 const LS_MOD = 'mods-v1', LS_ST = 'app-v1', LS_SRS = 'srs-v2';
+function pad2(n){ return String(n).padStart(2, '0'); }
+function dstr(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
 /* ---------- 日期与盒子 ---------- */
 function td(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -92,10 +94,10 @@ function addDays(ds, n){ const p = ds.split('-').map(Number); const d = new Date
 const GAPS = [1, 2, 4, 7, 15, 30, 60];
 const RETIRE_AT = 6;
 function keyOf(mid, id){ return mid + '::' + id; }
-const LS_DAY = 'day-' + td();
+const LS_DAY = 'day-v2';
 
 /* ---------- 状态 ---------- */
-function blankDay(){ return { i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
+function blankDay(){ return { day: td(), i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
 let CFG = { mods: [], mascot: null };
 let MODS = [];
 let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部', minutes: 45, sound: true, fb: 'full' });
@@ -105,7 +107,20 @@ S.type = 'all';   // 全是 Anki 卡，不再分选择／默写
 function on(m){ return S.disabled.indexOf(m.id) < 0; }
 /* 到期与熟练度以本地库为准：线上 srs.json 是 tools/导出线上状态.py 从 记忆状态.json 生成的 */
 let SRSQ = { seen: {}, due: [], order: {} };
-let D = get(LS_DAY, null) || blankDay();
+let D = get(LS_DAY, null);
+if(!D){
+  /* 兼容旧版按日期存的进度：取最近一天有内容的搬过来，跨天不再丢 */
+  try{
+    const olds = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf('day-') === 0 && k !== LS_DAY) olds.push(k);
+    }
+    olds.sort().reverse();
+    for(const k of olds){ const v = get(k, null); if(v && (v.started || (v.rows || []).length)){ D = v; break; } }
+  }catch(e){}
+}
+if(!D) D = blankDay();
 if(!D.rows) D.rows = [];
 if(!D.qkeys) D.qkeys = [];
 let QUEUE = [];
@@ -185,8 +200,13 @@ async function boot(){
   await loadSRS();
   await loadPack();
   restoreQueue();
+  if(D.started && D.day !== td()){ D.day = td(); D.t0 = Date.now(); D.gate = 0; set(LS_DAY, D); }
+  let acked = false;
+  try{ acked = await checkAutoAck(); }catch(e){}
   if(D.started && D.i > 0 && QUEUE.length){ if(D.i >= (D.total || 0)) finish(); else render(); }
   else app.innerHTML = splash();
+  if(acked) setTimeout(function(){ try{ eggLine('今早的数据鱼已经收好了，本机已清空。'); }catch(e){} }, 400);
+  try{ setupMorning(); }catch(e){}
 }
 
 async function loadSRS(){
@@ -680,12 +700,51 @@ function bag(){
   return { day: td(), source: D.src || DSRC, rows: D.rows || [] };
 }
 /* ---------- 数据打包与发出 ---------- */
-const LS_STASH = 'stash-v1', LS_GH = 'gh-token-v1';
+const LS_STASH = 'stash-v1', LS_GH = 'gh-token-v1', LS_AUTO = 'auto-v1';
 function ghTok(){ try{ return localStorage.getItem(LS_GH) || ''; }catch(e){ return ''; } }
 function setGhTok(){
   const t = prompt('GitHub 令牌（只对 answer-card 仓库有写权限的 fine-grained token）：', ghTok());
   if(t !== null){ try{ localStorage.setItem(LS_GH, t.trim()); }catch(e){} }
 }
+function allPendingRows(){
+  const st = get(LS_STASH, []);
+  const rows = [], seenRow = {};
+  function addRows(list){
+    (list || []).forEach(function(r){
+      const k = String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0);
+      if(seenRow[k]) return;
+      seenRow[k] = 1; rows.push(r);
+    });
+  }
+  st.forEach(function(x){ addRows(x.rows); });
+  addRows(D && D.rows);
+  return rows;
+}
+function rowsSig(rows){
+  if(!rows || !rows.length) return '';
+  const a = rows[0], b = rows[rows.length - 1];
+  return rows.length + '|' + (a.id || '') + '|' + (a.ts || 0) + '|' + (b.id || '') + '|' + (b.ts || 0);
+}
+function dataStamp(withSec){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + (withSec ? pad2(d.getSeconds()) : '');
+}
+function putDropFile(name, txt){
+  const tok = ghTok();
+  if(!tok) return Promise.resolve({ ok: false, status: 0, why: 'no-token' });
+  const b64 = btoa(unescape(encodeURIComponent(txt)));
+  return fetch('https://api.github.com/repos/Harivolique/answer-card/contents/drop/' + encodeURIComponent(name), {
+    method: 'PUT',
+    headers: { 'Authorization': 'token ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '记忆数据 ' + name, content: b64 })
+  }).then(function(r){ return { ok: r.ok, status: r.status }; })
+    .catch(function(){ return { ok: false, status: 0, why: 'network' }; });
+}
+function clearPendingData(){
+  del(LS_STASH); del(LS_DAY);
+  D = blankDay(); QUEUE = []; pending = null; undoStack = [];
+}
+function getAuto(){ return get(LS_AUTO, {}); }
 function stashData(){
   const st = get(LS_STASH, []);
   const rows = (D && D.rows) ? D.rows : [];
@@ -698,46 +757,138 @@ function stashData(){
   render();
 }
 function packAll(){
-  const st = get(LS_STASH, []);
-  const rows = [], seenRow = {};
-  function addRows(list){
-    (list || []).forEach(function(r){
-      const k = String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0);
-      if(seenRow[k]) return;
-      seenRow[k] = 1; rows.push(r);
-    });
-  }
-  st.forEach(function(x){ addRows(x.rows); });
-  addRows(D && D.rows);
+  const rows = allPendingRows();
   if(!rows.length){ alert('现在没有可打包的数据。'); return; }
   const payload = { v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows };
   const txt = JSON.stringify(payload);
-  const d = new Date();
-  const pad = function(n){ return String(n).padStart(2, '0'); };
-  const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
-  const name = '记忆数据-五科-全量-' + stamp + '.json';
+  const name = '记忆数据-五科-全量-' + dataStamp(false) + '.json';
   try{
     const blob = new Blob([txt], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }catch(e){}
-  const tok = ghTok();
-  if(tok){
-    const b64 = btoa(unescape(encodeURIComponent(txt)));
-    fetch('https://api.github.com/repos/Harivolique/answer-card/contents/drop/' + encodeURIComponent(name), {
-      method: 'PUT',
-      headers: { 'Authorization': 'token ' + tok, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: '记忆数据 ' + name, content: b64 })
-    }).then(function(r){
-      if(r.ok) alert('已发出：' + name + '\n已下载到本机，同时传到网站 drop/。');
-      else alert('已下载：' + name + '\n传网站失败（' + r.status + '），把下载的文件发给鱼。');
-    }).catch(function(){ alert('已下载：' + name + '\n传网站失败（网络），把下载的文件发给鱼。'); });
+  if(ghTok()){
+    putDropFile(name, txt).then(function(res){
+      if(res.ok) alert('已发出：' + name + '\n已下载到本机，同时传到网站 drop/。');
+      else alert('已下载：' + name + '\n传网站失败（' + res.status + '），把下载的文件发给鱼。');
+    });
   } else {
     alert('已下载：' + name + '\n没填网站令牌，这个文件需要你从「文件」发给鱼。');
   }
   del(LS_STASH); del(LS_DAY);
   D = blankDay(); QUEUE = [];
   closeSheet(); render();
+}
+/* ---------- 每天 5:35 自动上传、6:10 后提示处理积累数据 ---------- */
+let AUTO_BUSY = false, MORNING_TIMERS = false, PENDING_PROMPT_OPEN = false;
+async function autoUploadIfDue(){
+  if(AUTO_BUSY) return;
+  const now = new Date();
+  if(now.getHours() * 60 + now.getMinutes() < 5 * 60 + 35) return;
+  const st = getAuto();
+  if(st.day === td() && (st.status === 'uploaded' || st.status === 'acked')) return;
+  const rows = allPendingRows();
+  if(!rows.length) return;
+  AUTO_BUSY = true;
+  const name = '记忆数据-五科-全量-' + dataStamp(true) + '-自动.json';
+  const txt = JSON.stringify({ v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows });
+  const res = await putDropFile(name, txt);
+  AUTO_BUSY = false;
+  if(res.ok){
+    set(LS_AUTO, { day: td(), file: name, rowsKey: rowsSig(rows), uploadedAt: Date.now(), status: 'uploaded' });
+    try{ eggLine('今早数据已自动上传 ' + rows.length + ' 条，等鱼收。'); }catch(e){}
+  }
+}
+async function checkAutoAck(){
+  const st = getAuto();
+  if(st.status !== 'uploaded' || !st.file) return false;
+  try{
+    const ack = await fetchJson('drop-ack.json');
+    const handled = ack.handled || [];
+    if(handled.indexOf(st.file) >= 0){
+      const rows = allPendingRows();
+      if(!rows.length || rowsSig(rows) === st.rowsKey){
+        clearPendingData();
+        set(LS_AUTO, Object.assign({}, st, { status: 'acked', ackedAt: Date.now() }));
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+function closePendingPrompt(){
+  const d = document.getElementById('pendbox');
+  if(d) d.remove();
+  PENDING_PROMPT_OPEN = false;
+}
+function openPendingPrompt(rows, uploaded){
+  if(PENDING_PROMPT_OPEN) return;
+  PENDING_PROMPT_OPEN = true;
+  const d = document.createElement('div');
+  d.id = 'pendbox';
+  d.style.cssText = 'position:fixed;inset:0;background:rgba(35,31,25,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;width:100%;max-width:560px">' +
+    '<div class="sec">积累数据</div>' +
+    '<div style="font-size:15px;line-height:1.7;color:var(--ink)">本机还留着 <b>' + rows.length + '</b> 条评分数据。' +
+    (uploaded ? '今早已自动上传，但还没收到鱼的处理回执。' : '还没上传。') + '</div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn pri" onclick="pendingReupload()">再次上传</button>' +
+    '<button class="btn" onclick="pendingClear()">清除积累数据</button></div>' +
+    '<button class="btn ghost" style="margin-top:8px" onclick="closePendingPrompt()">先留着，下次登录再问</button></div>';
+  document.body.appendChild(d);
+}
+function pendingClear(){
+  if(!confirm('清除本机积累的评分数据？清除后不能恢复。')) return;
+  closePendingPrompt();
+  clearPendingData();
+  closeSheet();
+  app.innerHTML = splash();
+  alert('已清空本机积累数据。');
+}
+async function pendingReupload(){
+  const rows = allPendingRows();
+  if(!rows.length){ closePendingPrompt(); return; }
+  const name = '记忆数据-五科-全量-' + dataStamp(true) + '.json';
+  const txt = JSON.stringify({ v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows });
+  const res = await putDropFile(name, txt);
+  if(res.ok){
+    closePendingPrompt();
+    clearPendingData();
+    closeSheet();
+    app.innerHTML = splash();
+    alert('已再次上传 ' + rows.length + ' 条，并清空本机积累数据。');
+  } else {
+    alert('上传失败' + (res.why === 'no-token' ? '：还没设网站令牌' : ('（' + (res.status || '网络') + '）')) + '，数据还在本机。');
+  }
+}
+async function checkMorningPending(){
+  const now = new Date();
+  if(now.getHours() * 60 + now.getMinutes() < 6 * 60 + 10) return;
+  if(PENDING_PROMPT_OPEN) return;
+  if(await checkAutoAck()){
+    try{ eggLine('今早的数据鱼已经收好了，本机已清空。'); }catch(e){}
+    return;
+  }
+  const rows = allPendingRows();
+  if(!rows.length) return;
+  const st = getAuto();
+  openPendingPrompt(rows, st.status === 'uploaded' && st.day === td());
+}
+function msToTime(h, m){
+  const n = new Date();
+  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), h, m, 0, 0);
+  if(t <= n) t.setDate(t.getDate() + 1);
+  return t - n;
+}
+function scheduleDaily(h, m, fn){
+  setTimeout(function(){ try{ fn(); }catch(e){} scheduleDaily(h, m, fn); }, msToTime(h, m));
+}
+function setupMorning(){
+  autoUploadIfDue().then(function(){ setTimeout(checkMorningPending, 500); });
+  if(!MORNING_TIMERS){
+    MORNING_TIMERS = true;
+    scheduleDaily(5, 35, autoUploadIfDue);
+    scheduleDaily(6, 10, function(){ checkAutoAck().then(function(ok){ if(ok) app.innerHTML = splash(); checkMorningPending(); }); });
+  }
 }
 function exportData(){
   const box = document.getElementById('dump');
@@ -788,7 +939,7 @@ function goNext(){
   if(undoStack.length > 80) undoStack.shift();
   if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
-    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), src: D.src || 'self' });
+    D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
     D.i++; set(LS_DAY, D); return render();
   }
   if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
@@ -838,7 +989,7 @@ function next(ok, item, given, score, ms){
   D.log = D.log || []; D.log.push(item.id + (ok ? '✓' : '✗'));
   D.rows = D.rows || [];
   const right = (score > 0 && score < 7) ? 0 : 1;
-  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), src: D.src || 'self' });
+  D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
   D.i++; set(LS_DAY, D); render();
 }
