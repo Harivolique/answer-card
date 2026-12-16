@@ -97,7 +97,7 @@ function keyOf(mid, id){ return mid + '::' + id; }
 const LS_DAY = 'day-v2';
 
 /* ---------- 状态 ---------- */
-function blankDay(){ return { day: td(), i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
+function blankDay(){ return { day: td(), i: 0, ok: 0, no: 0, wrong: [], log: [], rows: [], t0: 0, elapsed: 0, started: false, total: 0, qkeys: [], src: 'self' }; }
 let CFG = { mods: [], mascot: null };
 let MODS = [];
 let S = get(LS_ST, { disabled: [], range: 'due', type: 'all', subj: '全部', minutes: 45, sound: true, fb: 'full' });
@@ -123,11 +123,19 @@ if(!D){
 if(!D) D = blankDay();
 if(!D.rows) D.rows = [];
 if(!D.qkeys) D.qkeys = [];
+if(typeof D.elapsed !== 'number') D.elapsed = 0;
 let QUEUE = [];
 let DSRC = D.src || 'self';
 let pending = null;
 let undoStack = [];
 let quitBack = null;
+let CLOCK_ON = false, CLOCK_BASE = D.elapsed || 0, CLOCK_START = 0, LAST_CLK_SAVE = 0;
+function elapsedNow(){ return CLOCK_BASE + (CLOCK_ON ? Math.max(0, (Date.now() - CLOCK_START) / 1000) : 0); }
+function resumeClock(){ if(!D.started || CLOCK_ON) return; CLOCK_BASE = Number(D.elapsed) || 0; CLOCK_START = Date.now(); CLOCK_ON = true; }
+function resetClock(){ D.elapsed = 0; CLOCK_BASE = 0; CLOCK_START = Date.now(); CLOCK_ON = true; }
+function pauseClock(){ if(!CLOCK_ON) return; CLOCK_BASE = elapsedNow(); D.elapsed = CLOCK_BASE; CLOCK_ON = false; set(LS_DAY, D); }
+function syncClockToD(){ CLOCK_BASE = Number(D.elapsed) || 0; CLOCK_START = Date.now(); CLOCK_ON = !!D.started; }
+function saveDay(){ if(D && D.started && CLOCK_ON){ CLOCK_BASE = elapsedNow(); D.elapsed = CLOCK_BASE; CLOCK_START = Date.now(); } set(LS_DAY, D); }
 let PACK = { day: '', items: [], loaded: false };
 let MODQ = { q: '', subj: '全部' };
 let MODPICK = {};
@@ -200,9 +208,10 @@ async function boot(){
   await loadSRS();
   await loadPack();
   restoreQueue();
-  if(D.started && D.day !== td()){ D.day = td(); D.t0 = Date.now(); D.gate = 0; set(LS_DAY, D); }
+  if(D.started && D.day !== td()){ D.day = td(); D.elapsed = 0; D.gate = 0; resetClock(); saveDay(); }
   let acked = false;
   try{ acked = await checkAutoAck(); }catch(e){}
+  if(D.started) resumeClock();
   if(D.started && D.i > 0 && QUEUE.length){ if(D.i >= (D.total || 0)) finish(); else render(); }
   else app.innerHTML = splash();
   if(acked) setTimeout(function(){ try{ eggLine('今早的数据鱼已经收好了，本机已清空。'); }catch(e){} }, 400);
@@ -361,7 +370,7 @@ document.addEventListener('pointerup', function(){ clearTimeout(pressT); });
 document.addEventListener('pointercancel', function(){ clearTimeout(pressT); });
 
 /* ---------- 计时：总时长 + 单张 7—12 秒 ---------- */
-function nowSec(){ return Math.floor((Date.now() - (D.t0 || Date.now())) / 1000); }
+function nowSec(){ return Math.floor(elapsedNow()); }
 function fmt(s){ s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function clockInfo(){
   if(!S.minutes) return null;
@@ -533,7 +542,7 @@ function trainPicked(){
   S.disabled = MODS.filter(function(m){ return !keep[m.id]; }).map(function(m){ return m.id; });
   set(LS_ST, S);
   D = blankDay(); D.src = 'self';
-  set(LS_DAY, D);
+  saveDay();
   closeSheet();
   startRun();
 }
@@ -595,14 +604,14 @@ function setOpt(el){
   S[k] = (k === 'sound') ? (v === 'true') : (k === 'minutes' ? Number(v) : v);
   if((k === 'range' || k === 'type' || k === 'subj') && String(old) !== String(S[k])){
     D = blankDay(); DSRC = 'self';
-    set(LS_DAY, D);
+    saveDay();
   }
   set(LS_ST, S); openSheet();
 }
 function onlyMod(id){
   S.disabled = MODS.filter(m => m.id !== id).map(m => m.id);
   D = blankDay(); DSRC = 'self';
-  set(LS_DAY, D);
+  saveDay();
   set(LS_ST, S); closeSheet(); startRun();
 }
 function toggleMod(id){
@@ -755,7 +764,7 @@ function stashData(){
   if(!rows.length){ alert('这一轮没有数据。'); return; }
   st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
   set(LS_STASH, st);
-  set(LS_DAY, D);
+  saveDay();
   alert('已暂存 ' + rows.length + ' 条，进度还在本机。下次进来接着做；要发的时候点「全部打包发出」。');
   closeSheet();
   render();
@@ -912,12 +921,12 @@ function startRun(){
       else alert('这个筛选下没有题，换一个范围试试。');
       return;
     }
-    D = blankDay(); D.src = 'self'; D.t0 = Date.now();
+    D = blankDay(); D.src = 'self'; resetClock();
     undoStack = [];
     D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
-    D.started = true; set(LS_DAY, D);
+    D.started = true; saveDay();
   } else {
-    DSRC = D.src || 'self';
+    DSRC = D.src || 'self'; resumeClock();
   }
   closeSheet(); render();
 }
@@ -925,14 +934,14 @@ function startPack(){
   if(!PACK.loaded || !PACK.items.length){ alert('今天没有包。'); return; }
   if(!QUEUE.length) restoreQueue();
   if(D.started && D.src === 'pack' && D.i > 0 && D.i < (D.total || 0) && (D.qkeys || []).length && QUEUE.length > D.i){
-    DSRC = 'pack'; closeSheet(); render(); return;
+    DSRC = 'pack'; resumeClock(); closeSheet(); render(); return;
   }
   QUEUE = mix(PACK.items);
   DSRC = 'pack';
   undoStack = [];
-  D = blankDay(); D.src = 'pack'; D.t0 = Date.now();
+  D = blankDay(); D.src = 'pack'; resetClock();
   D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
-  D.started = true; set(LS_DAY, D);
+  D.started = true; saveDay();
   closeSheet(); render();
 }
 function goNext(){
@@ -944,7 +953,7 @@ function goNext(){
   if(!p.score && p.skip){             // 主动跳过：留个痕，不动熟练度
     D.rows = D.rows || [];
     D.rows.push({ id: p.item.id, right: 1, score: 0, skip: 1, ms: p.ms || 0, tag: p.item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
-    D.i++; set(LS_DAY, D); return render();
+    D.i++; saveDay(); return render();
   }
   if(!p.score) p.score = p.timeoutFront ? 1 : 4;   // 正面超时=没想起(1)，翻面超时=勉强(4)
   p.ok = (p.score >= 7);              // 自评 1—6 算没记住，明天再见
@@ -958,11 +967,11 @@ function cardMeta(item){
 function render(){
   if(!D.started) return void (app.innerHTML = splash());
   const c = clockInfo();
-  if(c && c.left <= 0 && D.gate !== S.minutes){ D.gate = S.minutes; set(LS_DAY, D); return void timeUp(); }
+  if(c && c.left <= 0 && D.gate !== S.minutes){ D.gate = S.minutes; saveDay(); return void timeUp(); }
   const item = QUEUE[D.i];
   if(!item) return finish();
   if(D.i > 0 && D.i % 25 === 0 && D.brk !== D.i){
-    D.brk = D.i; set(LS_DAY, D);
+    D.brk = D.i; saveDay();
     app.innerHTML = barTop() + '<div class="mid">换气 20 秒</div><p class="hint" style="text-align:center">到这里 ' + D.i + ' 张。<br>手放开屏幕，深呼吸三次。</p>' +
       mascot('break') + '<div class="row"><button class="btn" onclick="render()">接着做</button></div>';
     clearTimeout(window.__brk);
@@ -995,7 +1004,7 @@ function next(ok, item, given, score, ms){
   const right = (score > 0 && score < 7) ? 0 : 1;
   D.rows.push({ id: item.id, right: right, score: score || 0, ms: ms || 0, tag: item.tag || '', ts: Date.now(), day: td(), src: D.src || 'self' });
   if(ok) D.ok++; else { D.no++; D.wrong.push({ k: item._k, id: item.id, subj: item.subj, type: item.type, opts: item.opts, q: item.q, a: item.a, given: given }); }
-  D.i++; set(LS_DAY, D); render();
+  D.i++; saveDay(); render();
 }
 function answerText(item){
   if(!item) return '';
@@ -1039,7 +1048,7 @@ function undoLast(){
   if(!s) return false;
   clearTimers(); pending = null; quitBack = null;
   D = s.d; QUEUE = s.queue; DSRC = s.dsrc; STAGE = 'front';
-  set(LS_DAY, D); render();
+  syncClockToD(); saveDay(); render();
   return true;
 }
 function retryWrong(){
@@ -1048,15 +1057,17 @@ function retryWrong(){
   if(!list.length){ alert('错题不在当前筛选里，回主界面换一下范围再练。'); return; }
   undoStack = [];
   QUEUE = mix(list); DSRC = 'self';
-  D = blankDay(); D.src = 'self'; D.t0 = Date.now();
+  D = blankDay(); D.src = 'self'; resetClock();
   D.total = QUEUE.length; D.qkeys = QUEUE.map(function(x){ return x._k; });
-  D.started = true; set(LS_DAY, D); render();
+  D.started = true; saveDay(); render();
 }
 function timeUp(){
+  pauseClock(); clearTimers();
   app.innerHTML = barTop() + '<div class="mid">时间到</div><p class="hint" style="text-align:center">到这里 ' + D.i + '/' + QUEUE.length + ' 张。<br>按计划停，没做完的留着下次。</p>' +
     mascot('end') + '<div class="row"><button class="btn" onclick="finish()">收工 · 看结果</button><button class="btn" onclick="S.minutes+=5;set(LS_ST,S);D.gate=0;set(LS_DAY,D);render()">再 5 分钟</button></div>';
 }
 function finish(){
+  pauseClock(); clearTimers();
   const over = S.minutes ? Math.max(0, nowSec() - S.minutes * 60) : 0;
   const rows = D.rows || [];
   const passed = rows.filter(function(r){ return (r.score || 0) >= 7; }).length;
@@ -1086,13 +1097,13 @@ function resetDay(){
   closeSheet();
   del(LS_DAY);
   D = blankDay(); DSRC = 'self';
-  set(LS_DAY, D);
+  saveDay();
   pending = null; undoStack = [];
   QUEUE = [];
   app.innerHTML = splash();
 }
 function quitSheet(){
-  clearTimers();
+  clearTimers(); pauseClock();
   quitBack = app.innerHTML;
   app.innerHTML = '<h1>先停一下？</h1>' +
     '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想从零再开，就选清空。</p>' +
@@ -1100,15 +1111,16 @@ function quitSheet(){
     '<button class="btn" onclick="backHome(false)">清空今天的进度，回主界面</button>' +
     '<button class="btn ghost" onclick="quitCancel()">取消，继续做</button>';
 }
-function quitCancel(){ quitBack = null; render(); }
+function quitCancel(){ quitBack = null; resumeClock(); render(); }
 function backHome(keep){
   if(!keep && !confirm('确定清空今天的进度吗？清空后不能恢复。')) return;
   clearTimers();
+  if(keep) pauseClock();
   pending = null; quitBack = null; undoStack = [];
   if(!keep){
     del(LS_DAY);
     D = blankDay(); DSRC = 'self';
-    set(LS_DAY, D);
+    saveDay();
   }
   QUEUE = [];
   app.innerHTML = splash();
@@ -1136,7 +1148,21 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- 每秒 ---------- */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){
+    pauseClock();
+    if(D.started) clearTimers();
+  } else if(D.started){
+    resumeClock();
+    if(document.getElementById('pc') && QUEUE[D.i]){
+      if(STAGE === 'front' && !cardTimer) newCardTimer(QUEUE[D.i]);
+      else if(STAGE === 'back' && pending && !autoT) autoT = setTimeout(function(){ if(STAGE === 'back') goNext(); }, 7000);
+    }
+  }
+});
+window.addEventListener('pagehide', function(){ pauseClock(); });
 setInterval(function(){
+  if(D.started && CLOCK_ON && Date.now() - LAST_CLK_SAVE > 5000){ LAST_CLK_SAVE = Date.now(); D.elapsed = elapsedNow(); set(LS_DAY, D); }
   const el = document.querySelector('.clock');
   if(el){ const c = clockInfo(); if(c){ if(c.over > 0){ el.className = 'clock crit'; el.textContent = '超时 ' + fmt(c.over); } else { el.className = 'clock ' + c.cls; el.textContent = '剩 ' + fmt(c.left); } } }
   tickCard();
