@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4efe3">
+<title>任务窗口</title>
+<style>
+:root{--ink:#231f19;--muted:#7b7467;--line:#ddd5c4;--bg:#f4efe3;--card:#fffdf6;--ok:#2c6b4f;--no:#9e3a2b;--hi:#9b3a2c;--warn:#a3701c;--gold:#d9a441}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);overflow-x:hidden;
+ font:16px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+#app{max-width:760px;margin:0 auto;padding:0 18px 76px}
+button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-end;
+ gap:12px;padding:14px 0 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:block;font:600 24px/1.15 "Songti SC","Noto Serif SC",serif;letter-spacing:.06em}
+.dateline{display:block;font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+.topright{text-align:right;flex:0 0 auto}
+.clock{display:block;font-size:21px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.countdown{display:block;font-size:11px;color:var(--muted);letter-spacing:.05em;margin-top:4px}
+.datewarn{display:none;margin:12px 0 0;padding:10px 12px;border:1px solid var(--warn);color:var(--warn);font-size:13px;border-radius:2px;background:var(--card)}
+.datewarn.on{display:block}
+h2{font:600 17px/1.3 "Songti SC","Noto Serif SC",serif;letter-spacing:.05em;margin:30px 0 10px}
+.secrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:30px 0 10px}
+.secrow h2{margin:0}
+.muted{color:var(--muted);font-size:12px;font-weight:400}
+.hero{position:relative;margin:18px 0 12px;padding:18px 18px 16px;background:var(--card);
+ border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:2px}
+.hero.over{border-left-color:var(--no)}
+.hero.rest{border-left-color:var(--muted)}
+.hero-label{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.hero.over .hero-label{color:var(--no)}
+.hero-title{font:600 26px/1.32 "Songti SC","Noto Serif SC",serif;margin:7px 0 2px;overflow-wrap:anywhere}
+.hero-sub{font-size:13px;color:var(--muted)}
+.hero-next{margin:13px 0 10px;padding-left:11px;border-left:2px solid var(--gold);font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.pill.time{font-variant-numeric:tabular-nums}
+.hero-why{font-size:13px;color:var(--muted);margin:9px 0 0;line-height:1.6}
+.hprog{height:3px;background:var(--line);margin:13px 0 2px;overflow:hidden}
+.hprog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .4s}
+.hbtns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:13px 10px;font-size:15px;font-weight:600;border:1px solid var(--ink);border-radius:2px;
+ background:var(--card);color:var(--ink);text-align:center;letter-spacing:.02em}
+.btn:active{opacity:.68}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line);color:var(--muted);font-weight:400;background:transparent}
+.btn.small{flex:0 0 auto;padding:7px 12px;font-size:12px;font-weight:400;margin-top:10px;background:transparent;border-color:var(--line);color:var(--muted)}
+.situ{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font-size:13px;padding:8px 13px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.add{border-style:dashed;color:var(--ink)}
+.modenote{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+.uform{margin-top:10px;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:2px}
+.uform[hidden]{display:none}
+.uform input,.uform select{width:100%;font:inherit;font-size:15px;padding:10px 11px;border:1px solid var(--line);
+ background:var(--bg);color:var(--ink);border-radius:2px;margin-bottom:8px}
+.urow{display:flex;gap:8px}
+.urow>*{flex:1}
+.urow .btn{flex:1;padding:10px 8px;font-size:14px}
+.tl{position:relative;margin-top:4px}
+.blk{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.bt{flex:0 0 88px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.5;padding-top:3px}
+.bt b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+.bb{flex:1;min-width:0}
+.btit{font-weight:600;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.bnext{font-size:13px;color:var(--muted);line-height:1.6;margin-top:3px;overflow-wrap:anywhere}
+.btags{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px}
+.btag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+.blk.now{background:linear-gradient(90deg,rgba(217,164,65,.13),rgba(44,107,79,.06));margin:0 -10px;padding-left:10px;padding-right:10px;border-top-color:transparent}
+.blk.now .bt b{color:var(--hi)}
+.blk.over{background:rgba(158,58,43,.07);margin:0 -10px;padding-left:10px;padding-right:10px}
+.blk.over .bt b{color:var(--no)}
+.gap{display:flex;gap:12px;padding:5px 0;font-size:12px;color:var(--muted);border-top:1px dashed var(--line)}
+.gap .bt{color:transparent}
+.tlend{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+.overflow{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:rgba(255,253,246,.5);font-size:13px;color:var(--muted);line-height:1.75}
+.overflow b{color:var(--ink);font-weight:600}
+.rules{border:1px solid var(--line);border-radius:2px;background:var(--card);overflow:hidden}
+.rule{display:flex;gap:12px;padding:10px 13px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
+.rule:first-child{border-top:0}
+.rule b{flex:0 0 108px;font-weight:600;color:var(--ink)}
+.rule span{flex:1;color:var(--muted)}
+.fixrow{padding:11px 0;border-top:1px solid var(--line)}
+.fixrow:first-child{border-top:0}
+.fixtop{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:1.5}
+.fixtop b{flex:0 0 26px;font-family:"Songti SC",serif;font-size:16px}
+.fixtop .fname{flex:1;min-width:0}
+.fixtop .fdebt{font-size:12px;color:var(--muted);white-space:nowrap}
+.fixtop .fdebt.done{color:var(--ok)}
+.bar{height:5px;background:var(--line);margin:8px 0 5px;overflow:hidden;border-radius:1px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:1px}
+.fixsub{font-size:12px;color:var(--muted);line-height:1.6}
+.hrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.hrow:first-child{border-top:0}
+.hrow .hid{flex:0 0 58px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px}
+.hrow .hmain{flex:1;min-width:0;overflow-wrap:anywhere}
+.hrow.blocked .hmain{color:var(--muted)}
+.hnext{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
+.hdue{flex:0 0 auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 6px;border-radius:2px;white-space:nowrap}
+.foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.85}
+.foot b{color:var(--ink);font-weight:600}
+.foot .formula{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.foot .fitem{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--bg);
+ font-size:13px;padding:9px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:86vw;text-align:center}
+.toast.on{opacity:.94;transform:translate(-50%,0)}
+.donebox{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.8}
+.donebox b{color:var(--ok);font-weight:600}
+@media (max-width:520px){
+ .bt{flex-basis:76px;font-size:11px}
+ .hero-title{font-size:23px}
+ .rule b{flex-basis:92px}
+ .hrow .hid{flex-basis:52px}
+}
+</style>
+</head><body><div id="app">
+<header class="topbar">
+  <div><span class="brand">任务窗口</span><span class="dateline" id="dateline"></span></div>
+  <div class="topright"><span class="clock" id="clock">--:--</span><span class="countdown" id="countdown"></span></div>
+</header>
+<div class="datewarn" id="datewarn"></div>
+<section class="hero" id="hero"></section>
+<div class="situ" id="situ"></div>
+<div class="modenote" id="modenote"></div>
+<div class="uform" id="uform" hidden>
+  <input id="uText" type="text" placeholder="急事是什么？一句话" maxlength="60" autocomplete="off">
+  <div class="urow">
+    <select id="uMin">
+      <option value="10">10 分钟</option>
+      <option value="15" selected>15 分钟</option>
+      <option value="20">20 分钟</option>
+      <option value="30">30 分钟</option>
+      <option value="45">45 分钟</option>
+      <option value="60">60 分钟</option>
+    </select>
+    <button class="btn pri" id="uOk">插到最前</button>
+    <button class="btn ghost" id="uCancel">算了</button>
+  </div>
+</div>
+<div class="secrow"><h2>今晚的排程</h2><span class="muted" id="tlmeta"></span></div>
+<div class="tl" id="timeline"></div>
+<div id="overflow"></div>
+<h2>什么情况做什么</h2>
+<div class="rules">
+  <div class="rule"><b>整块 ≥30 分钟</b><span>先啃产出：语文现代文二、英语语法填空和它们的四产品。</span></div>
+  <div class="rule"><b>碎片 15–20 分钟</b><span>刷赛博有机物：数学公式、英语单词，刚好塞满。</span></div>
+  <div class="rule"><b>刚训练完</b><span>身体累、脑子还转：先排创造性产出，不排要耐心的核对。</span></div>
+  <div class="rule"><b>脑子糊了</b><span>只留低耗的：背单词、刷公式、写日记；难的等脑子回来。</span></div>
+  <div class="rule"><b>突发急事</b><span>点「加急加一件」插到最前，其他顺延；排不下的留明天。</span></div>
+  <div class="rule"><b>等材料的高优</b><span>不进今晚排程，不算欠账，不催。</span></div>
+</div>
+<h2>固定任务</h2>
+<div id="fixed"></div>
+<h2>高优</h2>
+<div id="high"></div>
+<div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.__TASK_DATA__ = {"generatedAt":"2026-12-16 18:58","today":"2026-12-16","dateLabel":"周三 · 12-16","countdown":173,"vars":{"confirmed":false,"dayEnd":"00:30","breakMinutes":10,"note":"重大日常变量还没收到：先按临时默认排——从打开页面那一刻起，排到次日 00:30，每块之间喘 10 分钟。等他口述（起床/上学/训练/到家/睡觉、精力高峰、哪些时段不能排）后替换。","variables":{"wake":null,"school":null,"training":null,"home":null,"sleep":null,"phoneFree":null,"energyPeak":null,"energyLow":null,"anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配","source":"Taskwarrior urgency 公式改写","version":"1","formula":"score = 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15"},"tasks":[{"id":"N-01","title":"语文 · 现代文二 ①","sub":"原文 · 题目 · 错题 · exp","next":"翻开第 1 篇，先读原文，再做题目","dur":35,"priority":"H","kind":"deep","creative":true,"tags":["语文","产出"],"pays":{"F3":1}},{"id":"N-02","title":"语文 · 现代文二 ②","sub":"原文 · 题目 · 错题 · exp","next":"翻开第 2 篇，先读原文，再做题目","dur":35,"priority":"H","kind":"deep","creative":true,"tags":["语文","产出"],"pays":{"F3":1}},{"id":"N-03","title":"英语 · 语法填空 ①","sub":"做题 · 批改 · 四产品","next":"拿出第 1 篇语法填空，先做题（约 10 分钟），再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-04","title":"英语 · 语法填空 ②","sub":"做题 · 批改 · 四产品","next":"拿出第 2 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-05","title":"英语 · 语法填空 ③","sub":"做题 · 批改 · 四产品","next":"拿出第 3 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-06","title":"英语 · 语法填空 ④","sub":"做题 · 批改 · 四产品","next":"拿出第 4 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-07","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","next":"打开记忆机器，选数学公式模块，开始刷","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late","tags":["数学","记忆"]},{"id":"N-08","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","next":"打开记忆机器，选英语单词模块，开始刷","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late","tags":["英语","记忆"]},{"id":"F2","fixedId":"F2","title":"固定 · 英语 · 词汇（多义词）与词组背诵","sub":"固定任务，天天都在","next":"拿出多义词/词组表，背一组","dur":15,"priority":"M","kind":"rote","creative":false,"age":14,"tags":["固定","英语"]},{"id":"F4","fixedId":"F4","title":"固定 · 日记 · 提交给神界（日记合流）","sub":"固定任务，天天都在","next":"打开日记，写今天这一段","dur":10,"priority":"M","kind":"light","creative":false,"age":1,"tags":["固定","日记"]}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":14,"doneToday":false,"pieces":1,"quota":5},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":14,"doneToday":false,"pieces":0,"quota":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":14,"doneToday":false,"pieces":0,"quota":2},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","next":"","due":"等材料","blocked":true,"progress":"原套模板并入；从今天起按语文、英语、数学、政治四科盘点位置/格式/互链，先出盘点清单，等他 zip；回包保持原目录并附复核清单"},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","next":"先写 3 条新回答结构样本给他挑","due":"7 天","blocked":false,"progress":"下一步：先写 3 条新回答结构样本给他挑；原 T-0151 并入；回答结构按最底层 persona prefix 重做（现结构「结论＋几条」他不满意）；口癖与配图触发放进规则；整只鱼美化/人格化插件由他自己挑"},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","next":"先按精讲改第 19 题（20 分钟）","due":"9 天","blocked":false,"progress":"下一步：先按精讲改第 19 题（20 分钟）；19–21 精讲已出；九题的做法他去问老师；其余照精讲逐题改"},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","next":"","due":"等材料","blocked":true,"progress":"原 T-0085 并入；宝山卷三处等他拍答案；现代文一第4题等口径"},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","next":"","due":"等材料","blocked":true,"progress":"原 T-0111、T-0133 并入；第二章体系他不满意，回响暂挂；日记/情报待完善项等他排，逐项并入"},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","next":"","due":"等材料","blocked":true,"progress":"按实验推进、成熟后再项目化；等第一条“动作+线索”，不铺重系统；与 LEX 分开，不生硬整合"},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","next":"","due":"等材料","blocked":true,"progress":"等他把卷面、参考答案、自己答案发来；收到后先留底，再按模板做产品"}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-16"}};</script>
+<script>
+(function(){
+'use strict';
+const DATA = window.__TASK_DATA__;
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const fmt = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const mins = (a, b) => Math.round((b - a) / 60000);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MODES = [
+  {id:'normal', label:'正常'},
+  {id:'min15', label:'只有 15 分钟'},
+  {id:'brainfog', label:'脑子糊了'},
+  {id:'trained', label:'刚训练完'}
+];
+const MODE_NOTE = {
+  normal: '按紧迫度排：整块先给产出，复习类等夜里再上。',
+  min15: '只有 15 分钟：只排 15 分钟内能收尾的活，其他先不动。',
+  brainfog: '脑子糊了：只留低耗的——单词、公式、日记；难的等脑子回来。',
+  trained: '刚训练完：先排创造性产出，核对类往后放。'
+};
+const KEY = 'tw:v1:' + DATA.today;
+
+function loadState(){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return {done: Array.isArray(o.done) ? o.done : [], mode: o.mode || 'normal', extras: Array.isArray(o.extras) ? o.extras : []};
+  }catch(e){ return {done:[], mode:'normal', extras:[]}; }
+}
+let state = loadState();
+if(!MODES.some(m => m.id === state.mode)) state.mode = 'normal';
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+/* ---------- 时间 ---------- */
+function ceil5(now){
+  const d = new Date(now.getTime());
+  const add = (5 - d.getMinutes() % 5) % 5;
+  d.setMinutes(d.getMinutes() + add);
+  d.setSeconds(0, 0);
+  if(d.getTime() < now.getTime()) d.setMinutes(d.getMinutes() + 5);
+  return d;
+}
+function floorMinute(now){
+  const d = new Date(now.getTime());
+  d.setSeconds(0, 0);
+  return d;
+}
+function dayEndDate(now){
+  const p = (DATA.vars.dayEnd || '00:30').split(':').map(Number);
+  const d = new Date(now.getTime());
+  d.setHours(p[0], p[1], 0, 0);
+  if(d.getTime() <= now.getTime() && now.getHours() >= 12) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+/* ---------- 任务池与打分 ---------- */
+function taskPool(){
+  const base = DATA.tasks.map((t, i) => Object.assign({}, t, {_i: i}));
+  const ex = state.extras.map((t, i) => Object.assign({}, t, {_i: 1000 + i}));
+  return base.concat(ex).filter(t => state.done.indexOf(t.id) < 0);
+}
+function isEligible(t, mode){
+  if(t.urgent) return mode !== 'min15' || t.dur <= 15;
+  if(mode === 'min15') return t.dur <= 15;
+  if(mode === 'brainfog') return ['memory','light','rote'].indexOf(t.kind) >= 0;
+  return true;
+}
+function score(t, slot, mode){
+  let s = t.priority === 'H' ? 6.0 : (t.priority === 'M' ? 3.9 : 1.8);
+  if(t.age) s += 2.0 * Math.min(1, Math.max(0, t.age) / 14);
+  if(t.urgent) s += 15;
+  if(t.when === 'late' && mode !== 'min15' && mode !== 'brainfog'){
+    const h = slot.getHours() + slot.getMinutes() / 60;
+    s += h >= 22 ? 2 : -8;
+  }
+  if(mode === 'trained') s += (t.creative ? 4 : 0) + (t.kind === 'check' ? -5 : 0);
+  if(mode === 'brainfog' && ['memory','light','rote'].indexOf(t.kind) >= 0) s += 2;
+  return s;
+}
+function buildPlan(){
+  const now = new Date();
+  const mode = state.mode;
+  const limit = dayEndDate(now);
+  const endLimit = mode === 'min15' ? new Date(Math.min(limit.getTime(), now.getTime() + 15 * 60000)) : limit;
+  let slot = mode === 'min15' ? floorMinute(now) : ceil5(now);
+  const pool = taskPool();
+  const eligibleTasks = pool.filter(t => isEligible(t, mode));
+  const notEligible = pool.filter(t => !isEligible(t, mode));
+  const brk = (DATA.vars.breakMinutes == null ? 10 : DATA.vars.breakMinutes) * 60000;
+  const scheduled = [];
+  let guard = 0;
+  while(eligibleTasks.length && guard++ < 200){
+    if(slot.getTime() >= endLimit.getTime()) break;
+    eligibleTasks.sort((a, b) => score(b, slot, mode) - score(a, slot, mode) || a._i - b._i);
+    let idx = -1;
+    for(let i = 0; i < eligibleTasks.length; i++){
+      if(slot.getTime() + eligibleTasks[i].dur * 60000 <= endLimit.getTime()){ idx = i; break; }
+    }
+    if(idx < 0) break;
+    const t = eligibleTasks.splice(idx, 1)[0];
+    const start = new Date(slot.getTime());
+    const end = new Date(slot.getTime() + t.dur * 60000);
+    scheduled.push({task:t, start, end});
+    slot = new Date(end.getTime() + brk);
+  }
+  return {now, mode, scheduled, overflow: eligibleTasks, notEligible, endLimit, limit};
+}
+let plan = buildPlan();
+
+function heroState(){
+  const now = new Date();
+  if(plan.scheduled.length){
+    const b = plan.scheduled[0];
+    if(now.getTime() < b.start.getTime()) return {block:b, phase:'before'};
+    if(now.getTime() < b.end.getTime()) return {block:b, phase:'now'};
+    return {block:b, phase:'over'};
+  }
+  return {block:null, phase:'none'};
+}
+function timeLeftText(b, phase){
+  const now = new Date();
+  if(phase === 'before') return fmt(b.start) + ' 开始 · 还有 ' + Math.max(1, mins(now, b.start)) + ' 分钟';
+  if(phase === 'now') return '剩 ' + Math.max(0, mins(now, b.end)) + ' 分钟 · 到 ' + fmt(b.end) + ' 结束';
+  return '超时 ' + Math.max(1, mins(b.end, now)) + ' 分钟 · 原定 ' + fmt(b.end) + ' 结束';
+}
+function whyOf(t, mode, phase){
+  if(t.urgent) return '你刚加的急事，插到最前；原来的往后顺延。';
+  if(mode === 'brainfog') return '脑子糊的时候只留这种低耗的，不硬碰难的。';
+  if(mode === 'min15') return '只有 15 分钟，挑一件刚好塞得下的。';
+  if(mode === 'trained') return '刚训练完：先做创造性的产出，核对类往后放。';
+  if(t.fixedId) return '固定任务天天都在，欠着会涨。';
+  if(t.kind === 'memory') return '到了半夜复习档，刷一组赛博有机物。';
+  if(t.priority === 'H') return '今晚的重头产出，趁脑子清醒先啃整块。';
+  return '按紧迫度排到它了。';
+}
+
+/* ---------- 渲染 ---------- */
+function renderHead(){
+  const now = new Date();
+  $('#clock').textContent = fmt(now);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const gk = new Date(2027, 5, 7);
+  $('#countdown').textContent = '距高考 ' + Math.round((gk - today) / 86400000) + ' 天';
+  if(DATA.today === localDate()){
+    $('#dateline').textContent = DATA.dateLabel;
+    $('#datewarn').classList.remove('on');
+  }else{
+    $('#dateline').textContent = DATA.dateLabel + '（数据日期）';
+    $('#datewarn').textContent = '这份排程是 ' + DATA.today + ' 的；现在是 ' + localDate() + '。跟大肥鱼说一声「更新窗口」，我重新生成。';
+    $('#datewarn').classList.add('on');
+  }
+}
+function localDate(){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function renderHero(){
+  const st = heroState();
+  const h = $('#hero');
+  if(!st.block){
+    const pool = taskPool();
+    let title, sub, label = '现在';
+    if(pool.length === 0){
+      title = '今晚的活清完了';
+      sub = '做完了 ' + state.done.length + ' 件，收工。';
+      h.className = 'hero rest';
+    }else if(state.mode !== 'normal'){
+      title = '这个情况下没有能排的了';
+      sub = '把「情况」切回正常，就能看到剩下的活。';
+      h.className = 'hero rest';
+    }else if(new Date().getTime() >= plan.endLimit.getTime()){
+      title = '今晚排到这儿了';
+      sub = '剩下的排不下，留到明天；要加时就把日常变量的收工时间发我。';
+      h.className = 'hero rest';
+    }else{
+      title = '现在没有能排下的活';
+      sub = '剩下的时长塞不进今天了，留到明天。';
+      h.className = 'hero rest';
+    }
+    h.innerHTML = '<div class="hero-label">' + esc(label) + '</div><div class="hero-title">' + esc(title) + '</div>' +
+      '<div class="hero-sub">' + esc(sub) + '</div>' +
+      '<div class="hbtns"><button class="btn ghost" id="replanBtn">按现在重排</button></div>';
+    return;
+  }
+  const b = st.block, t = b.task, phase = st.phase;
+  const label = phase === 'before' ? '接下来做这一件' : (phase === 'now' ? '现在做这一件' : '这一件超时了');
+  h.className = 'hero' + (phase === 'over' ? ' over' : '');
+  const tags = (t.tags || []).map(x => '<span class="pill">' + esc(x) + '</span>').join('');
+  h.innerHTML =
+    '<div class="hero-label">' + esc(label) + '</div>' +
+    '<div class="hero-title">' + esc(t.title) + '</div>' +
+    (t.sub ? '<div class="hero-sub">' + esc(t.sub) + '</div>' : '') +
+    '<div class="hero-next">下一步：' + esc(t.next || '先动手') + '</div>' +
+    '<div class="hero-meta"><span class="pill time" id="hleft">' + esc(timeLeftText(b, phase)) + '</span>' +
+    '<span class="pill">预计 ' + t.dur + ' 分钟</span>' + tags + '</div>' +
+    '<div class="hprog"><i id="hprog" style="width:' + heroProgress(b, phase) + '%"></i></div>' +
+    '<div class="hero-why">为什么是它：' + esc(whyOf(t, state.mode, phase)) + '</div>' +
+    '<div class="hbtns"><button class="btn pri" id="doneBtn">✓ 做完了</button>' +
+    '<button class="btn" id="replanBtn">按现在重排</button></div>';
+}
+function heroProgress(b, phase){
+  const now = new Date();
+  if(phase === 'before') return 0;
+  if(phase === 'over') return 100;
+  const total = b.end.getTime() - b.start.getTime();
+  if(total <= 0) return 100;
+  return Math.max(0, Math.min(100, Math.round((now.getTime() - b.start.getTime()) / total * 100)));
+}
+function tickHero(){
+  const st = heroState();
+  if(!st.block) return;
+  const el = document.getElementById('hleft');
+  if(el) el.textContent = timeLeftText(st.block, st.phase);
+  const pg = document.getElementById('hprog');
+  if(pg) pg.style.width = heroProgress(st.block, st.phase) + '%';
+}
+let lastPhaseKey = '';
+function phaseKey(){
+  const st = heroState();
+  return st.phase + '|' + (st.block ? st.block.task.id + '|' + st.block.start.getTime() : '') + '|' + state.mode;
+}
+function renderSitu(){
+  let html = MODES.map(m =>
+    '<button class="chip' + (state.mode === m.id ? ' on' : '') + '" data-mode="' + m.id + '">' + esc(m.label) + '</button>'
+  ).join('');
+  html += '<button class="chip add" id="addUrgentBtn">＋ 加急加一件</button>';
+  $('#situ').innerHTML = html;
+  $('#modenote').textContent = (MODE_NOTE[state.mode] || '') + (state.extras.length ? ' 今天加急 ' + state.extras.length + ' 件。' : '');
+}
+function renderTimeline(){
+  const el = $('#timeline');
+  const now = new Date();
+  const meta = $('#tlmeta');
+  if(!plan.scheduled.length){
+    let msg = '现在没有能排进今天的活。';
+    if(state.mode !== 'normal') msg = '这个情况下没有能排的活。';
+    else if(taskPool().length === 0) msg = '都做完了，没有剩下的。';
+    else msg = '剩下的活今晚排不下（时间不够，或都太长）。';
+    el.innerHTML = '';
+    meta.textContent = '';
+    return;
+  }
+  const first = plan.scheduled[0], last = plan.scheduled[plan.scheduled.length - 1];
+  meta.textContent = fmt(first.start) + '→' + fmt(last.end) + ' · ' + plan.scheduled.length + ' 件';
+  let html = '', prevEnd = null;
+  plan.scheduled.forEach((b, i) => {
+    if(prevEnd){
+      const g = mins(prevEnd, b.start);
+      if(g >= 5) html += '<div class="gap"><span class="bt">喘口气</span><span>' + g + ' 分钟 · ' + fmt(b.start) + ' 再开</span></div>';
+    }
+    const t = b.task;
+    const isActive = i === 0;
+    let cls = 'blk';
+    if(isActive){
+      if(now.getTime() >= b.end.getTime()) cls += ' over';
+      else if(now.getTime() >= b.start.getTime()) cls += ' now';
+    }
+    const tags = (t.tags || []).map(x => '<span class="btag">' + esc(x) + '</span>').join('');
+    html += '<div class="' + cls + '">' +
+      '<div class="bt"><b>' + fmt(b.start) + '–' + fmt(b.end) + '</b>' + t.dur + ' 分钟</div>' +
+      '<div class="bb"><div class="btit">' + esc(t.title) + '</div>' +
+      '<div class="bnext">下一步：' + esc(t.next || '先动手') + '</div>' +
+      (tags ? '<div class="btags">' + tags + '</div>' : '') +
+      '</div></div>';
+    prevEnd = b.end;
+  });
+  el.innerHTML = html;
+  // overflow
+  const of = $('#overflow');
+  let ohtml = '';
+  if(plan.overflow.length){
+    ohtml += '<div class="overflow"><b>今晚排不下（' + plan.overflow.length + ' 件）：</b>' +
+      plan.overflow.map(t => esc(t.title) + '（' + t.dur + ' 分）').join('、') + '。留到明天，不占今晚。</div>';
+  }
+  if(plan.notEligible.length && state.mode !== 'normal'){
+    const label = state.mode === 'min15' ? '15 分钟档不排' : '这个情况先不排';
+    ohtml += '<div class="overflow"><b>' + label + '：</b>' +
+      plan.notEligible.map(t => esc(t.title) + '（' + t.dur + ' 分）').join('、') + '。</div>';
+  }
+  of.innerHTML = ohtml;
+  // done summary
+  if(state.done.length){
+    const doneTitles = state.done.map(id => {
+      const t = DATA.tasks.concat(state.extras).find(x => x.id === id);
+      return t ? t.title : id;
+    });
+    $('#overflow').insertAdjacentHTML('beforeend',
+      '<div class="donebox">已完成 ' + state.done.length + ' 件：<b>' + esc(doneTitles.join('、')) + '</b></div>');
+  }
+}
+function fixedRowDone(f){
+  if(f.doneToday) return true;
+  if(state.done.indexOf(f.id) >= 0) return true;
+  return false;
+}
+function renderFixed(){
+  const el = $('#fixed');
+  let html = '';
+  DATA.fixed.forEach(f => {
+    const doneWindow = state.done.indexOf(f.id) >= 0;
+    const done = fixedRowDone(f);
+    const debtText = done ? '今天做完了' : (f.debt <= 1 ? '今天还没做' : '欠 ' + f.debt + ' 天');
+    let pct = 0, sub = '';
+    if(f.quota){
+      const allPays = DATA.tasks.filter(t => t.pays && t.pays[f.id]).reduce((n, t) => n + (t.pays[f.id] || 0), 0);
+      const donePays = DATA.tasks.filter(t => t.pays && t.pays[f.id] && state.done.indexOf(t.id) >= 0)
+        .reduce((n, t) => n + (t.pays[f.id] || 0), 0);
+      const pieces = f.pieces + donePays;
+      pct = Math.min(100, Math.round(pieces / f.quota * 100));
+      sub = '进度 ' + pieces + '/' + f.quota + ' 篇';
+      if(allPays){
+        if(donePays >= allPays) sub += ' · 今晚 ' + allPays + ' 篇都交了';
+        else sub += ' · 今晚 ' + donePays + '/' + allPays + ' 篇（交满可补 1 天）';
+      }
+      if(pieces >= f.quota) sub += ' · 已凑满 1 天（窗口里记的，发我一句回写台账）';
+    }else{
+      pct = done ? 100 : 0;
+      sub = doneWindow ? '窗口里已勾，发我一句回写台账。' : (f.id === 'F4' ? '日记合流，今天还没交。' : '天天都在，今天还没背。');
+      if(f.doneToday) sub = '今天已经做完了。';
+    }
+    html += '<div class="fixrow">' +
+      '<div class="fixtop"><b>' + esc(f.id) + '</b><span class="fname">' + esc(f.subj) + ' · ' + esc(f.what) + '</span>' +
+      '<span class="fdebt' + (done ? ' done' : '') + '">' + esc(debtText) + '</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      (sub ? '<div class="fixsub">' + esc(sub) + '</div>' : '') + '</div>';
+  });
+  el.innerHTML = html || '<div class="fixsub">没有固定任务。</div>';
+}
+function renderHigh(){
+  const el = $('#high');
+  if(!DATA.high.length){ el.innerHTML = '<div class="fixsub">没有高优任务。</div>'; return; }
+  el.innerHTML = DATA.high.map(t =>
+    '<div class="hrow' + (t.blocked ? ' blocked' : '') + '">' +
+    '<span class="hid">' + esc(t.id) + '</span>' +
+    '<div class="hmain"><div>' + esc(t.text) + '</div>' +
+    (t.next ? '<div class="hnext">下一步：' + esc(t.next) + '</div>' : '') +
+    '</div><span class="hdue">' + esc(t.due || (t.blocked ? '等材料' : '高优')) + '</span></div>'
+  ).join('');
+}
+function renderFoot(){
+  const v = DATA.vars;
+  const p = DATA.policy;
+  const m = DATA.memory || {};
+  $('#foot').innerHTML =
+    '<div class="fitem"><b>判断逻辑包</b>　' + esc(p.name) + ' · v' + esc(p.version) + '（' + esc(p.source) + '）</div>' +
+    '<div class="formula">' + esc(p.formula) + '</div>' +
+    '<div class="fitem"><b>日常变量</b>　' + (v.confirmed ? '已确认' : '默认（待你口述）') +
+      ' · 收工 ' + esc(v.dayEnd) + ' · 每块之间喘 ' + esc(v.breakMinutes) + ' 分钟</div>' +
+    '<div>' + esc(v.note || '') + '</div>' +
+    '<div class="fitem"><b>赛博有机物</b>　' + (m.items == null ? '—' : m.items + ' 条') +
+      (m.updated ? ' · 最近更新 ' + esc(m.updated) : '') + (m.note ? ' · ' + esc(m.note) : '') + '</div>' +
+    '<div class="fitem">数据生成于 ' + esc(DATA.generatedAt) + '。窗口里打的勾只存在这台手机；' +
+      '点下面复制发我，我回写台账。</div>' +
+    '<button class="btn small" id="copyBtn">复制今日进度</button>';
+}
+function renderAll(){
+  plan = buildPlan();
+  renderHead(); renderHero(); renderSitu(); renderTimeline(); renderFixed(); renderHigh(); renderFoot();
+  lastPhaseKey = phaseKey();
+  document.getElementById('uform').hidden = true;
+}
+
+/* ---------- 操作 ---------- */
+function markDone(id){
+  if(state.done.indexOf(id) < 0) state.done.push(id);
+  save();
+  const t = DATA.tasks.concat(state.extras).find(x => x.id === id);
+  renderAll();
+  toast('✓ 做完了：' + (t ? t.title : id));
+}
+function replan(){ renderAll(); toast('已按现在的时间重排'); }
+function copyProgress(){
+  const now = new Date();
+  const doneT = state.done.map(id => {
+    const t = DATA.tasks.concat(state.extras).find(x => x.id === id);
+    return t ? t.title : id;
+  });
+  const left = plan.scheduled.map(b => b.task.title);
+  const of = plan.overflow.map(t => t.title);
+  const lines = ['任务窗口 ' + DATA.today + ' ' + fmt(now),
+    '已完成（' + doneT.length + '）：' + (doneT.join('；') || '无'),
+    '接下来排的：' + (left.join('；') || '无'),
+    '没排下的：' + (of.join('；') || '无')];
+  const text = lines.join('\n');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => toast('已复制，发给大肥鱼就行'), () => fallbackCopy(text));
+  }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    toast('已复制，发给大肥鱼就行');
+  }catch(e){ toast('复制失败，手动记一下吧'); }
+}
+document.addEventListener('click', function(e){
+  const modeBtn = e.target.closest && e.target.closest('[data-mode]');
+  if(modeBtn){
+    state.mode = modeBtn.getAttribute('data-mode'); save(); renderAll();
+    toast(MODE_NOTE[state.mode] || '换好了');
+    return;
+  }
+  const doneBtn = e.target.closest && e.target.closest('#doneBtn');
+  if(doneBtn){
+    const st = heroState();
+    if(st.block) markDone(st.block.task.id);
+    return;
+  }
+  if(e.target.closest && e.target.closest('#replanBtn')){ replan(); return; }
+  if(e.target.closest && e.target.closest('#addUrgentBtn')){
+    const f = $('#uform'); f.hidden = false; $('#uText').focus(); return;
+  }
+  if(e.target.closest && e.target.closest('#uCancel')){
+    $('#uform').hidden = true; return;
+  }
+  if(e.target.closest && e.target.closest('#uOk')){
+    const txt = $('#uText').value.trim();
+    if(!txt){ toast('先写一句急事是什么'); $('#uText').focus(); return; }
+    const dur = parseInt($('#uMin').value, 10) || 15;
+    state.extras.push({
+      id: 'U-' + Date.now(), title: txt, sub: '加急加塞', next: '先把这件急事处理掉',
+      dur: dur, priority: 'H', kind: 'urgent', urgent: true, creative: false, tags: ['加急']
+    });
+    state.mode = 'normal'; save();
+    $('#uText').value = '';
+    renderAll();
+    toast('插到最前了，后面顺延');
+    return;
+  }
+  if(e.target.closest && e.target.closest('#copyBtn')){ copyProgress(); return; }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'uText'){
+    e.preventDefault(); $('#uOk').click();
+  }
+});
+
+/* ---------- 启动 ---------- */
+renderAll();
+setInterval(function(){
+  renderHead();
+  const pk = phaseKey();
+  if(pk !== lastPhaseKey){ lastPhaseKey = pk; renderHero(); renderTimeline(); }
+  else tickHero();
+}, 1000);
+})();
+</script>
+</body></html>
