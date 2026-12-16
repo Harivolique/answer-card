@@ -1859,6 +1859,24 @@ textarea.f-note{width:100%;background:var(--field);border:0;border-radius:12px;p
 .tw-pin{font-size:12px;color:var(--text-2);padding:4px 9px;border-radius:8px;background:var(--chip);white-space:nowrap}
 .tw-pin.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .tw-pinned{font-size:11.5px;color:var(--accent);font-weight:600;margin-top:4px;line-height:1.4}
+.tw-top{flex-wrap:nowrap}
+.tw-lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw-topright{flex:none}
+.tw-svgwrap{background:var(--surface);border-radius:12px;border:.5px solid var(--sep);overflow:auto;padding:4px}
+.tw-svgwrap svg{display:block;width:100%;height:auto;max-height:70dvh}
+.tw-schedmeta{font-size:12px;color:var(--text-2);line-height:1.5}
+.tw-schedbtns{display:flex;gap:8px}
+.tw-schedbtns .prim,.tw-schedbtns .subtle{flex:1}
+/* 障碍块与纸质作业档：时间轴上留痕，不给勾、不给拖 */
+.block[data-id^="tw-ob-"]{background:repeating-linear-gradient(135deg, color-mix(in srgb,var(--text-3) 10%,var(--surface)) 0 9px, color-mix(in srgb,var(--text-3) 18%,var(--surface)) 9px 18px); box-shadow:inset 0 0 0 .5px var(--sep)}
+.block[data-id^="tw-ob-"]::before{background:var(--text-3)}
+.block[data-id^="tw-ob-"] .bt{color:var(--text-2);font-weight:500}
+.block[data-id^="tw-pp-"]{background:repeating-linear-gradient(135deg, color-mix(in srgb,var(--orange) 12%,var(--surface)) 0 9px, color-mix(in srgb,var(--orange) 22%,var(--surface)) 9px 18px); box-shadow:inset 0 0 0 .5px var(--sep)}
+.block[data-id^="tw-pp-"]::before{background:var(--orange)}
+.block[data-id^="tw-pp-"] .bt{color:var(--text-2);font-weight:500}
+.block[data-id^="tw-ob-"] .bchk,.block[data-id^="tw-ob-"] .rz,.block[data-id^="tw-pp-"] .bchk,.block[data-id^="tw-pp-"] .rz{display:none}
+.drow[data-id^="tw-ob-"] .rchk,.drow[data-id^="tw-pp-"] .rchk{display:none}
+.drow[data-id^="tw-ob-"],.drow[data-id^="tw-pp-"]{opacity:.78}
 @media (min-width: 900px) and (orientation: landscape){
   .app{max-width:1180px}
   #v-day.on{display:grid;grid-template-columns:390px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;padding:0 10px;overflow:hidden}
@@ -2022,7 +2040,7 @@ var WD=(function(){
   return out;
 })();
 var KEEP_DAYS=14;
-var BUILD='12-16 19:37'; if(BUILD.charAt(0)==='_') BUILD='dev';
+var BUILD='12-16 20:13'; if(BUILD.charAt(0)==='_') BUILD='dev';
 function isApp(){return !!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
 var PRI=[{n:tr('Низкий'),c:'var(--gray)'},{n:tr('Средний'),c:'var(--accent)'},
          {n:tr('Высокий'),c:'var(--orange)'},{n:tr('Срочно'),c:'var(--red)'}];
@@ -2311,11 +2329,14 @@ function toast(msg,withUndo){
 function render(){renderHead();renderStrip();renderTimeline();renderDayList();renderBacklog();renderArchive();renderNotes();twAfterRender();}
 
 function renderHead(){
-  var list=onDay(S.date), total=list.reduce(function(a,t){return a+t.dur;},0);
+  var all=onDay(S.date);
+  var list=all.filter(function(t){return t.id.indexOf('tw-ob-')!==0&&t.id.indexOf('tw-pp-')!==0;});
+  var blockN=all.length-list.length;
+  var total=list.reduce(function(a,t){return a+t.dur;},0);
   $('#dTitleText').textContent=fmtDayShort(S.date);
   $('#dSub').textContent=list.length
-    ? list.length+' '+plur(list.length,"дело","дела","дел")+' · '+durStr(total)
-    : tr('Свободный день');
+    ? list.length+' 件事 · '+durStr(total)+(blockN?' · 障碍 '+blockN+' 块':'')
+    : (blockN?'只有障碍 '+blockN+' 块':tr('Свободный день'));
   $('#bToday').hidden = (S.date===todayISO());
   var span=Math.max(1,(dayMax()-dayMin())), bar=$('#loadbar');
   bar.hidden=!list.length;
@@ -2369,8 +2390,9 @@ function renderTimeline(){
   var list=onDay(S.date), lanes=laneMap(list), i;
   if(!list.length) html+='<div class="empty">'+tr('Нажми на время, чтобы добавить дело')+'</div>';
   for(i=0;i<list.length;i++) html+=blockHTML(list[i],lanes[list[i].id]);
-  if(S.date===todayISO()){
-    var m=nowMin();
+  if(S.date===todayISO() || (typeof TW_DATA!=='undefined' && TW_DATA && S.date===TW_DATA.today)){
+    var m=(typeof TW_DATA!=='undefined' && TW_DATA && S.date===TW_DATA.today)
+      ? Math.round((Date.now()-fromISO(S.date).getTime())/60000) : nowMin();
     if(m>=dayMin()&&m<=dayMax()) html+='<div class="now" id="nowline" style="top:'+((m-dayMin())*pxMin())+'px"></div>';
   }
   tl.innerHTML=html;
@@ -4062,8 +4084,14 @@ function scrollToTime(m,smooth){
   wrap.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
 }
 function focusDay(){
-  var l=onDay(S.date);
-  var m=l.length?l[0].start:(S.date===todayISO()?nowMin():dayMin()+120);
+  var m=null;
+  if(typeof TW_DATA!=='undefined' && TW_DATA && S.date===TW_DATA.today){
+    m=Math.round((Date.now()-fromISO(S.date).getTime())/60000);
+  }
+  if(m==null){
+    var l=onDay(S.date);
+    m=l.length?l[0].start:(S.date===todayISO()?nowMin():dayMin()+120);
+  }
   scrollToTime(m,false);
 }
 
@@ -4142,9 +4170,9 @@ window.addEventListener('focus',function(){
 
 /* ================= 任务窗口层（大肥鱼）—— 套在 Planly 单文件壳上 =================
    Planly 是 MIT License（© 2026 Daniil Kokorev）。这里只加：页首「现在做这一件」、
-   判断逻辑包 v1（Taskwarrior urgency 改写 + 时段适配）、情况切换、加急加一件、
+   判断逻辑包 v1（Taskwarrior urgency 改写 + 时段适配）、情况切换、急事语音维护、
    窗口详情（固定任务 / 高优 / 规则 / 页脚 / 复制进度）。数据来自 window.__TW_DATA__。 */
-var TW_DATA = {"generatedAt":"2026-12-16 19:37","today":"2026-12-16","dateLabel":"周三 · 12-16","countdown":173,"vars":{"confirmed":false,"dayEnd":"01:30","breakMinutes":10,"note":"重大日常变量还没收到：先按临时默认排——从打开页面那一刻起，排到次日 01:30，每块之间喘 10 分钟。等他口述（起床/上学/训练/到家/睡觉、精力高峰、哪些时段不能排）后替换。","variables":{"wake":null,"school":null,"training":null,"home":null,"sleep":null,"phoneFree":null,"energyPeak":null,"energyLow":null,"anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配","source":"Taskwarrior urgency 公式改写","version":"1","formula":"score = 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15"},"tasks":[{"id":"N-01","title":"语文 · 现代文二 ①","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-02","title":"语文 · 现代文二 ②","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-09","title":"语文 · 三篇范文提纲提取","sub":"三篇范文 · 开头 / 主体 / 结尾提纲","dur":20,"priority":"H","kind":"deep","creative":true},{"id":"N-03","title":"英语 · 语法填空 ①","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-04","title":"英语 · 语法填空 ②","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-05","title":"英语 · 语法填空 ③","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-06","title":"英语 · 语法填空 ④","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-07","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"N-08","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"F2","fixedId":"F2","title":"固定 · 英语 · 词汇（多义词）与词组背诵","sub":"固定任务，天天都在","dur":15,"priority":"M","kind":"rote","creative":false,"age":14},{"id":"F4","fixedId":"F4","title":"固定 · 日记 · 提交给神界（日记合流）","sub":"固定任务，天天都在","dur":10,"priority":"M","kind":"light","creative":false,"age":1}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":14,"doneToday":false,"pieces":1,"quota":5},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":14,"doneToday":false,"pieces":0,"quota":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":14,"doneToday":false,"pieces":0,"quota":2},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","due":"等材料","blocked":true},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","due":"7 天","blocked":false},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","due":"9 天","blocked":false},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","due":"等材料","blocked":true},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","due":"等材料","blocked":true},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","due":"等材料","blocked":true},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","due":"等材料","blocked":true}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-16"}};
+var TW_DATA = {"generatedAt":"2026-12-16 20:13","today":"2026-12-16","dateLabel":"周三 · 12-16","countdown":173,"vars":{"confirmed":true,"dayEnd":"01:00","breakMinutes":10,"note":"常规周历（周三）：不能做事的时间段记成障碍块，能做事的空着；这是预测与记录，不是硬限制。睡前时间 01:00。","variables":{"wake":"周一/二/三/五 06:00；其余按常规（待补）","school":"08:30–11:50 上课（起点待核）","training":"周一至周五 14:05–18:30","sleep":"次日 6:00 起则 00:00 准备睡，否则 01:00","home":"周六约 15:30 到家","anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配","source":"Taskwarrior urgency 公式改写","version":"1","formula":"score = 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15"},"tasks":[{"id":"N-01","title":"语文 · 现代文二 ①","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-02","title":"语文 · 现代文二 ②","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-09","title":"语文 · 三篇范文提纲提取","sub":"三篇范文 · 开头 / 主体 / 结尾提纲","dur":20,"priority":"H","kind":"deep","creative":true},{"id":"N-03","title":"英语 · 语法填空 ①","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-04","title":"英语 · 语法填空 ②","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-05","title":"英语 · 语法填空 ③","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-06","title":"英语 · 语法填空 ④","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-07","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"N-08","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"F2","fixedId":"F2","title":"固定 · 英语 · 词汇（多义词）与词组背诵","sub":"固定任务，天天都在","dur":15,"priority":"M","kind":"rote","creative":false,"age":14},{"id":"F4","fixedId":"F4","title":"固定 · 日记 · 提交给神界（日记合流）","sub":"固定任务，天天都在","dur":10,"priority":"M","kind":"light","creative":false,"age":1}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":14,"doneToday":false,"pieces":1,"quota":5},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":14,"doneToday":false,"pieces":0,"quota":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":14,"doneToday":false,"pieces":0,"quota":2},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","due":"等材料","blocked":true},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","due":"7 天","blocked":false},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","due":"9 天","blocked":false},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","due":"等材料","blocked":true},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","due":"等材料","blocked":true},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","due":"等材料","blocked":true},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","due":"等材料","blocked":true}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-16"},"dayBlocks":[{"id":"blk-01","s":"06:00","e":"08:30","smin":360,"emin":510,"kind":"obstacle","label":"早操 · 起床 / 早饭","source":"周历"},{"id":"blk-02","s":"08:30","e":"11:50","smin":510,"emin":710,"kind":"obstacle","label":"上课","source":"周历"},{"id":"blk-03","s":"11:50","e":"12:40","smin":710,"emin":760,"kind":"obstacle","label":"午饭 / 课间","source":"周历"},{"id":"blk-04","s":"14:05","e":"18:30","smin":845,"emin":1110,"kind":"obstacle","label":"训练","source":"周历"},{"id":"blk-05","s":"19:15","e":"19:40","smin":1155,"emin":1180,"kind":"paper","label":"教练可能来看 · 只做纸质","source":"周历"},{"id":"blk-06","s":"20:45","e":"21:45","smin":1245,"emin":1305,"kind":"paper","label":"可能有查房 · 只做纸质","source":"周历"}],"bedtime":"01:00","dayKey":"wed","dayName":"周三","wake6Days":["fri","mon","tue","wed"],"tomorrowWake6":false,"newDayCutoff":"05:05","weeklyNote":"这是预测与记录用的常规周历，不是硬限制：不能做事的时间段记成障碍块，能做事的空着；特殊日子写 tasks/今日例外.json。"};
 var TW_STATE_KEY = 'tw2:v1:' + ((TW_DATA && TW_DATA.today) || '');
 var TW = {plan:null, mounted:false, busy:false, state:null, lastDoneSig:'', lastPhase:''};
 var TW_MODES = [{id:'normal',label:'正常'},{id:'min15',label:'只有 15 分钟'},{id:'brainfog',label:'脑子糊了'},{id:'trained',label:'刚训练完'}];
@@ -4183,12 +4211,65 @@ function twFloorMin(now){
   d.setSeconds(0, 0);
   return d;
 }
+function twPlanDay0(){ return fromISO(TW_DATA.today).getTime(); }
+function twBedAbs(){
+  var p = String((TW_DATA.vars && TW_DATA.vars.dayEnd) || '01:00').split(':').map(Number);
+  var m = p[0] * 60 + p[1];
+  if(m < 12 * 60) m += 1440;
+  return twPlanDay0() + m * 60000;
+}
+function twLateCutoffAbs(){ return twPlanDay0() + (24 * 60 + 5 * 60 + 5) * 60000; }
 function twDayEndDate(now){
-  var p = String((TW_DATA.vars && TW_DATA.vars.dayEnd) || '01:30').split(':').map(Number);
-  var d = new Date(now.getTime());
-  d.setHours(p[0], p[1], 0, 0);
-  if(d.getTime() <= now.getTime() && now.getHours() >= 12) d.setDate(d.getDate() + 1);
-  return d;
+  var bed = twBedAbs();
+  if(now.getTime() < bed) return new Date(bed);
+  var cut = twLateCutoffAbs();
+  if(now.getTime() < cut) return new Date(cut);
+  return new Date(bed);
+}
+function twDayBlockRanges(){
+  return (TW_DATA.dayBlocks || []).map(function(b){
+    var s0 = twPlanDay0() + b.smin * 60000;
+    var e0 = twPlanDay0() + b.emin * 60000;
+    if(e0 <= s0) e0 += 86400000;
+    return {s:s0, e:e0, kind:b.kind || 'obstacle', label:b.label || ''};
+  });
+}
+function twObstacleNow(){
+  var ms = Date.now(), rs = twDayBlockRanges(), i;
+  for(i = 0; i < rs.length; i++){ if(ms >= rs[i].s && ms < rs[i].e) return rs[i]; }
+  return null;
+}
+function twIsLateNight(){
+  var ms = Date.now();
+  return ms >= twBedAbs() && ms < twLateCutoffAbs();
+}
+function twEffectiveDate(){
+  var now = new Date();
+  if(now.getHours() < 5 || (now.getHours() === 5 && now.getMinutes() < 5)){
+    var d = new Date(now.getTime()); d.setDate(d.getDate() - 1); return isoOf(d);
+  }
+  return isoOf(now);
+}
+function twFmtMin(m){
+  var mm = ((Math.round(m) % 1440) + 1440) % 1440;
+  return twPad(Math.floor(mm / 60)) + ':' + twPad(mm % 60);
+}
+function twFindSlot(fromMs, durMin, task, endMs){
+  var dur = durMin * 60000, forb = [], rs = twDayBlockRanges(), i;
+  for(i = 0; i < rs.length; i++){
+    if(rs[i].kind === 'obstacle' || (rs[i].kind === 'paper' && task.kind === 'memory')) forb.push(rs[i]);
+  }
+  forb.sort(function(a, b){ return a.s - b.s; });
+  var t = fromMs, guard = 0;
+  while(guard++ < 80){
+    var moved = false;
+    for(i = 0; i < forb.length; i++){
+      if(t < forb[i].e && t + dur > forb[i].s){ t = forb[i].e; moved = true; }
+    }
+    if(!moved) break;
+  }
+  if(t + dur <= endMs) return new Date(t);
+  return null;
 }
 
 /* ---------- 任务池与打分（逻辑包 v1） ---------- */
@@ -4255,14 +4336,15 @@ function twBuildPlan(){
     eligible.sort(function(a, b){
       return (twScore(b, slot, mode) - twScore(a, slot, mode)) || (a._i - b._i);
     });
-    var idx = -1, i;
+    var idx = -1, i, chosenSlot = null;
     for(i = 0; i < eligible.length; i++){
-      if(slot.getTime() + eligible[i].dur * 60000 <= endLimit.getTime()){ idx = i; break; }
+      var fs = twFindSlot(slot.getTime(), eligible[i].dur, eligible[i], endLimit.getTime());
+      if(fs){ idx = i; chosenSlot = fs; break; }
     }
     if(idx < 0) break;
     var t = eligible.splice(idx, 1)[0];
-    var start = new Date(slot.getTime());
-    var end = new Date(slot.getTime() + t.dur * 60000);
+    var start = new Date(chosenSlot.getTime());
+    var end = new Date(chosenSlot.getTime() + t.dur * 60000);
     scheduled.push({task:t, start:start, end:end});
     slot = new Date(end.getTime() + brk);
   }
@@ -4318,6 +4400,21 @@ function twSyncManaged(){
     t.date = null;
     t.start = null;
   });
+  (TW_DATA.dayBlocks || []).forEach(function(b, idx){
+    var id = (b.kind === 'paper' ? 'tw-pp-' : 'tw-ob-') + ('0' + (idx + 1)).slice(-2);
+    managed[id] = 1;
+    var t = byId(id);
+    if(!t){ t = normalize({id:id}); S.tasks.push(t); }
+    t.title = b.label || (b.kind === 'paper' ? '纸质作业档' : '障碍块');
+    t.note = '';
+    t.date = TW_DATA.today;
+    t.start = b.smin;
+    t.dur = Math.max(5, b.emin - b.smin);
+    t.pri = 0;
+    t.folder = null;
+    t.done = false;
+    t.doneAt = null;
+  });
   S.tasks = S.tasks.filter(function(t){
     if(t.id.indexOf('tw-') !== 0) return true;
     if(t.done) return true;
@@ -4343,12 +4440,21 @@ function twApplyPlan(plan){
       t.dur = def.dur;
     }
   });
-  var first = plan.scheduled.length ? plan.scheduled[0].start : null;
-  var last = plan.scheduled.length ? plan.scheduled[plan.scheduled.length - 1].end : null;
-  var startMin = first ? Math.round((first.getTime() - day0) / 60000) : 1080;
-  var endMin = last ? Math.round((last.getTime() - day0) / 60000) : 1440;
-  S.settings.dayStart = Math.max(0, Math.floor(startMin / 60) - 1);
-  S.settings.dayEnd = Math.max(24, Math.ceil(endMin / 60));
+  var minM = null, maxM = null;
+  (TW_DATA.dayBlocks || []).forEach(function(b){
+    minM = (minM == null) ? b.smin : Math.min(minM, b.smin);
+    maxM = (maxM == null) ? b.emin : Math.max(maxM, b.emin);
+  });
+  plan.scheduled.forEach(function(b){
+    var sm = Math.round((b.start.getTime() - day0) / 60000);
+    var em = Math.round((b.end.getTime() - day0) / 60000);
+    minM = (minM == null) ? sm : Math.min(minM, sm);
+    maxM = (maxM == null) ? em : Math.max(maxM, em);
+  });
+  if(minM == null) minM = 18 * 60;
+  if(maxM == null) maxM = 24 * 60;
+  S.settings.dayStart = Math.max(0, Math.floor(minM / 60) - 1);
+  S.settings.dayEnd = Math.max(24, Math.ceil(maxM / 60));
 }
 function twReplan(msg){
   TW.busy = true;
@@ -4430,27 +4536,16 @@ function twPhaseKey(){
   return st.phase + '|' + (st.block ? st.block.task.id + '|' + st.block.start.getTime() : '') + '|' + TW.state.mode;
 }
 function twChipsHTML(){
-  var html = TW_MODES.map(function(m){
+  return TW_MODES.map(function(m){
     return '<button class="tw-chip' + (TW.state.mode === m.id ? ' on' : '') + '" data-tw-mode="' + m.id + '">' + esc(m.label) + '</button>';
   }).join('');
-  html += '<button class="tw-chip add" id="twUrgentBtn">＋ 加急加一件</button>';
-  return html;
-}
-function twUrgentFormHTML(){
-  return '<div class="tw-uf" id="twUrgent" hidden>' +
-    '<input id="twUText" type="text" placeholder="急事是什么？一句话" maxlength="60" autocomplete="off">' +
-    '<div class="tw-urow">' +
-      '<select id="twUMin"><option value="10">10 分钟</option><option value="15" selected>15 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select>' +
-      '<button class="tw-btn pri" id="twUrgentOk">插到最前</button>' +
-      '<button class="tw-btn" id="twUrgentCancel">算了</button>' +
-    '</div></div>';
 }
 function twRenderHero(){
   var el = document.getElementById('twHero');
   if(!el) return;
   var st = twHeroState();
-  var warn = (TW_DATA.today !== todayISO())
-    ? '<div class="tw-note" style="color:var(--orange)">这份排程是 ' + esc(TW_DATA.today) + ' 的；今天已是 ' + todayISO() + '。跟大肥鱼说一声「更新窗口」。</div>'
+  var warn = (TW_DATA.today !== twEffectiveDate())
+    ? '<div class="tw-note" style="color:var(--orange)">这份排程是 ' + esc(TW_DATA.today) + ' 的；今天已是 ' + twEffectiveDate() + '。跟大肥鱼说一声「更新窗口」。</div>'
     : '';
   var card = '';
   if(!st.block){
@@ -4470,7 +4565,8 @@ function twRenderHero(){
       sub = '剩下的时长塞不进今天了，留到明天。';
     }
     card = '<div class="tw-card"><div class="tw-top"><span class="tw-lbl">' + esc(label) + '</span>' +
-      '<button class="tw-more" id="twDetailBtn">窗口详情</button></div>' +
+      '<div class="tw-topright"><button class="tw-more" id="twScheduleBtn">今日日程</button>' +
+      '<button class="tw-more" id="twDetailBtn">窗口详情</button></div></div>' +
       '<div class="tw-title">' + esc(title) + '</div><div class="tw-sub">' + esc(sub) + '</div>' +
       '<div class="tw-btns"><button class="tw-btn" id="twReplan">按现在重排</button></div></div>';
   }else{
@@ -4478,10 +4574,17 @@ function twRenderHero(){
     var isPinned = !!(TW.state.pin && TW.state.pin.id === t.id);
     var lbl = phase === 'before' ? '接下来做这一件' : (phase === 'now' ? '现在做这一件' : '这一件超时了');
     if(isPinned) lbl = '定下来了 · ' + lbl;
+    var obsNow = twObstacleNow();
+    if(!isPinned && obsNow && phase === 'before'){
+      lbl = (obsNow.kind === 'paper' ? '纸质作业档 · ' : '障碍块 · ') + (obsNow.label || '');
+      if(lbl.length > 16) lbl = lbl.slice(0, 15) + '…';
+    }
+    if(twIsLateNight()) lbl = '熬夜档 · ' + lbl;
     card = '<div class="tw-card' + (phase === 'over' ? ' over' : '') + '">' +
       '<div class="tw-top"><span class="tw-lbl">' + esc(lbl) + '</span>' +
       '<div class="tw-topright"><button class="tw-pin' + (isPinned ? ' on' : '') + '" id="twPin">' +
       (isPinned ? '已定下 · 解除' : '定下这件') + '</button>' +
+      '<button class="tw-more" id="twScheduleBtn">今日日程</button>' +
       '<button class="tw-more" id="twDetailBtn">窗口详情</button></div></div>' +
       '<div class="tw-title">' + esc(t.title) + '</div>' +
       (t.sub ? '<div class="tw-sub">' + esc(t.sub) + '</div>' : '') +
@@ -4492,9 +4595,8 @@ function twRenderHero(){
       '<div class="tw-btns"><button class="tw-btn pri" id="twDone">✓ 做完了</button>' +
       '<button class="tw-btn" id="twReplan">按现在重排</button></div></div>';
   }
-  el.innerHTML = card + '<div class="tw-chips">' + twChipsHTML() + '</div>' + twUrgentFormHTML() +
-    '<div class="tw-note">' + esc(TW_MODE_NOTE[TW.state.mode] || '') +
-    (TW.state.extras.length ? ' 今天加急 ' + TW.state.extras.length + ' 件。' : '') + '</div>' + warn;
+  el.innerHTML = card + '<div class="tw-chips">' + twChipsHTML() + '</div>' +
+    '<div class="tw-note">' + esc(TW_MODE_NOTE[TW.state.mode] || '') + '</div>' + warn;
 }
 function twTick(){
   if(!TW.mounted) return;
@@ -4530,20 +4632,174 @@ function twMarkDone(id){
   var title = p.title || id;
   twReplan('✓ 做完了：' + title);
 }
-function twAddUrgent(){
-  var inp = document.getElementById('twUText');
-  var txt = inp ? inp.value.trim() : '';
-  if(!txt){ toast('先写一句急事是什么'); if(inp) inp.focus(); return; }
-  var sel = document.getElementById('twUMin');
-  var dur = parseInt(sel && sel.value, 10) || 15;
-  TW.state.extras.push({
-    id:'U-' + Date.now(), title:txt, sub:'加急加塞',
-    dur:dur, priority:'H', kind:'urgent', urgent:true, creative:false
+/* ---------- 今日日程：障碍块 / 纸质档 / 任务（可视化 + 导出 SVG/文字） ---------- */
+function twScheduleItems(){
+  var day0 = twPlanDay0(), items = [];
+  (TW_DATA.dayBlocks || []).forEach(function(b){
+    items.push({min:b.smin, max:b.emin, kind:(b.kind === 'paper' ? 'paper' : 'obstacle'),
+      title:b.label || (b.kind === 'paper' ? '纸质作业档' : '障碍块')});
   });
-  TW.state.mode = 'normal';
-  TW.state.pin = null;
-  twSaveState();
-  twReplan('插到最前了，后面顺延');
+  S.tasks.forEach(function(t){
+    if(t.id.indexOf('tw-') !== 0) return;
+    if(t.id.indexOf('tw-ob-') === 0 || t.id.indexOf('tw-pp-') === 0) return;
+    if(t.date !== TW_DATA.today || typeof t.start !== 'number') return;
+    var dm = null;
+    if(t.done && t.doneAt) dm = Math.round((t.doneAt - day0) / 60000);
+    items.push({min:t.start, max:t.start + t.dur, kind:'task', title:t.title || '',
+      done:!!t.done, doneMin:dm, dur:t.dur});
+  });
+  items.sort(function(a, b){
+    if(a.min !== b.min) return a.min - b.min;
+    if(a.kind === 'task' && b.kind !== 'task') return 1;
+    if(a.kind !== 'task' && b.kind === 'task') return -1;
+    return 0;
+  });
+  return items;
+}
+function twFreeWindows(){
+  var bedM = Math.round((twBedAbs() - twPlanDay0()) / 60000);
+  var items = twScheduleItems(), maxM = Math.max(bedM, 24 * 60);
+  items.forEach(function(it){ if(it.max > maxM) maxM = it.max; });
+  var obs = (TW_DATA.dayBlocks || []).filter(function(b){ return b.kind === 'obstacle'; })
+    .map(function(b){ return [b.smin, b.emin]; }).sort(function(a, b){ return a[0] - b[0]; });
+  var cur = 6 * 60, out = [];
+  obs.forEach(function(ob){
+    if(ob[0] > cur) out.push([cur, Math.min(ob[0], maxM)]);
+    cur = Math.max(cur, ob[1]);
+  });
+  if(cur < maxM) out.push([cur, maxM]);
+  return out.filter(function(w){ return w[1] - w[0] >= 5; });
+}
+function twXesc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]);
+  });
+}
+function twCut(s, n){
+  s = String(s == null ? '' : s);
+  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+}
+function twScheduleStatus(){
+  var complete = Date.now() >= twLateCutoffAbs();
+  return complete ? '已完整' : '记录中 · 睡下后才完整（熬夜到 05:05 前仍算这一天）';
+}
+function twBuildScheduleSVG(){
+  var W = 920, left = 72, right = 20, top = 104, bottom = 26, pph = 54;
+  var items = twScheduleItems();
+  var minM = 6 * 60, maxM = 24 * 60;
+  items.forEach(function(it){
+    if(it.min < minM) minM = it.min;
+    if(it.max > maxM) maxM = it.max;
+  });
+  var bedM = Math.round((twBedAbs() - twPlanDay0()) / 60000);
+  if(bedM > maxM) maxM = bedM;
+  maxM = Math.ceil(maxM / 60) * 60;
+  if(maxM - minM < 6 * 60) maxM = minM + 6 * 60;
+  var H = top + ((maxM - minM) / 60) * pph + bottom;
+  var complete = Date.now() >= twLateCutoffAbs();
+  var h = [];
+  h.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" font-family="-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Noto Sans SC\',sans-serif">');
+  h.push('<rect width="' + W + '" height="' + H + '" fill="#f7f4ec"/>');
+  h.push('<text x="28" y="38" font-size="26" font-weight="700" fill="#231f19">今日日程 · ' + twXesc(TW_DATA.dateLabel) + '</text>');
+  h.push('<text x="28" y="60" font-size="12.5" fill="#7b7467">距高考 ' + TW_DATA.countdown + ' 天 · 常规周历 + 今日例外 + 任务窗口</text>');
+  h.push('<text x="' + (W - right) + '" y="38" text-anchor="end" font-size="12.5" font-weight="600" fill="' + (complete ? '#2c6b4f' : '#a3701c') + '">' + twXesc(complete ? '已完整' : '记录中 · 睡下后完整') + '</text>');
+  // 图例
+  var lx = 28, ly = 82;
+  var legend = [['#e9e3d6','#cfc6b5','障碍块'],['#f6e3b8','#d9a441','纸质作业档'],['#d9ebe1','#2c6b4f','任务'],['#ecefe9','#a9b8ad','已完成']];
+  legend.forEach(function(g){
+    h.push('<rect x="' + lx + '" y="' + (ly - 9) + '" width="11" height="11" rx="3" fill="' + g[0] + '" stroke="' + g[1] + '" stroke-width="1"/>');
+    h.push('<text x="' + (lx + 16) + '" y="' + ly + '" font-size="11.5" fill="#5d574d">' + g[2] + '</text>');
+    lx += 16 + g[2].length * 12 + 18;
+  });
+  // 小时线
+  for(var m = minM; m <= maxM; m += 60){
+    var y0 = top + ((m - minM) / 60) * pph;
+    h.push('<line x1="' + left + '" x2="' + (W - right) + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="#e4ddcf" stroke-width="1"/>');
+    h.push('<text x="' + (left - 10) + '" y="' + (y0 + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#7b7467">' + twFmtMin(m) + '</text>');
+  }
+  // 条块
+  var bx = left + 4, bw = W - left - right - 8;
+  items.forEach(function(it){
+    var y = top + ((it.min - minM) / 60) * pph;
+    var bh = Math.max(10, ((it.max - it.min) / 60) * pph);
+    var fill, stroke, ink;
+    if(it.kind === 'obstacle'){ fill = '#e9e3d6'; stroke = '#cfc6b5'; ink = '#5d574d'; }
+    else if(it.kind === 'paper'){ fill = '#f6e3b8'; stroke = '#d9a441'; ink = '#6d4d12'; }
+    else { fill = it.done ? '#ecefe9' : '#d9ebe1'; stroke = it.done ? '#a9b8ad' : '#2c6b4f'; ink = it.done ? '#7b7467' : '#1f3b2f'; }
+    h.push('<rect x="' + bx + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="7" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>');
+    h.push('<rect x="' + bx + '" y="' + y.toFixed(1) + '" width="4" height="' + bh.toFixed(1) + '" rx="2" fill="' + stroke + '"/>');
+    var label = (it.kind === 'task' && it.done ? '✓ ' : '') + it.title;
+    if(bh >= 32){
+      h.push('<text x="' + (bx + 16) + '" y="' + (y + 18).toFixed(1) + '" font-size="14" font-weight="600" fill="' + ink + '">' + twXesc(twCut(label, 44)) + '</text>');
+      var meta = twFmtMin(it.min) + '–' + twFmtMin(it.max) + ' · ' + (it.max - it.min) + ' 分钟';
+      if(it.kind === 'task' && it.done && it.doneMin != null) meta += ' · 完成 ' + twFmtMin(it.doneMin);
+      h.push('<text x="' + (bx + 16) + '" y="' + (y + 34).toFixed(1) + '" font-size="11" fill="#7b7467">' + twXesc(meta) + '</text>');
+    }else{
+      var mid = y + bh / 2 + 4;
+      h.push('<text x="' + (bx + 16) + '" y="' + mid.toFixed(1) + '" font-size="11.5" font-weight="600" fill="' + ink + '">' + twXesc(twCut(label, 52)) + '</text>');
+    }
+  });
+  h.push('<text x="28" y="' + (H - 10) + '" font-size="11" fill="#7b7467">空白 = 能做事的时间；障碍块和纸质作业档只做记录，不参与排任务。</text>');
+  h.push('</svg>');
+  return h.join('');
+}
+function twScheduleText(){
+  var items = twScheduleItems();
+  var complete = Date.now() >= twLateCutoffAbs();
+  var lines = ['今日日程 · ' + TW_DATA.dateLabel + (complete ? '（已完整）' : '（记录中，睡下后完整）')];
+  function sec(title, pred, fmt){
+    var arr = items.filter(pred);
+    lines.push(''); lines.push(title + '：');
+    if(!arr.length) lines.push('- 无');
+    arr.forEach(function(it){ lines.push('- ' + fmt(it)); });
+  }
+  sec('障碍块', function(it){ return it.kind === 'obstacle'; },
+    function(it){ return twFmtMin(it.min) + '–' + twFmtMin(it.max) + ' ' + it.title; });
+  sec('纸质作业档', function(it){ return it.kind === 'paper'; },
+    function(it){ return twFmtMin(it.min) + '–' + twFmtMin(it.max) + ' ' + it.title; });
+  sec('任务', function(it){ return it.kind === 'task'; }, function(it){
+    var tail = it.done ? (it.doneMin != null ? '（完成 ' + twFmtMin(it.doneMin) + '）' : '（已完成）') : '';
+    return twFmtMin(it.min) + '–' + twFmtMin(it.max) + ' ' + it.title + tail;
+  });
+  lines.push(''); lines.push('空档（能做事，空着）：');
+  var fw = twFreeWindows();
+  if(!fw.length) lines.push('- 无');
+  fw.forEach(function(w){ lines.push('- ' + twFmtMin(w[0]) + '–' + twFmtMin(w[1])); });
+  return lines.join('\n');
+}
+function twDownloadScheduleSVG(){
+  try{
+    var svg = twBuildScheduleSVG();
+    var blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '今日日程-' + TW_DATA.today + '.svg';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+    toast('已导出今日日程 SVG');
+  }catch(e){ toast('导出失败：' + ((e && e.message) || e)); }
+}
+function twCopyScheduleText(){
+  var text = twScheduleText();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('已复制今日日程文字版'); }, function(){ twFallbackCopy(text); });
+  }else twFallbackCopy(text);
+}
+function twOpenSchedule(){
+  var svg = twBuildScheduleSVG();
+  var complete = Date.now() >= twLateCutoffAbs();
+  var meta = complete ? '已完整' : '记录中 · 睡下后才完整；熬夜到 05:05 前仍算这一天。';
+  var html = '<div class="sh-h"><button class="tb" id="twSchedClose">关闭</button><div class="t">今日日程</div><span class="tb r"></span></div>' +
+    '<div class="sh-b">' +
+      '<div class="tw-schedmeta">' + esc(TW_DATA.dateLabel + ' · ' + meta) + '</div>' +
+      '<div class="tw-svgwrap">' + svg + '</div>' +
+      '<div class="tw-schedbtns"><button class="prim" id="twExportSvg">导出 SVG</button><button class="subtle" id="twCopySched">复制文字版</button></div>' +
+      '<div class="tw-foot">障碍块与纸质作业档只记录，不占任务；能做事的空档留白。急事或特殊安排直接语音告诉大肥鱼，他改数据后重排。</div>' +
+    '</div>';
+  var sh = openSheet(html);
+  var c = $('#twSchedClose', sh); if(c) c.addEventListener('click', closeSheet);
+  var ex = $('#twExportSvg', sh); if(ex) ex.addEventListener('click', twDownloadScheduleSVG);
+  var cp = $('#twCopySched', sh); if(cp) cp.addEventListener('click', twCopyScheduleText);
 }
 
 /* ---------- 窗口详情 sheet（固定任务 / 高优 / 规则 / 页脚 / 复制） ---------- */
@@ -4598,7 +4854,7 @@ function twOpenDetails(){
     ['碎片 15–20 分钟','刷赛博有机物：数学公式、英语单词，刚好塞满。'],
     ['刚训练完','身体累、脑子还转：先排创造性产出，不排要耐心的核对。'],
     ['脑子糊了','只留低耗的：背单词、刷公式、写日记；难的等脑子回来。'],
-    ['突发急事','点「加急加一件」插到最前，其他顺延；排不下的留明天。'],
+    ['突发急事 / 特殊安排','直接语音告诉大肥鱼（什么事、多长时间），他改数据后插到最前或记成障碍，其余顺延；页内不用打字。'],
     ['等材料的高优','不进今晚排程，不算欠账，不催。']
   ];
   var rulesHtml = rules.map(function(r){ return '<div class="tw-rule"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
@@ -4669,25 +4925,12 @@ function twHeroClick(e){
   }
   if(e.target.closest && e.target.closest('#twReplan')){ twReplan('已按现在的时间重排'); return; }
   if(e.target.closest && e.target.closest('#twDetailBtn')){ twOpenDetails(); return; }
-  if(e.target.closest && e.target.closest('#twUrgentBtn')){
-    var f = document.getElementById('twUrgent');
-    if(f){ f.hidden = false; var inp = document.getElementById('twUText'); if(inp) inp.focus(); }
-    return;
-  }
-  if(e.target.closest && e.target.closest('#twUrgentCancel')){
-    var f2 = document.getElementById('twUrgent'); if(f2) f2.hidden = true; return;
-  }
-  if(e.target.closest && e.target.closest('#twUrgentOk')){ twAddUrgent(); return; }
+  if(e.target.closest && e.target.closest('#twScheduleBtn')){ twOpenSchedule(); return; }
 }
 function twMount(){
   TW.mounted = true;
   var el = document.getElementById('twHero');
-  if(el){
-    el.addEventListener('click', twHeroClick);
-    el.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' && e.target && e.target.id === 'twUText'){ e.preventDefault(); twAddUrgent(); }
-    });
-  }
+  if(el){ el.addEventListener('click', twHeroClick); }
   TW.lastPhase = twPhaseKey();
   twRenderHero();
   setInterval(twTick, 1000);
