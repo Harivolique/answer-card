@@ -1854,6 +1854,22 @@ textarea.f-note{width:100%;background:var(--field);border:0;border-radius:12px;p
 .tw-foot{font-size:11.5px;color:var(--text-2);line-height:1.7}
 .tw-foot b{color:var(--text);font-weight:600}
 .tw-code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;overflow-wrap:anywhere;color:var(--text-2)}
+.tw-topright{margin-left:auto;display:flex;align-items:center;gap:6px}
+.tw-more{margin-left:0}
+.tw-pin{font-size:12px;color:var(--text-2);padding:4px 9px;border-radius:8px;background:var(--chip);white-space:nowrap}
+.tw-pin.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tw-pinned{font-size:11.5px;color:var(--accent);font-weight:600;margin-top:4px;line-height:1.4}
+@media (min-width: 900px) and (orientation: landscape){
+  .app{max-width:1180px}
+  #v-day.on{display:grid;grid-template-columns:390px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;padding:0 10px;overflow:hidden}
+  #v-day .hd{grid-column:1 / -1}
+  #v-day .hd h1{font-size:28px}
+  #twHero{grid-column:1;grid-row:2;padding:2px 6px 6px;align-self:start;max-height:calc(100dvh - 250px);overflow-y:auto}
+  #v-day .striprow{grid-column:1;grid-row:3;align-self:start;padding:4px 6px 10px}
+  #v-day .tlwrap{grid-column:2;grid-row:2 / span 2;min-height:0;padding:0 8px calc(96px + var(--sb))}
+  #v-day #daylist{grid-column:2;grid-row:2 / span 2;min-height:0;padding-left:8px;padding-right:8px}
+  #v-list .hd,#v-list .foldersrow,#v-list .scroll,#v-notes .hd,#v-notes .scroll,#v-arch .hd,#v-arch .scroll{max-width:860px;margin-left:auto;margin-right:auto;width:100%}
+}
 
 </style>
 
@@ -2006,7 +2022,7 @@ var WD=(function(){
   return out;
 })();
 var KEEP_DAYS=14;
-var BUILD='12-16 19:10'; if(BUILD.charAt(0)==='_') BUILD='dev';
+var BUILD='12-16 19:37'; if(BUILD.charAt(0)==='_') BUILD='dev';
 function isApp(){return !!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
 var PRI=[{n:tr('Низкий'),c:'var(--gray)'},{n:tr('Средний'),c:'var(--accent)'},
          {n:tr('Высокий'),c:'var(--orange)'},{n:tr('Срочно'),c:'var(--red)'}];
@@ -4128,7 +4144,7 @@ window.addEventListener('focus',function(){
    Planly 是 MIT License（© 2026 Daniil Kokorev）。这里只加：页首「现在做这一件」、
    判断逻辑包 v1（Taskwarrior urgency 改写 + 时段适配）、情况切换、加急加一件、
    窗口详情（固定任务 / 高优 / 规则 / 页脚 / 复制进度）。数据来自 window.__TW_DATA__。 */
-var TW_DATA = {"generatedAt":"2026-12-16 19:10","today":"2026-12-16","dateLabel":"周三 · 12-16","countdown":173,"vars":{"confirmed":false,"dayEnd":"01:30","breakMinutes":10,"note":"重大日常变量还没收到：先按临时默认排——从打开页面那一刻起，排到次日 01:30，每块之间喘 10 分钟。等他口述（起床/上学/训练/到家/睡觉、精力高峰、哪些时段不能排）后替换。","variables":{"wake":null,"school":null,"training":null,"home":null,"sleep":null,"phoneFree":null,"energyPeak":null,"energyLow":null,"anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配","source":"Taskwarrior urgency 公式改写","version":"1","formula":"score = 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15"},"tasks":[{"id":"N-01","title":"语文 · 现代文二 ①","sub":"原文 · 题目 · 错题 · exp","next":"翻开第 1 篇，先读原文，再做题目","dur":35,"priority":"H","kind":"deep","creative":true,"tags":["语文","产出"],"pays":{"F3":1}},{"id":"N-02","title":"语文 · 现代文二 ②","sub":"原文 · 题目 · 错题 · exp","next":"翻开第 2 篇，先读原文，再做题目","dur":35,"priority":"H","kind":"deep","creative":true,"tags":["语文","产出"],"pays":{"F3":1}},{"id":"N-09","title":"语文 · 三篇范文提纲提取","sub":"三篇范文 · 开头 / 主体 / 结尾提纲","next":"拿出第 1 篇范文，先列它的开头、主体段和结尾提纲","dur":20,"priority":"H","kind":"deep","creative":true,"tags":["语文","产出"]},{"id":"N-03","title":"英语 · 语法填空 ①","sub":"做题 · 批改 · 四产品","next":"拿出第 1 篇语法填空，先做题（约 10 分钟），再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-04","title":"英语 · 语法填空 ②","sub":"做题 · 批改 · 四产品","next":"拿出第 2 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-05","title":"英语 · 语法填空 ③","sub":"做题 · 批改 · 四产品","next":"拿出第 3 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-06","title":"英语 · 语法填空 ④","sub":"做题 · 批改 · 四产品","next":"拿出第 4 篇语法填空，先做题，再批改出产品","dur":25,"priority":"H","kind":"deep","creative":true,"tags":["英语","产出"],"pays":{"F1":1}},{"id":"N-07","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","next":"打开记忆机器，选数学公式模块，开始刷","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late","tags":["数学","记忆"]},{"id":"N-08","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","next":"打开记忆机器，选英语单词模块，开始刷","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late","tags":["英语","记忆"]},{"id":"F2","fixedId":"F2","title":"固定 · 英语 · 词汇（多义词）与词组背诵","sub":"固定任务，天天都在","next":"拿出多义词/词组表，背一组","dur":15,"priority":"M","kind":"rote","creative":false,"age":14,"tags":["固定","英语"]},{"id":"F4","fixedId":"F4","title":"固定 · 日记 · 提交给神界（日记合流）","sub":"固定任务，天天都在","next":"打开日记，写今天这一段","dur":10,"priority":"M","kind":"light","creative":false,"age":1,"tags":["固定","日记"]}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":14,"doneToday":false,"pieces":1,"quota":5},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":14,"doneToday":false,"pieces":0,"quota":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":14,"doneToday":false,"pieces":0,"quota":2},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","next":"","due":"等材料","blocked":true,"progress":"原套模板并入；从今天起按语文、英语、数学、政治四科盘点位置/格式/互链，先出盘点清单，等他 zip；回包保持原目录并附复核清单"},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","next":"先写 3 条新回答结构样本给他挑","due":"7 天","blocked":false,"progress":"下一步：先写 3 条新回答结构样本给他挑；原 T-0151 并入；回答结构按最底层 persona prefix 重做（现结构「结论＋几条」他不满意）；口癖与配图触发放进规则；整只鱼美化/人格化插件由他自己挑"},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","next":"先按精讲改第 19 题（20 分钟）","due":"9 天","blocked":false,"progress":"下一步：先按精讲改第 19 题（20 分钟）；19–21 精讲已出；九题的做法他去问老师；其余照精讲逐题改"},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","next":"","due":"等材料","blocked":true,"progress":"原 T-0085 并入；宝山卷三处等他拍答案；现代文一第4题等口径"},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","next":"","due":"等材料","blocked":true,"progress":"原 T-0111、T-0133 并入；第二章体系他不满意，回响暂挂；日记/情报待完善项等他排，逐项并入"},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","next":"","due":"等材料","blocked":true,"progress":"按实验推进、成熟后再项目化；等第一条“动作+线索”，不铺重系统；与 LEX 分开，不生硬整合"},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","next":"","due":"等材料","blocked":true,"progress":"等他把卷面、参考答案、自己答案发来；收到后先留底，再按模板做产品"}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-16"}};
+var TW_DATA = {"generatedAt":"2026-12-16 19:37","today":"2026-12-16","dateLabel":"周三 · 12-16","countdown":173,"vars":{"confirmed":false,"dayEnd":"01:30","breakMinutes":10,"note":"重大日常变量还没收到：先按临时默认排——从打开页面那一刻起，排到次日 01:30，每块之间喘 10 分钟。等他口述（起床/上学/训练/到家/睡觉、精力高峰、哪些时段不能排）后替换。","variables":{"wake":null,"school":null,"training":null,"home":null,"sleep":null,"phoneFree":null,"energyPeak":null,"energyLow":null,"anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配","source":"Taskwarrior urgency 公式改写","version":"1","formula":"score = 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15"},"tasks":[{"id":"N-01","title":"语文 · 现代文二 ①","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-02","title":"语文 · 现代文二 ②","sub":"原文 · 题目 · 错题 · exp","dur":35,"priority":"H","kind":"deep","creative":true,"pays":{"F3":1}},{"id":"N-09","title":"语文 · 三篇范文提纲提取","sub":"三篇范文 · 开头 / 主体 / 结尾提纲","dur":20,"priority":"H","kind":"deep","creative":true},{"id":"N-03","title":"英语 · 语法填空 ①","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-04","title":"英语 · 语法填空 ②","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-05","title":"英语 · 语法填空 ③","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-06","title":"英语 · 语法填空 ④","sub":"做题 · 批改 · 四产品","dur":25,"priority":"H","kind":"deep","creative":true,"pays":{"F1":1}},{"id":"N-07","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"N-08","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late"},{"id":"F2","fixedId":"F2","title":"固定 · 英语 · 词汇（多义词）与词组背诵","sub":"固定任务，天天都在","dur":15,"priority":"M","kind":"rote","creative":false,"age":14},{"id":"F4","fixedId":"F4","title":"固定 · 日记 · 提交给神界（日记合流）","sub":"固定任务，天天都在","dur":10,"priority":"M","kind":"light","creative":false,"age":1}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":14,"doneToday":false,"pieces":1,"quota":5},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":14,"doneToday":false,"pieces":0,"quota":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":14,"doneToday":false,"pieces":0,"quota":2},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","due":"等材料","blocked":true},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","due":"7 天","blocked":false},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","due":"9 天","blocked":false},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","due":"等材料","blocked":true},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","due":"等材料","blocked":true},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","due":"等材料","blocked":true},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","due":"等材料","blocked":true}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-16"}};
 var TW_STATE_KEY = 'tw2:v1:' + ((TW_DATA && TW_DATA.today) || '');
 var TW = {plan:null, mounted:false, busy:false, state:null, lastDoneSig:'', lastPhase:''};
 var TW_MODES = [{id:'normal',label:'正常'},{id:'min15',label:'只有 15 分钟'},{id:'brainfog',label:'脑子糊了'},{id:'trained',label:'刚训练完'}];
@@ -4141,8 +4157,9 @@ var TW_MODE_NOTE = {
 (function(){
   try{
     var o = JSON.parse(localStorage.getItem(TW_STATE_KEY) || '{}');
-    TW.state = {mode: o.mode || 'normal', extras: Array.isArray(o.extras) ? o.extras : []};
-  }catch(e){ TW.state = {mode:'normal', extras:[]}; }
+    TW.state = {mode: o.mode || 'normal', extras: Array.isArray(o.extras) ? o.extras : [],
+      pin: (o.pin && o.pin.id && typeof o.pin.at === 'number') ? o.pin : null};
+  }catch(e){ TW.state = {mode:'normal', extras:[], pin:null}; }
   if(['normal','min15','brainfog','trained'].indexOf(TW.state.mode) < 0) TW.state.mode = 'normal';
 })();
 function twSaveState(){
@@ -4216,10 +4233,23 @@ function twBuildPlan(){
   var endLimit = mode === 'min15' ? new Date(Math.min(limit.getTime(), now.getTime() + 15 * 60000)) : limit;
   var slot = mode === 'min15' ? twFloorMin(now) : twCeil5(now);
   var pool = twPool();
-  var eligible = pool.filter(function(t){ return twIsEligible(t, mode); });
-  var notEligible = pool.filter(function(t){ return !twIsEligible(t, mode); });
   var brk = ((TW_DATA.vars && TW_DATA.vars.breakMinutes != null) ? TW_DATA.vars.breakMinutes : 10) * 60000;
   var scheduled = [], guard = 0;
+  var pin = TW.state.pin, pinnedDef = null, pi;
+  if(pin && pin.id){
+    for(pi = 0; pi < pool.length; pi++){ if(pool[pi].id === pin.id){ pinnedDef = pool[pi]; break; } }
+    if(!pinnedDef){ TW.state.pin = null; pin = null; twSaveState(); }
+  }
+  if(pin && pinnedDef){
+    var ps = new Date(pin.at || now.getTime());
+    ps.setSeconds(0, 0);
+    var pe = new Date(ps.getTime() + (pinnedDef.dur || 30) * 60000);
+    scheduled.push({task:pinnedDef, start:ps, end:pe, pinned:true});
+    pool = pool.filter(function(t){ return t.id !== pinnedDef.id; });
+    slot = new Date(Math.max(twCeil5(now).getTime(), pe.getTime() + brk));
+  }
+  var eligible = pool.filter(function(t){ return twIsEligible(t, mode); });
+  var notEligible = pool.filter(function(t){ return !twIsEligible(t, mode); });
   while(eligible.length && guard++ < 200){
     if(slot.getTime() >= endLimit.getTime()) break;
     eligible.sort(function(a, b){
@@ -4241,11 +4271,7 @@ function twBuildPlan(){
 
 /* ---------- 把窗口数据同步进 Planly 的 tasks ---------- */
 function twNoteOf(t){
-  var lines = [];
-  if(t.sub) lines.push(t.sub);
-  if(t.next) lines.push('下一步：' + t.next);
-  if(t.tags && t.tags.length) lines.push(t.tags.join(' · '));
-  return lines.join('\n');
+  return t.sub ? String(t.sub) : '';
 }
 function twPriOf(t){
   if(t.urgent) return 3;
@@ -4285,7 +4311,7 @@ function twSyncManaged(){
     if(!t){ t = normalize({id:id}); S.tasks.push(t); }
     if(t.done) return;
     t.title = h.id + '｜' + h.text;
-    t.note = h.blocked ? '等材料，不催。' : (h.next ? '下一步：' + h.next : '');
+    t.note = h.blocked ? '等材料，不催。' : '';
     t.dur = 15;
     t.pri = h.blocked ? 0 : 2;
     t.folder = h.blocked ? 'f-tw-wait' : 'f-tw-high';
@@ -4381,6 +4407,7 @@ function twTimeLeft(b, phase){
   return '超时 ' + Math.max(1, twMins(b.end, now)) + ' 分钟 · 原定 ' + twFmt(b.end) + ' 结束';
 }
 function twWhyOf(t, mode){
+  if(TW.state.pin && TW.state.pin.id === t.id) return '你定下来的：不自动延后，做完这件再动下一件。';
   if(t.urgent) return '你刚加的急事，插到最前；原来的往后顺延。';
   if(mode === 'brainfog') return '脑子糊的时候只留这种低耗的，不硬碰难的。';
   if(mode === 'min15') return '只有 15 分钟，挑一件刚好塞得下的。';
@@ -4448,18 +4475,20 @@ function twRenderHero(){
       '<div class="tw-btns"><button class="tw-btn" id="twReplan">按现在重排</button></div></div>';
   }else{
     var b = st.block, t = b.task, phase = st.phase;
+    var isPinned = !!(TW.state.pin && TW.state.pin.id === t.id);
     var lbl = phase === 'before' ? '接下来做这一件' : (phase === 'now' ? '现在做这一件' : '这一件超时了');
-    var tags = (t.tags || []).map(function(x){ return '<span class="tw-pill">' + esc(x) + '</span>'; }).join('');
+    if(isPinned) lbl = '定下来了 · ' + lbl;
     card = '<div class="tw-card' + (phase === 'over' ? ' over' : '') + '">' +
       '<div class="tw-top"><span class="tw-lbl">' + esc(lbl) + '</span>' +
-      '<button class="tw-more" id="twDetailBtn">窗口详情</button></div>' +
+      '<div class="tw-topright"><button class="tw-pin' + (isPinned ? ' on' : '') + '" id="twPin">' +
+      (isPinned ? '已定下 · 解除' : '定下这件') + '</button>' +
+      '<button class="tw-more" id="twDetailBtn">窗口详情</button></div></div>' +
       '<div class="tw-title">' + esc(t.title) + '</div>' +
       (t.sub ? '<div class="tw-sub">' + esc(t.sub) + '</div>' : '') +
-      '<div class="tw-next">下一步：' + esc(t.next || '先动手') + '</div>' +
       '<div class="tw-meta"><span class="tw-pill" id="tw-left">' + esc(twTimeLeft(b, phase)) + '</span>' +
-      '<span class="tw-pill">预计 ' + t.dur + ' 分钟</span>' + tags + '</div>' +
+      '<span class="tw-pill">预计 ' + t.dur + ' 分钟</span></div>' +
       '<div class="tw-bar" style="margin:8px 0 1px"><i id="tw-prog" style="width:' + twHeroProgress(b, phase) + '%"></i></div>' +
-      '<div class="tw-why">为什么是它：' + esc(twWhyOf(t, TW.state.mode)) + '</div>' +
+      '<div class="tw-why">' + esc(twWhyOf(t, TW.state.mode)) + '</div>' +
       '<div class="tw-btns"><button class="tw-btn pri" id="twDone">✓ 做完了</button>' +
       '<button class="tw-btn" id="twReplan">按现在重排</button></div></div>';
   }
@@ -4478,6 +4507,20 @@ function twTick(){
   var pk = twPhaseKey();
   if(pk !== TW.lastPhase){ TW.lastPhase = pk; twRenderHero(); }
 }
+function twTogglePin(){
+  var st = twHeroState();
+  if(!st.block) return;
+  var id = st.block.task.id;
+  if(TW.state.pin && TW.state.pin.id === id){
+    TW.state.pin = null;
+    twSaveState();
+    twReplan('已解除定下');
+  }else{
+    TW.state.pin = {id:id, at:Date.now()};
+    twSaveState();
+    twReplan('定下这件了，超时也不自动往后排');
+  }
+}
 function twMarkDone(id){
   var p = byId(twPid(id));
   if(!p) return;
@@ -4494,10 +4537,11 @@ function twAddUrgent(){
   var sel = document.getElementById('twUMin');
   var dur = parseInt(sel && sel.value, 10) || 15;
   TW.state.extras.push({
-    id:'U-' + Date.now(), title:txt, sub:'加急加塞', next:'先把这件急事处理掉',
-    dur:dur, priority:'H', kind:'urgent', urgent:true, creative:false, tags:['加急']
+    id:'U-' + Date.now(), title:txt, sub:'加急加塞',
+    dur:dur, priority:'H', kind:'urgent', urgent:true, creative:false
   });
   TW.state.mode = 'normal';
+  TW.state.pin = null;
   twSaveState();
   twReplan('插到最前了，后面顺延');
 }
@@ -4534,8 +4578,7 @@ function twOpenDetails(){
       (sub ? '<div class="tw-fsub">' + esc(sub) + '</div>' : '') + '</div>';
   });
   var highHtml = (TW_DATA.high || []).map(function(h){
-    return '<div class="tw-hrow"><span class="tw-hid">' + esc(h.id) + '</span><div class="tw-hmain"><div>' + esc(h.text) + '</div>' +
-      (h.next ? '<div class="tw-hnext">下一步：' + esc(h.next) + '</div>' : '') + '</div><span class="tw-pill">' +
+    return '<div class="tw-hrow"><span class="tw-hid">' + esc(h.id) + '</span><div class="tw-hmain"><div>' + esc(h.text) + '</div></div><span class="tw-pill">' +
       esc(h.due || (h.blocked ? '等材料' : '高优')) + '</span></div>';
   }).join('') || '<div class="tw-hint">没有高优任务。</div>';
   var ovHtml = '';
@@ -4548,7 +4591,7 @@ function twOpenDetails(){
   }
   var planHtml = plan.scheduled.length ? plan.scheduled.map(function(b){
     return '<div class="tw-hrow"><span class="tw-hid">' + twFmt(b.start) + '</span><div class="tw-hmain"><div>' + esc(b.task.title) +
-      '</div><div class="tw-hnext">' + esc(b.task.next || '') + '</div></div><span class="tw-pill">' + b.task.dur + ' 分</span></div>';
+      '</div></div><span class="tw-pill">' + b.task.dur + ' 分</span></div>';
   }).join('') : '<div class="tw-hint">现在没有排进今天的活。</div>';
   var rules = [
     ['整块 ≥30 分钟','先啃产出：语文现代文二、范文提纲、英语语法填空和四产品。'],
@@ -4568,7 +4611,7 @@ function twOpenDetails(){
       '<div class="tw-foot"><b>判断逻辑包</b>　' + esc(p.name || '') + ' · v' + esc(p.version || '') + '（' + esc(p.source || '') + '）<br><span class="tw-code">' + esc(p.formula || '') + '</span></div>' +
       '<div class="tw-foot"><b>日常变量</b>　' + (v.confirmed ? '已确认' : '默认（待你口述）') + ' · 收工 ' + esc(v.dayEnd || '') + ' · 每块之间喘 ' + esc(v.breakMinutes == null ? 10 : v.breakMinutes) + ' 分钟<br>' + esc(v.note || '') + '</div>' +
       '<div class="tw-foot"><b>赛博有机物</b>　' + (m.items == null ? '—' : m.items + ' 条') + (m.updated ? ' · 最近更新 ' + esc(m.updated) : '') + (m.note ? ' · ' + esc(m.note) : '') + '</div>' +
-      '<div class="tw-foot">数据生成于 ' + esc(TW_DATA.generatedAt || '') + '。拖动时间块不会改逻辑包，下次「按现在重排」会归位；窗口里打的勾只存在这台手机，点下面复制发我，我回写台账。</div>' +
+      '<div class="tw-foot">数据生成于 ' + esc(TW_DATA.generatedAt || '') + '。点「定下这件」后它会一直留在最前，超时也不自动往后排；窗口里打的勾只存在这台手机，点下面复制发我，我回写台账。</div>' +
       '<button class="prim" id="twCopy">复制今日进度</button>' +
       '<div class="tw-foot">界面壳：Planly（MIT License, © 2026 Daniil Kokorev）· 任务窗口层与判断逻辑包：大肥鱼</div>' +
     '</div>';
@@ -4590,8 +4633,14 @@ function twCopyProgress(){
   var now = new Date();
   var doneTasks = S.tasks.filter(function(t){ return t.id.indexOf('tw-') === 0 && t.done; }).map(function(t){ return t.title; });
   var plan = TW.plan || twBuildPlan();
+  var pinTitle = '';
+  if(TW.state.pin){
+    var pt = (TW_DATA.tasks || []).concat(TW.state.extras).filter(function(t){ return t.id === TW.state.pin.id; })[0];
+    pinTitle = pt ? pt.title : TW.state.pin.id;
+  }
   var lines = [
     '任务窗口 ' + TW_DATA.today + ' ' + twFmt(now),
+    '已定下：' + (pinTitle || '无'),
     '已完成（' + doneTasks.length + '）：' + (doneTasks.join('；') || '无'),
     '接下来排的：' + (plan.scheduled.map(function(b){ return b.task.title; }).join('；') || '无'),
     '没排下的：' + (plan.overflow.map(function(t){ return t.title; }).join('；') || '无')
@@ -4607,10 +4656,12 @@ function twHeroClick(e){
   var mb = e.target.closest && e.target.closest('[data-tw-mode]');
   if(mb){
     TW.state.mode = mb.getAttribute('data-tw-mode');
+    TW.state.pin = null;
     twSaveState();
     twReplan(TW_MODE_NOTE[TW.state.mode] || '换好了');
     return;
   }
+  if(e.target.closest && e.target.closest('#twPin')){ twTogglePin(); return; }
   if(e.target.closest && e.target.closest('#twDone')){
     var st = twHeroState();
     if(st.block) twMarkDone(st.block.task.id);
