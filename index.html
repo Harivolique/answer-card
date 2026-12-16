@@ -209,13 +209,9 @@ async function boot(){
   await loadPack();
   restoreQueue();
   if(D.started && D.day !== td()){ D.day = td(); D.elapsed = 0; D.gate = 0; resetClock(); saveDay(); }
-  let acked = false;
-  try{ acked = await checkAutoAck(); }catch(e){}
   if(D.started) resumeClock();
   if(D.started && D.i > 0 && QUEUE.length){ if(D.i >= (D.total || 0)) finish(); else render(); }
   else app.innerHTML = splash();
-  if(acked) setTimeout(function(){ try{ eggLine('今早的数据鱼已经收好了，本机已清空。'); }catch(e){} }, 400);
-  try{ setupMorning(); }catch(e){}
 }
 
 async function loadSRS(){
@@ -423,7 +419,8 @@ function splash(){
   ${clear ? '<div class="hint" style="margin:-8px 0 16px">今天到期的都清完了，剩下的在盒子里睡着。<br>想再练，就点下面这个——它会把全部题放出来。</div>' : ''}
   <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
   ${pk}
-  <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>`;
+  <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>
+  <div class="mini" id="saveinfo" style="margin-top:14px;text-align:center;line-height:1.6">${savedInfoHtml()}</div>`;
 }
 function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
 
@@ -588,12 +585,9 @@ function openSheet(){
     <div class="sec">开关</div>${chips('sound', [[true,'声音开'],[false,'声音关']])}
     <div class="sec">数据</div>
     <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
-    <div class="row"><button class="btn" style="font-size:15px;padding:12px" onclick="stashData()">暂存</button>
-    <button class="btn pri" style="font-size:15px;padding:12px" onclick="packAll()">全部打包发出</button></div>
-    <div class="row" style="margin-top:8px"><button class="btn" style="font-size:14px;padding:10px" onclick="setGhTok()">设网站令牌</button>
-    <button class="btn" style="font-size:14px;padding:10px" onclick="exportData()">导出今天</button>
-    <button class="btn" style="font-size:14px;padding:10px" onclick="resetDay()">清空今天</button></div>
-    <div id="dump"></div>
+    <div class="mini" style="margin-top:6px">${savedInfoHtml()}</div>
+    <div class="row"><button class="btn pri" style="font-size:15px;padding:12px" onclick="saveData(false)">保存数据（导出 md）</button>
+    <button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
   renderModList();
@@ -712,19 +706,17 @@ function pasteGo(){
 function bag(){
   return { day: td(), source: D.src || DSRC, rows: D.rows || [] };
 }
-/* ---------- 数据打包与发出 ---------- */
-const LS_STASH = 'stash-v1', LS_GH = 'gh-token-v1', LS_AUTO = 'auto-v1';
-function ghTok(){ try{ return localStorage.getItem(LS_GH) || ''; }catch(e){ return ''; } }
-function setGhTok(){
-  const t = prompt('GitHub 令牌（只对 answer-card 仓库有写权限的 fine-grained token）：', ghTok());
-  if(t !== null){ try{ localStorage.setItem(LS_GH, t.trim()); }catch(e){} }
-}
+/* ---------- 数据保存与导出（md，发 Files 给鱼） ---------- */
+const LS_STASH = 'stash-v1', LS_SAVES = 'saves-v1', LS_SAVED = 'savedrows-v1';
+function rowSig(r){ return String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0); }
+function getSaves(){ return get(LS_SAVES, []); }
+function rowSigSet(){ const a = get(LS_SAVED, []); const s = {}; a.forEach(function(k){ s[k] = 1; }); return s; }
 function allPendingRows(){
   const st = get(LS_STASH, []);
   const rows = [], seenRow = {};
   function addRows(list){
     (list || []).forEach(function(r){
-      const k = String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0);
+      const k = rowSig(r);
       if(seenRow[k]) return;
       seenRow[k] = 1; rows.push(r);
     });
@@ -733,180 +725,68 @@ function allPendingRows(){
   addRows(D && D.rows);
   return rows;
 }
-function rowsSig(rows){
-  if(!rows || !rows.length) return '';
-  const a = rows[0], b = rows[rows.length - 1];
-  return rows.length + '|' + (a.id || '') + '|' + (a.ts || 0) + '|' + (b.id || '') + '|' + (b.ts || 0);
-}
-function dataStamp(withSec){
-  const d = new Date();
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + (withSec ? pad2(d.getSeconds()) : '');
-}
-function putDropFile(name, txt){
-  const tok = ghTok();
-  if(!tok) return Promise.resolve({ ok: false, status: 0, why: 'no-token' });
-  const b64 = btoa(unescape(encodeURIComponent(txt)));
-  return fetch('https://api.github.com/repos/Harivolique/answer-card/contents/drop/' + encodeURIComponent(name), {
-    method: 'PUT',
-    headers: { 'Authorization': 'token ' + tok, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: '记忆数据 ' + name, content: b64 })
-  }).then(function(r){ return { ok: r.ok, status: r.status }; })
-    .catch(function(){ return { ok: false, status: 0, why: 'network' }; });
+function unsavedRows(){
+  const sig = rowSigSet();
+  return allPendingRows().filter(function(r){ return !sig[rowSig(r)]; });
 }
 function clearPendingData(){
   del(LS_STASH); del(LS_DAY);
   D = blankDay(); QUEUE = []; pending = null; undoStack = [];
 }
-function getAuto(){ return get(LS_AUTO, {}); }
-function stashData(){
-  const st = get(LS_STASH, []);
-  const rows = (D && D.rows) ? D.rows : [];
-  if(!rows.length){ alert('这一轮没有数据。'); return; }
-  st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
-  set(LS_STASH, st);
-  saveDay();
-  alert('已暂存 ' + rows.length + ' 条，进度还在本机。下次进来接着做；要发的时候点「全部打包发出」。');
-  closeSheet();
-  render();
+function savedInfoHtml(){
+  const sv = getSaves();
+  if(!sv.length) return '已保存 0 次 · 训练中点「保存数据」会导出 md 到「文件」的下载里';
+  const tail = sv.slice(-6).map(function(x){ return x.day.slice(5) + ' 第' + x.seq + '次 · ' + x.n + ' 条'; }).join(' ｜ ');
+  return '已保存 ' + sv.length + ' 次：' + tail;
 }
-function packAll(){
-  const rows = allPendingRows();
-  if(!rows.length){ alert('现在没有可打包的数据。'); return; }
-  const payload = { v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows };
-  const txt = JSON.stringify(payload);
-  const name = '记忆数据-五科-全量-' + dataStamp(false) + '.json';
+function dataStamp(withSec){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + (withSec ? pad2(d.getSeconds()) : '');
+}
+function saveMdText(day, seq, rows){
+  const payload = { v: 2, day: day, seq: seq, sentAt: new Date().toISOString(), rows: rows };
+  return '---\n' +
+    'type: 记忆数据\n' +
+    'date: ' + day + '\n' +
+    'seq: ' + seq + '\n' +
+    'rows: ' + rows.length + '\n' +
+    '---\n\n' +
+    '# 记忆数据 · ' + day + ' · 第' + seq + '次\n\n' +
+    '- 条数：' + rows.length + '\n' +
+    '- 导出时间：' + dataStamp(true) + '\n\n' +
+    '```json\n' + JSON.stringify(payload) + '\n```\n';
+}
+function saveData(goHome){
+  const rows = unsavedRows();
+  if(!rows.length){ alert('没有新的训练数据要保存。'); return; }
+  const sv = getSaves();
+  const day = td();
+  let seq = 1;
+  sv.forEach(function(x){ if(x.day === day && x.seq >= seq) seq = x.seq + 1; });
+  const name = '记忆数据-' + day + '-第' + seq + '次.md';
+  const txt = saveMdText(day, seq, rows);
   try{
-    const blob = new Blob([txt], { type: 'application/json' });
+    const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} }, 2000);
   }catch(e){}
-  if(ghTok()){
-    putDropFile(name, txt).then(function(res){
-      if(res.ok) alert('已发出：' + name + '\n已下载到本机，同时传到网站 drop/。');
-      else alert('已下载：' + name + '\n传网站失败（' + res.status + '），把下载的文件发给鱼。');
-    });
-  } else {
-    alert('已下载：' + name + '\n没填网站令牌，这个文件需要你从「文件」发给鱼。');
-  }
-  del(LS_STASH); del(LS_DAY);
-  D = blankDay(); QUEUE = [];
-  closeSheet(); render();
-}
-/* ---------- 每天 5:35 自动上传、6:10 后提示处理积累数据 ---------- */
-let AUTO_BUSY = false, MORNING_TIMERS = false, PENDING_PROMPT_OPEN = false;
-async function autoUploadIfDue(){
-  if(AUTO_BUSY) return;
-  const now = new Date();
-  if(now.getHours() * 60 + now.getMinutes() < 5 * 60 + 35) return;
-  const st = getAuto();
-  if(st.day === td() && (st.status === 'uploaded' || st.status === 'acked')) return;
-  const rows = allPendingRows();
-  if(!rows.length) return;
-  AUTO_BUSY = true;
-  const name = '记忆数据-五科-全量-' + dataStamp(true) + '-自动.json';
-  const txt = JSON.stringify({ v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows });
-  const res = await putDropFile(name, txt);
-  AUTO_BUSY = false;
-  if(res.ok){
-    set(LS_AUTO, { day: td(), file: name, rowsKey: rowsSig(rows), uploadedAt: Date.now(), status: 'uploaded' });
-    try{ eggLine('今早数据已自动上传 ' + rows.length + ' 条，等鱼收。'); }catch(e){}
-  }
-}
-async function checkAutoAck(){
-  const st = getAuto();
-  if(st.status !== 'uploaded' || !st.file) return false;
-  try{
-    const ack = await fetchJson('drop-ack.json');
-    const handled = ack.handled || [];
-    if(handled.indexOf(st.file) >= 0){
-      const rows = allPendingRows();
-      if(!rows.length || rowsSig(rows) === st.rowsKey){
-        clearPendingData();
-        set(LS_AUTO, Object.assign({}, st, { status: 'acked', ackedAt: Date.now() }));
-        return true;
-      }
-    }
-  }catch(e){}
-  return false;
-}
-function closePendingPrompt(){
-  const d = document.getElementById('pendbox');
-  if(d) d.remove();
-  PENDING_PROMPT_OPEN = false;
-}
-function openPendingPrompt(rows, uploaded){
-  if(PENDING_PROMPT_OPEN) return;
-  PENDING_PROMPT_OPEN = true;
-  const d = document.createElement('div');
-  d.id = 'pendbox';
-  d.style.cssText = 'position:fixed;inset:0;background:rgba(35,31,25,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px';
-  d.innerHTML = '<div style="background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;width:100%;max-width:560px">' +
-    '<div class="sec">积累数据</div>' +
-    '<div style="font-size:15px;line-height:1.7;color:var(--ink)">本机还留着 <b>' + rows.length + '</b> 条评分数据。' +
-    (uploaded ? '今早已自动上传，但还没收到鱼的处理回执。' : '还没上传。') + '</div>' +
-    '<div class="row" style="margin-top:12px"><button class="btn pri" onclick="pendingReupload()">再次上传</button>' +
-    '<button class="btn" onclick="pendingClear()">清除积累数据</button></div>' +
-    '<button class="btn ghost" style="margin-top:8px" onclick="closePendingPrompt()">先留着，下次登录再问</button></div>';
-  document.body.appendChild(d);
-}
-function pendingClear(){
-  if(!confirm('确定清除本机积累的评分数据吗？清除后不能恢复。')) return;
-  closePendingPrompt();
-  clearPendingData();
-  closeSheet();
-  app.innerHTML = splash();
-  alert('已清空本机积累数据。');
-}
-async function pendingReupload(){
-  const rows = allPendingRows();
-  if(!rows.length){ closePendingPrompt(); return; }
-  const name = '记忆数据-五科-全量-' + dataStamp(true) + '.json';
-  const txt = JSON.stringify({ v: 2, day: td(), sentAt: new Date().toISOString(), rows: rows });
-  const res = await putDropFile(name, txt);
-  if(res.ok){
-    closePendingPrompt();
-    clearPendingData();
-    closeSheet();
+  const sig = rowSigSet();
+  rows.forEach(function(r){ sig[rowSig(r)] = 1; });
+  set(LS_SAVED, Object.keys(sig));
+  sv.push({ day: day, seq: seq, at: Date.now(), n: rows.length, file: name });
+  set(LS_SAVES, sv);
+  del(LS_STASH);
+  saveDay();
+  setTimeout(function(){ alert('已保存：' + name + '\n共 ' + rows.length + ' 条，文件在「文件」的下载里；把这份 md 发给鱼就行。'); }, 120);
+  if(goHome){
+    clearTimers(); pauseClock();
+    pending = null; quitBack = null; undoStack = []; QUEUE = [];
     app.innerHTML = splash();
-    alert('已再次上传 ' + rows.length + ' 条，并清空本机积累数据。');
   } else {
-    alert('上传失败' + (res.why === 'no-token' ? '：还没设网站令牌' : ('（' + (res.status || '网络') + '）')) + '，数据还在本机。');
+    closeSheet();
+    if(D.started && D.i >= (D.total || 0)) finish(); else if(D.started) render(); else app.innerHTML = splash();
   }
-}
-async function checkMorningPending(){
-  const now = new Date();
-  if(now.getHours() * 60 + now.getMinutes() < 6 * 60 + 10) return;
-  if(PENDING_PROMPT_OPEN) return;
-  if(await checkAutoAck()){
-    try{ eggLine('今早的数据鱼已经收好了，本机已清空。'); }catch(e){}
-    return;
-  }
-  const rows = allPendingRows();
-  if(!rows.length) return;
-  const st = getAuto();
-  openPendingPrompt(rows, st.status === 'uploaded' && st.day === td());
-}
-function msToTime(h, m){
-  const n = new Date();
-  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), h, m, 0, 0);
-  if(t <= n) t.setDate(t.getDate() + 1);
-  return t - n;
-}
-function scheduleDaily(h, m, fn){
-  setTimeout(function(){ try{ fn(); }catch(e){} scheduleDaily(h, m, fn); }, msToTime(h, m));
-}
-function setupMorning(){
-  autoUploadIfDue().then(function(){ setTimeout(checkMorningPending, 500); });
-  if(!MORNING_TIMERS){
-    MORNING_TIMERS = true;
-    scheduleDaily(5, 35, autoUploadIfDue);
-    scheduleDaily(6, 10, function(){ checkAutoAck().then(function(ok){ if(ok) app.innerHTML = splash(); checkMorningPending(); }); });
-  }
-}
-function exportData(){
-  const box = document.getElementById('dump');
-  if(!box) return;
-  box.innerHTML = '<div class="sec">导出（整段复制）</div><textarea>' + esc(JSON.stringify(bag())) + '</textarea>';
 }
 
 /* ---------- 做题 ---------- */
@@ -1082,10 +962,9 @@ function finish(){
     '<div class="kv"><span>没记住（1—6）</span><b class="no">' + weak + '</b></div>' +
     '<div class="kv"><span>平均自评</span><b>' + avg + '</b></div>' +
     '<div class="kv"><span>用时</span><b>' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超 ' + Math.floor(over / 60) + ' 分）' : '') + '</b></div>' +
-    '<p class="hint" style="margin-top:18px">练完了，把数据收一收，发给鱼。</p>' +
-    '<div class="row"><button class="btn" onclick="stashData()">暂存</button><button class="btn pri" onclick="packAll()">全部打包发出</button></div>' +
-    '<textarea id="out" style="display:none">' + esc(JSON.stringify(bag())) + '</textarea>' +
-    '<div class="row" style="margin-top:10px"><button class="btn" onclick="copyOut()">复制今天</button><button class="btn" onclick="resetDay()">清空今天</button></div>' +
+    '<p class="hint" style="margin-top:18px">练完了，点「保存数据」导出 md，发给鱼就行。</p>' +
+    '<button class="btn pri" onclick="saveData(false)">保存数据（导出 md）</button>' +
+    '<div class="row" style="margin-top:10px"><button class="btn" onclick="resetDay()">清空今天</button></div>' +
     ((D.wrong || []).length ? '<button class="btn" style="margin-top:12px" onclick="retryWrong()">再练错的 ' + D.wrong.length + ' 张</button>' : '') +
     '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>' +
     (undoStack.length ? '<button class="btn ghost" onclick="undoLast()">撤销上一张</button>' : '');
@@ -1106,8 +985,9 @@ function quitSheet(){
   clearTimers(); pauseClock();
   quitBack = app.innerHTML;
   app.innerHTML = '<h1>先停一下？</h1>' +
-    '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想从零再开，就选清空。</p>' +
-    '<button class="btn pri" onclick="backHome(true)">保留进度，回主界面</button>' +
+    '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想带着数据走，就点「保存数据」；想从零再开，就选清空。</p>' +
+    '<button class="btn pri" onclick="saveData(true)">保存数据，先走（导出 md）</button>' +
+    '<button class="btn" onclick="backHome(true)">保留进度，回主界面</button>' +
     '<button class="btn" onclick="backHome(false)">清空今天的进度，回主界面</button>' +
     '<button class="btn ghost" onclick="quitCancel()">取消，继续做</button>';
 }
