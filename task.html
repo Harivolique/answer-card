@@ -2045,7 +2045,7 @@ var WD=(function(){
   return out;
 })();
 var KEEP_DAYS=14;
-var BUILD='12-17 11:42'; if(BUILD.charAt(0)==='_') BUILD='dev';
+var BUILD='12-17 12:18'; if(BUILD.charAt(0)==='_') BUILD='dev';
 function isApp(){return !!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
 var PRI=[{n:tr('Низкий'),c:'var(--gray)'},{n:tr('Средний'),c:'var(--accent)'},
          {n:tr('Высокий'),c:'var(--orange)'},{n:tr('Срочно'),c:'var(--red)'}];
@@ -2171,7 +2171,15 @@ function dayMax(){return S.settings.dayEnd*60;}
 /* ---------- selectors ---------- */
 function isSched(t){return !!t.date && typeof t.start==='number';}
 function onDay(d){return S.tasks.filter(function(t){return !t.done&&isSched(t)&&t.date===d;}).sort(function(a,b){return a.start-b.start||a.dur-b.dur;});}
-function dayAll(d){var l=onDay(d), done=S.tasks.filter(function(t){return t.done&&isSched(t)&&t.date===d;});
+function dayAll(d){
+  var l=onDay(d), day0=fromISO(d).getTime();
+  var done=S.tasks.filter(function(t){return t.done&&isSched(t)&&t.date===d;}).map(function(t){
+    if(String(t.id||'').indexOf('tw-')===0 && t.doneAt){
+      var m=Math.round((t.doneAt-day0)/60000);
+      if(m>=0){ var c={}; for(var k in t) c[k]=t[k]; c.start=m; c.dur=0; c._doneAt=m; return c; }
+    }
+    return t;
+  });
   return done.length?l.concat(done).sort(function(a,b){return a.start-b.start||a.dur-b.dur;}):l;}
 function backlogList(){return S.tasks.filter(function(t){return !t.done&&!isSched(t);}).sort(function(a,b){return b.pri-a.pri||a.ord-b.ord;});}
 /* у папок есть свой порядок; у старых записей его не было — проставляем по текущему виду */
@@ -2411,14 +2419,15 @@ var CHEV='<button class="more" data-act="more" aria-label="'+tr('Показат�
   '"><span class="mgrab"><svg viewBox="0 0 24 8"><path d="M2 2l10 4 10-4"/></svg></span></button>';
 function blockHTML(t,l){
   l=l||{i:0,n:1};
-  var top=(t.start-dayMin())*pxMin(), h=Math.max(t.dur*pxMin(),20);
+  var isDp=!!(t.done && t.dur===0);
+  var top=(t.start-dayMin())*pxMin(), h=isDp?20:Math.max(t.dur*pxMin(),20);
   var w=(100/l.n), left='calc(var(--gutter) + (100% - var(--gutter)) * '+(l.i*w/100)+')';
   var width='calc((100% - var(--gutter)) * '+(w/100)+' - 4px)';
   var short=h<44;
   return '<div class="block'+(short?' short':'')+(t.done?' done':'')+(t.pri===URGENT?' urgent':'')+'" data-id="'+t.id+'" '+
     'style="top:'+top+'px;height:'+h+'px;left:'+left+';width:'+width+';--bar:'+PRI[t.pri].c+'">'+
     '<div class="bt">'+esc(t.title||tr('Без названия'))+'</div>'+
-    '<div class="bm">'+hhmm(t.start)+(short?'':' – '+hhmm(t.start+t.dur)+' · '+durStr(t.dur))+(t.seriesId?' ↻':'')+'</div>'+
+    '<div class="bm">'+(isDp?('完成 '+hhmm(t.start)):(hhmm(t.start)+(short?'':' – '+hhmm(t.start+t.dur)+' · '+durStr(t.dur))+(t.seriesId?' ↻':'')))+'</div>'+
     '<button class="bchk" data-act="done" aria-label="'+tr('Выполнено')+'"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>'+
     CHEV+'<div class="rz"></div></div>';
 }
@@ -2446,11 +2455,12 @@ function gapHTML(a,b){
     durStr(b-a)+' '+tr('свободно')+'<span class="ln"></span></button>';
 }
 function rowHTML(t,over){
+  var isDp=!!(t.done && t.dur===0);
   return '<div class="drow'+(t.done?' done':'')+(t.pri===URGENT?' urgent':'')+'" data-id="'+t.id+'" role="button" tabindex="0" style="--bar:'+PRI[t.pri].c+'">'+
-    '<span class="tm"><b>'+hhmm(t.start)+'</b><span>'+hhmm(t.start+t.dur)+'</span></span>'+
+    '<span class="tm">'+(isDp?('<b>'+hhmm(t.start)+'</b><span>完成</span>'):('<b>'+hhmm(t.start)+'</b><span>'+hhmm(t.start+t.dur)+'</span>'))+'</span>'+
     '<span class="bar"></span>'+
     '<span class="dc"><span class="dt">'+esc(t.title||tr('Без названия'))+'</span>'+
-    '<span class="dm">'+durStr(t.dur)+(t.seriesId?' · ↻ '+tr('повтор'):'')+(t.folder?' · '+esc(folderName(t.folder)):'')+(over?' · <em>'+tr('пересечение')+'</em>':'')+(t.note?' · '+tr('есть заметка'):'')+'</span>'+
+    '<span class="dm">'+(isDp?'已完成':durStr(t.dur))+(t.seriesId?' · ↻ '+tr('повтор'):'')+(t.folder?' · '+esc(folderName(t.folder)):'')+(over?' · <em>'+tr('пересечение')+'</em>':'')+(t.note?' · '+tr('есть заметка'):'')+'</span>'+
     (t.note?'<span class="nx">'+esc(t.note)+'</span>':'')+'</span>'+
     CHEV+
     '<button class="rchk" data-act="done" aria-label="'+tr('Выполнено')+'"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button></div>';
@@ -4034,22 +4044,28 @@ function renderSyncBox(box){
 var updateFound=false;
 function checkUpdate(){
   if(updateFound||BUILD==='dev') return;
-  fetch(new URL('version.txt',location.href).toString(),{cache:'no-store'})
+  fetch(new URL('task.html?live='+Date.now(),location.href).toString(),{cache:'no-store'})
     .then(function(r){ return r.ok?r.text():null; })
-    .then(function(v){
-      if(!v) return;
-      v=v.trim();
-      if(v && v!==BUILD){
-        updateFound=true;
-        var el=document.createElement('div');
-        el.className='toast'; el.id='toast';
-        el.innerHTML='<span>'+tr('Новая версия')+' '+esc(v)+'</span><button id="tUpd">'+tr('Обновить')+'</button>';
-        var old=$('#toast'); if(old) old.remove();
+    .then(function(txt){
+      if(!txt) return;
+      var m=/var TW_DATA = (\{[\s\S]*?\});\s*\nvar TW_STATE_KEY/.exec(txt);
+      if(!m) return;
+      var nd=null; try{ nd=JSON.parse(m[1]); }catch(e){ return; }
+      if(!nd || !nd.generatedAt || !TW_DATA || nd.generatedAt===TW_DATA.generatedAt) return;
+      updateFound=true;
+      var busy = sheetEl || TW.busy || (document.activeElement && (document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA'||document.activeElement.isContentEditable));
+      var el=document.createElement('div'); el.className='toast'; el.id='toast';
+      var old0=$('#toast'); if(old0) old0.remove();
+      if(!busy){
+        el.innerHTML='<span>页面已更新，正在换上</span>';
+        document.body.appendChild(el);
+        setTimeout(function(){ location.reload(); },900);
+      }else{
+        el.innerHTML='<span>页面已更新</span><button id="tUpd">刷新</button>';
         document.body.appendChild(el);
         $('#tUpd').addEventListener('click',function(){ location.reload(); });
       }
-    })
-    .catch(function(){});
+    }).catch(function(){});
 }
 
 /* ---------- theme / views / nav ---------- */
@@ -4179,7 +4195,7 @@ window.addEventListener('focus',function(){
    Planly 是 MIT License（© 2026 Daniil Kokorev）。这里只加：页首「现在做这一件」、
    判断逻辑包 v1（Taskwarrior urgency 改写 + 时段适配）、情况切换、急事语音维护、
    窗口详情（固定任务 / 高优 / 规则 / 页脚 / 复制进度）。数据来自 window.__TW_DATA__。 */
-var TW_DATA = {"generatedAt":"2026-12-17 11:42","planAnchor":"11:20","today":"2026-12-17","dateLabel":"周四 · 12-17","countdown":172,"vars":{"confirmed":true,"dayEnd":"00:00","breakMinutes":10,"note":"常规周历（周四）：不能做事的时间段记成障碍块，能做事的空着；这是预测与记录，不是硬限制。睡前时间 00:00。","variables":{"wake":"周一/二/三/五 06:00；其余按常规（待补）","school":"周一 08:30–11:50 上课；周二至周五 07:40–11:50 自由支配，不设上课（有考试/特殊情况另说）","training":"周一至周五 14:05–18:30","sleep":"次日 6:00 起则 00:00 准备睡，否则 01:00","home":"周六约 15:30 到家","anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配 + 必做保底","source":"Taskwarrior urgency 公式改写","version":"1.3","formula":"score = 必做(日记/记忆训练)+100 + 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15 + 截止紧张度(已截止18 / 今天15 / 明天9 / 3天内6 / 7天内3)；时间紧时记忆训练可缩到 10 分钟（只练 1 个阈值包）但不被跳过；不可用时间块（睡觉除外）允许一件任务压进去，下一件从块后起"},"tasks":[{"id":"N-16","title":"语文 · 三篇范文提纲提取（第二遍）","sub":"三篇作文范文 · 第二次写提纲","dur":20,"priority":"H","kind":"deep","creative":true,"must":true,"due":"2026-12-17"},{"id":"N-11","title":"数学 · 杨浦卷 · 全卷订正","sub":"先改第 19 题 · 20 分钟","dur":20,"priority":"M","kind":"deep","creative":true},{"id":"N-12","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late","must":true,"minDur":10},{"id":"N-13","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late","must":true,"minDur":10},{"id":"N-14","title":"一模考 · 整体报告","sub":"5～10 分钟 · 今晚必须完成","dur":10,"priority":"H","kind":"light","creative":false},{"id":"N-15","title":"语文 · 53分作文改到60分以上A类文","sub":"把自己写过的53分文章改成60分以上的A类文","dur":30,"priority":"H","kind":"deep","creative":true,"due":"2026-12-17"},{"id":"F1-2026-12-17-1","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 1/5","sub":"每日固定 · 第 1 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false,"front":true,"noBreak":true},{"id":"F1-2026-12-17-2","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 2/5","sub":"每日固定 · 第 2 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false,"front":true},{"id":"F1-2026-12-17-3","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 3/5","sub":"每日固定 · 第 3 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F1-2026-12-17-4","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 4/5","sub":"每日固定 · 第 4 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F1-2026-12-17-5","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 5/5","sub":"每日固定 · 第 5 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F2-2026-12-17","fixedId":"F2","fixedDate":"2026-12-17","title":"固定 · 英语 · 词汇","sub":"每日固定 · 多义词与词组背诵","dur":15,"priority":"M","kind":"rote","creative":false,"age":15,"must":false},{"id":"F3-2026-12-17-1","fixedId":"F3","fixedDate":"2026-12-17","title":"固定 · 语文 · 阅读 1/2","sub":"每日固定 · 第 1 篇 · 约 20 分钟（每 2 篇折 1 天）","dur":20,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F3-2026-12-17-2","fixedId":"F3","fixedDate":"2026-12-17","title":"固定 · 语文 · 阅读 2/2","sub":"每日固定 · 第 2 篇 · 约 20 分钟（每 2 篇折 1 天）","dur":20,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F4-2026-12-17","fixedId":"F4","fixedDate":"2026-12-17","title":"固定 · 日记","sub":"每日固定 · 提交给神界","dur":10,"priority":"M","kind":"light","creative":false,"age":1,"must":true,"when":"last"}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":15,"doneToday":false,"pieces":1,"quota":5,"owed":74},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":15,"doneToday":false,"pieces":0,"quota":0,"owed":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":15,"doneToday":false,"pieces":0,"quota":2,"owed":30},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0,"owed":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","note":"原套模板并入；从今天起按语文、英语、数学、政治四科盘点位置/格式/互链，先出盘点清单，等他 zip；回包保持原目录并附复核清单","due":"等材料","blocked":true},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","note":"先写 3 条新回答结构样本给他挑；原 T-0151 并入；回答结构按最底层 persona prefix 重做（现结构「结论＋几条」他不满意）；口癖与配图触发放进规则；整只鱼美化/人格化插件由他自己挑","due":"9 天","blocked":false},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","note":"先按精讲改第 19 题（20 分钟）；19–21 精讲已出；九题的做法他去问老师；其余照精讲逐题改","due":"11 天","blocked":false},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","note":"原 T-0085 并入；宝山卷三处等他拍答案；现代文一第4题等口径","due":"等材料","blocked":true},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","note":"原 T-0111、T-0133 并入；第二章体系他不满意，回响暂挂；日记/情报待完善项等他排，逐项并入","due":"等材料","blocked":true},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","note":"按实验推进、成熟后再项目化；等第一条“动作+线索”，不铺重系统；与 LEX 分开，不生硬整合","due":"等材料","blocked":true},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","note":"等他把卷面、参考答案、自己答案发来；收到后先留底，再按模板做产品","due":"等材料","blocked":true}],"archive":[{"id":"T-0160","verb":"改","text":"记忆机器 · 体系内触发与混合类 Anki 重做与规划","note":"2026-12-16 已撤下触发/混合 106 模块 8,630 张，保留 86 模块 9,338 张；全量备份在 .work/bank-全量-2026-12-16.json；重做规划见 products/00-总表/记忆训练/规划-触发与混合类Anki重做-2026-12-16.md；等点卯后推进","due":"2 天","blocked":false},{"id":"T-0154","verb":"整","text":"OBS 库 · 文件夹与题库全换新","note":"高考包已交付（2798 文件 zip：知识体系/资料/题库三层，断链 0），等他导回 obs；内容模块已随 10903 张卡上线","due":"4 天","blocked":false},{"id":"T-0102","verb":"接","text":"LEX · 定义与接入","note":"已读《第二次学习数字化》说明：pLEX/tLEX（teLEX、e²LEX），以实验思维为统筹；按他新口径暂不生硬整合，等部分内容优化后再接","due":"10 天","blocked":false},{"id":"T-0095","verb":"出","text":"语法填空 · 反向题","note":"没动，等一句「出」","due":"归档 12-14","blocked":false},{"id":"T-0115","verb":"出","text":"各科老师·行事原则 · 个人用，不进同学窗","note":"骨架已出（每科三行），等他给老师信息","due":"10 天","blocked":false},{"id":"T-0112","verb":"出","text":"数学复习 · 复数·二项式·立体几何·数列","note":"四块已定，他自己翻笔记，我不动手","due":"10 天","blocked":false},{"id":"T-0123","verb":"誊","text":"作文 · 800字·十五分钟内誊完","note":"纸上誊写，等他有空","due":"10 天","blocked":false},{"id":"T-0087","verb":"改","text":"综评自述 · 定稿并填表","note":"初稿在，等字数上限与登录","due":"16 天","blocked":false},{"id":"T-0096","verb":"改","text":"数学解析 · 范围待定","note":"延后，范围他没点","due":"19 天","blocked":false},{"id":"T-0099","verb":"出","text":"社交人卡 · 五人试点","note":"没动，等他说开","due":"19 天","blocked":false},{"id":"T-0106","verb":"改","text":"文件体系 · 阶段2换投影（考后）","note":"阶段0/1 已完，阶段2 等一模后","due":"10 天","blocked":false},{"id":"T-0107","verb":"校","text":"字段待核 · 88 件","note":"88 件已列清单，等他过一遍","due":"10 天","blocked":false},{"id":"T-0110","verb":"出","text":"政治卷 · 一张","note":"一张没写，他说等下写","due":"10 天","blocked":false},{"id":"T-0119","verb":"出","text":"语文作文 · 一篇·细节待他想起来","note":"细节他还没想起，不催","due":"10 天","blocked":false},{"id":"T-0122","verb":"收","text":"小说素材整合 · WPS最近里找小说文件·拷进工作区·再整合","note":"12-02 夜在 Recent 与个人空间里没找到，等他指路（后期项目）","due":"10 天","blocked":false},{"id":"T-0135","verb":"改","text":"语文现代文一 · 一篇完整订正＋数据化","note":"","due":"10 天","blocked":false},{"id":"T-0137","verb":"出","text":"语文数学例题 · 周五那一批·周六做","note":"","due":"10 天","blocked":false},{"id":"T-0086","verb":"出","text":"每日填词 · 定时推送","note":"内容排好，等一句「开」","due":"10 天","blocked":false},{"id":"T-0150","verb":"整","text":"GitHub 与共享窗 · 仓库整理·共享窗上线","note":"共享窗开工单已出（放在 /answer-card/share/），等他回「开」；GitHub 仓库经营并入该件；高优满员暂归归档","due":"10 天","blocked":false},{"id":"T-0158","verb":"改","text":"产品模板 · 语英数·内容不受模板限制","note":"语、英、数模板长相相近，但内容有时被模板限制；归档待办，等以后松模板","due":"2 天","blocked":false}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-17"},"dayBlocks":[{"id":"blk-05","s":"08:35","e":"09:20","smin":515,"emin":560,"kind":"obstacle","label":"语文作文课","source":"例外"},{"id":"blk-06","s":"09:20","e":"10:10","smin":560,"emin":610,"kind":"obstacle","label":"语文作文课（含课间）","source":"例外"},{"id":"blk-07","s":"10:46","e":"11:04","smin":646,"emin":664,"kind":"obstacle","label":"休息一下","source":"例外"},{"id":"blk-01","s":"11:50","e":"12:40","smin":710,"emin":760,"kind":"obstacle","label":"午饭 / 课间","source":"周历"},{"id":"blk-02","s":"14:05","e":"18:30","smin":845,"emin":1110,"kind":"obstacle","label":"训练","source":"周历"},{"id":"blk-03","s":"19:15","e":"19:40","smin":1155,"emin":1180,"kind":"paper","label":"教练可能来看 · 只做纸质","source":"周历"},{"id":"blk-04","s":"20:45","e":"21:45","smin":1245,"emin":1305,"kind":"paper","label":"可能有查房 · 只做纸质","source":"周历"}],"bedtime":"00:00","dayKey":"thu","dayName":"周四","wake6Days":["fri","mon","tue","wed"],"tomorrowWake6":true,"newDayCutoff":"05:05","weeklyNote":"这是预测与记录用的常规周历，不是硬限制：不能做事的时间段记成障碍块，能做事的空着；特殊日子写 tasks/今日例外.json。"};
+var TW_DATA = {"generatedAt":"2026-12-17 12:18","planAnchor":"11:20","today":"2026-12-17","dateLabel":"周四 · 12-17","countdown":172,"vars":{"confirmed":true,"dayEnd":"00:00","breakMinutes":10,"note":"常规周历（周四）：不能做事的时间段记成障碍块，能做事的空着；这是预测与记录，不是硬限制。睡前时间 00:00。","variables":{"wake":"周一/二/三/五 06:00；其余按常规（待补）","school":"周一 08:30–11:50 上课；周二至周五 07:40–11:50 自由支配，不设上课（有考试/特殊情况另说）","training":"周一至周五 14:05–18:30","sleep":"次日 6:00 起则 00:00 准备睡，否则 01:00","home":"周六约 15:30 到家","anchors":[]}},"policy":{"id":"urgency-v1","name":"紧迫度 + 时段适配 + 必做保底","source":"Taskwarrior urgency 公式改写","version":"1.3","formula":"score = 必做(日记/记忆训练)+100 + 优先级(高6 / 中3.9 / 低1.8) + 固定欠账最多2 + 时段(22点后给复习+2、之前-8) + 情况适配 + 加急15 + 截止紧张度(已截止18 / 今天15 / 明天9 / 3天内6 / 7天内3)；时间紧时记忆训练可缩到 10 分钟（只练 1 个阈值包）但不被跳过；不可用时间块（睡觉除外）允许一件任务压进去，下一件从块后起"},"tasks":[{"id":"N-16","title":"语文 · 三篇范文提纲提取（第二遍）","sub":"三篇作文范文 · 第二次写提纲","dur":20,"priority":"H","kind":"deep","creative":true,"must":true,"due":"2026-12-17"},{"id":"N-11","title":"数学 · 杨浦卷 · 全卷订正","sub":"先改第 19 题 · 20 分钟","dur":20,"priority":"M","kind":"deep","creative":true},{"id":"N-12","title":"赛博有机物 · 数学公式","sub":"记忆机器 · 数学公式","dur":15,"priority":"M","kind":"memory","creative":false,"when":"late","must":true,"minDur":10},{"id":"N-13","title":"赛博有机物 · 英语单词","sub":"记忆机器 · 英语词汇","dur":20,"priority":"M","kind":"memory","creative":false,"when":"late","must":true,"minDur":10},{"id":"N-14","title":"一模考 · 整体报告","sub":"5～10 分钟 · 今晚必须完成","dur":10,"priority":"H","kind":"light","creative":false},{"id":"N-15","title":"语文 · 53分作文改到60分以上A类文","sub":"把自己写过的53分文章改成60分以上的A类文","dur":30,"priority":"H","kind":"deep","creative":true,"due":"2026-12-17"},{"id":"F1-2026-12-17-1","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 1/5","sub":"每日固定 · 第 1 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false,"front":true,"noBreak":true},{"id":"F1-2026-12-17-2","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 2/5","sub":"每日固定 · 第 2 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false,"front":true},{"id":"F1-2026-12-17-3","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 3/5","sub":"每日固定 · 第 3 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F1-2026-12-17-4","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 4/5","sub":"每日固定 · 第 4 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F1-2026-12-17-5","fixedId":"F1","fixedDate":"2026-12-17","title":"固定 · 英语 · 阅读 5/5","sub":"每日固定 · 第 5 篇 · 约 15 分钟（每 5 篇折 1 天）","dur":15,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F2-2026-12-17","fixedId":"F2","fixedDate":"2026-12-17","title":"固定 · 英语 · 词汇","sub":"每日固定 · 多义词与词组背诵","dur":15,"priority":"M","kind":"rote","creative":false,"age":15,"must":false},{"id":"F3-2026-12-17-1","fixedId":"F3","fixedDate":"2026-12-17","title":"固定 · 语文 · 阅读 1/2","sub":"每日固定 · 第 1 篇 · 约 20 分钟（每 2 篇折 1 天）","dur":20,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F3-2026-12-17-2","fixedId":"F3","fixedDate":"2026-12-17","title":"固定 · 语文 · 阅读 2/2","sub":"每日固定 · 第 2 篇 · 约 20 分钟（每 2 篇折 1 天）","dur":20,"priority":"M","kind":"deep","creative":true,"age":15,"must":false},{"id":"F4-2026-12-17","fixedId":"F4","fixedDate":"2026-12-17","title":"固定 · 日记","sub":"每日固定 · 提交给神界","dur":10,"priority":"M","kind":"light","creative":false,"age":1,"must":true,"when":"last"}],"fixed":[{"id":"F1","subj":"英语","what":"阅读（广义）：每 5 篇算 1 天","debt":15,"doneToday":false,"pieces":1,"quota":5,"owed":74},{"id":"F2","subj":"英语","what":"词汇（多义词）与词组背诵","debt":15,"doneToday":false,"pieces":0,"quota":0,"owed":0},{"id":"F3","subj":"语文","what":"阅读（广义）：每 2 篇算 1 天","debt":15,"doneToday":false,"pieces":0,"quota":2,"owed":30},{"id":"F4","subj":"日记","what":"提交给神界（日记合流）","debt":1,"doneToday":false,"pieces":0,"quota":0,"owed":0}],"high":[{"id":"T-0114","verb":"改","text":"全部产品 · 四科笔记复核·模板化·互链","note":"原套模板并入；从今天起按语文、英语、数学、政治四科盘点位置/格式/互链，先出盘点清单，等他 zip；回包保持原目录并附复核清单","due":"等材料","blocked":true},{"id":"T-0152","verb":"改","text":"人格与应答 · 回答结构·口癖·配图·美化","note":"先写 3 条新回答结构样本给他挑；原 T-0151 并入；回答结构按最底层 persona prefix 重做（现结构「结论＋几条」他不满意）；口癖与配图触发放进规则；整只鱼美化/人格化插件由他自己挑","due":"9 天","blocked":false},{"id":"T-0113","verb":"改","text":"数学杨浦卷 · 全卷订正（含九题问老师）","note":"先按精讲改第 19 题（20 分钟）；19–21 精讲已出；九题的做法他去问老师；其余照精讲逐题改","due":"11 天","blocked":false},{"id":"T-0090","verb":"校","text":"待核答案 · 宝山卷三处·语文现代文一第4题","note":"原 T-0085 并入；宝山卷三处等他拍答案；现代文一第4题等口径","due":"等材料","blocked":true},{"id":"T-0155","verb":"改","text":"形而上·日记·情报 · 待完善项归并","note":"原 T-0111、T-0133 并入；第二章体系他不满意，回响暂挂；日记/情报待完善项等他排，逐项并入","due":"等材料","blocked":true},{"id":"T-0156","verb":"出","text":"驯化实验 · 动力体系·线索触发动作","note":"按实验推进、成熟后再项目化；等第一条“动作+线索”，不铺重系统；与 LEX 分开，不生硬整合","due":"等材料","blocked":true},{"id":"T-0159","verb":"收","text":"政治一模卷 · 卷面·参考答案·自己答案归档与产品制作","note":"等他把卷面、参考答案、自己答案发来；收到后先留底，再按模板做产品","due":"等材料","blocked":true}],"archive":[{"id":"T-0160","verb":"改","text":"记忆机器 · 体系内触发与混合类 Anki 重做与规划","note":"2026-12-16 已撤下触发/混合 106 模块 8,630 张，保留 86 模块 9,338 张；全量备份在 .work/bank-全量-2026-12-16.json；重做规划见 products/00-总表/记忆训练/规划-触发与混合类Anki重做-2026-12-16.md；等点卯后推进","due":"2 天","blocked":false},{"id":"T-0154","verb":"整","text":"OBS 库 · 文件夹与题库全换新","note":"高考包已交付（2798 文件 zip：知识体系/资料/题库三层，断链 0），等他导回 obs；内容模块已随 10903 张卡上线","due":"4 天","blocked":false},{"id":"T-0102","verb":"接","text":"LEX · 定义与接入","note":"已读《第二次学习数字化》说明：pLEX/tLEX（teLEX、e²LEX），以实验思维为统筹；按他新口径暂不生硬整合，等部分内容优化后再接","due":"10 天","blocked":false},{"id":"T-0095","verb":"出","text":"语法填空 · 反向题","note":"没动，等一句「出」","due":"归档 12-14","blocked":false},{"id":"T-0115","verb":"出","text":"各科老师·行事原则 · 个人用，不进同学窗","note":"骨架已出（每科三行），等他给老师信息","due":"10 天","blocked":false},{"id":"T-0112","verb":"出","text":"数学复习 · 复数·二项式·立体几何·数列","note":"四块已定，他自己翻笔记，我不动手","due":"10 天","blocked":false},{"id":"T-0123","verb":"誊","text":"作文 · 800字·十五分钟内誊完","note":"纸上誊写，等他有空","due":"10 天","blocked":false},{"id":"T-0087","verb":"改","text":"综评自述 · 定稿并填表","note":"初稿在，等字数上限与登录","due":"16 天","blocked":false},{"id":"T-0096","verb":"改","text":"数学解析 · 范围待定","note":"延后，范围他没点","due":"19 天","blocked":false},{"id":"T-0099","verb":"出","text":"社交人卡 · 五人试点","note":"没动，等他说开","due":"19 天","blocked":false},{"id":"T-0106","verb":"改","text":"文件体系 · 阶段2换投影（考后）","note":"阶段0/1 已完，阶段2 等一模后","due":"10 天","blocked":false},{"id":"T-0107","verb":"校","text":"字段待核 · 88 件","note":"88 件已列清单，等他过一遍","due":"10 天","blocked":false},{"id":"T-0110","verb":"出","text":"政治卷 · 一张","note":"一张没写，他说等下写","due":"10 天","blocked":false},{"id":"T-0119","verb":"出","text":"语文作文 · 一篇·细节待他想起来","note":"细节他还没想起，不催","due":"10 天","blocked":false},{"id":"T-0122","verb":"收","text":"小说素材整合 · WPS最近里找小说文件·拷进工作区·再整合","note":"12-02 夜在 Recent 与个人空间里没找到，等他指路（后期项目）","due":"10 天","blocked":false},{"id":"T-0135","verb":"改","text":"语文现代文一 · 一篇完整订正＋数据化","note":"","due":"10 天","blocked":false},{"id":"T-0137","verb":"出","text":"语文数学例题 · 周五那一批·周六做","note":"","due":"10 天","blocked":false},{"id":"T-0086","verb":"出","text":"每日填词 · 定时推送","note":"内容排好，等一句「开」","due":"10 天","blocked":false},{"id":"T-0150","verb":"整","text":"GitHub 与共享窗 · 仓库整理·共享窗上线","note":"共享窗开工单已出（放在 /answer-card/share/），等他回「开」；GitHub 仓库经营并入该件；高优满员暂归归档","due":"10 天","blocked":false},{"id":"T-0158","verb":"改","text":"产品模板 · 语英数·内容不受模板限制","note":"语、英、数模板长相相近，但内容有时被模板限制；归档待办，等以后松模板","due":"2 天","blocked":false}],"memory":{"items":18,"updated":"12-16 11:22","day":"2026-12-17"},"dayBlocks":[{"id":"blk-05","s":"08:35","e":"09:20","smin":515,"emin":560,"kind":"obstacle","label":"语文作文课","source":"例外"},{"id":"blk-06","s":"09:20","e":"10:10","smin":560,"emin":610,"kind":"obstacle","label":"语文作文课（含课间）","source":"例外"},{"id":"blk-07","s":"10:46","e":"11:04","smin":646,"emin":664,"kind":"obstacle","label":"休息一下","source":"例外"},{"id":"blk-01","s":"11:50","e":"12:40","smin":710,"emin":760,"kind":"obstacle","label":"午饭 / 课间","source":"周历"},{"id":"blk-02","s":"14:05","e":"18:30","smin":845,"emin":1110,"kind":"obstacle","label":"训练","source":"周历"},{"id":"blk-03","s":"19:15","e":"19:40","smin":1155,"emin":1180,"kind":"paper","label":"教练可能来看 · 只做纸质","source":"周历"},{"id":"blk-04","s":"20:45","e":"21:45","smin":1245,"emin":1305,"kind":"paper","label":"可能有查房 · 只做纸质","source":"周历"}],"bedtime":"00:00","dayKey":"thu","dayName":"周四","wake6Days":["fri","mon","tue","wed"],"tomorrowWake6":true,"newDayCutoff":"05:05","weeklyNote":"这是预测与记录用的常规周历，不是硬限制：不能做事的时间段记成障碍块，能做事的空着；特殊日子写 tasks/今日例外.json。"};
 var TW_STATE_KEY = 'tw2:v1:' + ((TW_DATA && TW_DATA.today) || '');
 var TW = {plan:null, mounted:false, busy:false, state:null, lastDoneSig:'', lastPhase:''};
 var TW_MODES = [{id:'normal',label:'正常'},{id:'min15',label:'只有 15 分钟'},{id:'brainfog',label:'脑子糊了'},{id:'trained',label:'刚训练完'}];
@@ -4261,7 +4277,7 @@ function twFmtMin(m){
   var mm = ((Math.round(m) % 1440) + 1440) % 1440;
   return twPad(Math.floor(mm / 60)) + ':' + twPad(mm % 60);
 }
-function twFindSlot(fromMs, durMin, task, endMs){
+function twFindSlot(fromMs, durMin, task, endMs, used){
   var dur = durMin * 60000, forb = [], rs = twDayBlockRanges(), i;
   for(i = 0; i < rs.length; i++){
     if(rs[i].kind === 'obstacle' || (rs[i].kind === 'paper' && task.kind === 'memory')) forb.push(rs[i]);
@@ -4272,14 +4288,25 @@ function twFindSlot(fromMs, durMin, task, endMs){
     var moved = false;
     for(i = 0; i < forb.length; i++){
       if(t < forb[i].e && t + dur > forb[i].s){
-        /* 不可用时间允许一件任务压进去（睡觉由 endMs 硬拦）；下一件再从块后起 */
-        if(t < forb[i].s && forb[i].kind === 'obstacle') continue;
+        /* 每个不可用时间块只允许一件任务重合；睡觉由 endMs 硬拦。
+           可以从块前压进去；front（接下来先做）也可以在当前这块里直接起。 */
+        var isObs = forb[i].kind === 'obstacle';
+        var insideNow = isObs && task.front && forb[i].s <= fromMs && fromMs < forb[i].e;
+        var can = isObs && !(used && used[forb[i].s]) && (t < forb[i].s || insideNow);
+        if(can) continue;
         t = forb[i].e; moved = true;
       }
     }
     if(!moved) break;
   }
-  if(t + dur <= endMs) return new Date(t);
+  if(t + dur <= endMs){
+    if(used){
+      for(i = 0; i < forb.length; i++){
+        if(forb[i].kind === 'obstacle' && t < forb[i].e && t + dur > forb[i].s) used[forb[i].s] = 1;
+      }
+    }
+    return new Date(t);
+  }
   return null;
 }
 
@@ -4370,7 +4397,7 @@ function twBuildPlan(){
   }
   var pool = twPool();
   var brk = ((TW_DATA.vars && TW_DATA.vars.breakMinutes != null) ? TW_DATA.vars.breakMinutes : 10) * 60000;
-  var scheduled = [], guard = 0;
+  var scheduled = [], guard = 0, usedOverlap = {};
   var pin = TW.state.pin, pinnedDef = null, pi;
   if(pin && pin.id){
     for(pi = 0; pi < pool.length; pi++){ if(pool[pi].id === pin.id){ pinnedDef = pool[pi]; break; } }
@@ -4379,7 +4406,7 @@ function twBuildPlan(){
   if(pin && pinnedDef){
     var ps = new Date(pin.at || now.getTime());
     ps.setSeconds(0, 0);
-    var pinStart = twFindSlot(ps.getTime(), pinnedDef.dur || 30, pinnedDef, endLimit.getTime());
+    var pinStart = twFindSlot(ps.getTime(), pinnedDef.dur || 30, pinnedDef, endLimit.getTime(), usedOverlap);
     if(!pinStart) pinStart = ps;
     var pe = new Date(pinStart.getTime() + (pinnedDef.dur || 30) * 60000);
     scheduled.push({task:pinnedDef, start:pinStart, end:pe, pinned:true});
@@ -4406,10 +4433,10 @@ function twBuildPlan(){
     var idx = -1, i, chosenSlot = null, chosenDur = 0;
     for(i = 0; i < eligible.length; i++){
       var needDur = eligible[i].dur;
-      var fs = twFindSlot(slot.getTime(), needDur, eligible[i], mainEndMs);
+      var fs = twFindSlot(slot.getTime(), needDur, eligible[i], mainEndMs, usedOverlap);
       if(!fs && eligible[i].must && eligible[i].minDur && eligible[i].minDur < needDur){
         needDur = eligible[i].minDur;
-        fs = twFindSlot(slot.getTime(), needDur, eligible[i], mainEndMs);
+        fs = twFindSlot(slot.getTime(), needDur, eligible[i], mainEndMs, usedOverlap);
       }
       if(fs){ idx = i; chosenSlot = fs; chosenDur = needDur; break; }
     }
@@ -4425,8 +4452,8 @@ function twBuildPlan(){
     var tailCursor = Math.max(slot.getTime(), endLimit.getTime() - lastBlockMs);
     lastTasks.forEach(function(t){
       var dur = t.dur || 10;
-      var fs = twFindSlot(tailCursor, dur, t, endLimit.getTime());
-      if(!fs) fs = twFindSlot(slot.getTime(), dur, t, endLimit.getTime());
+      var fs = twFindSlot(tailCursor, dur, t, endLimit.getTime(), usedOverlap);
+      if(!fs) fs = twFindSlot(slot.getTime(), dur, t, endLimit.getTime(), usedOverlap);
       if(fs){
         var start = new Date(fs.getTime ? fs.getTime() : fs), end = new Date((fs.getTime ? fs.getTime() : fs) + dur * 60000);
         scheduled.push({task:t, start:start, end:end, dur:dur});
@@ -4679,10 +4706,6 @@ function twRenderHero(){
     var lbl = phase === 'before' ? '接下来做这一件' : (phase === 'now' ? '现在做这一件' : '这一件超时了');
     if(isPinned) lbl = '定下来了 · ' + lbl;
     var obsNow = twObstacleNow();
-    if(!isPinned && obsNow && phase === 'before'){
-      lbl = (obsNow.kind === 'paper' ? '纸质作业档 · ' : '障碍块 · ') + (obsNow.label || '');
-      if(lbl.length > 16) lbl = lbl.slice(0, 15) + '…';
-    }
     if(twIsLateNight()) lbl = '熬夜档 · ' + lbl;
     card = '<div class="tw-card' + (phase === 'over' ? ' over' : '') + '">' +
       '<div class="tw-top"><span class="tw-lbl">' + esc(lbl) + '</span>' +
@@ -4694,6 +4717,7 @@ function twRenderHero(){
       (t.sub ? '<div class="tw-sub">' + esc(t.sub) + '</div>' : '') +
       '<div class="tw-meta"><span class="tw-pill" id="tw-left">' + esc(twTimeLeft(b, phase)) + '</span>' +
       '<span class="tw-pill">预计 ' + t.dur + ' 分钟</span>' +
+      ((obsNow && phase === 'before') ? '<span class="tw-pill">现在：' + esc((obsNow.kind === 'paper' ? '纸质作业档 · ' : '') + (obsNow.label || '障碍块')) + '</span>' : '') +
       (t.due ? '<span class="tw-pill tw-due">' + esc(twDueTag(t)) + '</span>' : '') + '</div>' +
       '<div class="tw-prog"><div class="bar" id="tw-progbar" role="progressbar" aria-label="当前进行进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(twHeroProgress(b, phase)) + '"><i id="tw-prog" style="width:' + twHeroProgress(b, phase) + '%"></i></div><div class="pct" id="tw-pct">' + Math.round(twHeroProgress(b, phase)) + '%</div></div>' +
       '<div class="tw-why">' + esc(twWhyOf(t, TW.state.mode)) + '</div>' +
@@ -5133,7 +5157,9 @@ document.addEventListener('visibilitychange',function(){
   checkUpdate();
 });
 setTimeout(checkUpdate,3000);
-setInterval(checkUpdate,1800000);
+setInterval(checkUpdate,60000);
+window.addEventListener('focus',function(){ if(!updateFound) checkUpdate(); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && !updateFound) checkUpdate(); });
 window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 })();
