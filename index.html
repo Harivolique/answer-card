@@ -420,6 +420,7 @@ function splash(){
   <button class="btn pri" onclick="${clear ? 'practiceAll()' : 'startRun()'}">${clear ? '今天清完了 · 再练一遍' : lbl}</button>
   ${pk}
   <button class="btn ghost" onclick="openSheet()">⋯　全部设置</button>
+  ${unsettledRows().length ? '<button class="btn" style="margin-top:10px" onclick="settleData()">结算并导出 md（待结算 ' + unsettledRows().length + ' 条）</button>' : ''}
   <div class="mini" id="saveinfo" style="margin-top:14px;text-align:center;line-height:1.6">${savedInfoHtml()}</div>`;
 }
 function practiceAll(){ S.range = 'all'; set(LS_ST, S); startRun(); }
@@ -586,8 +587,9 @@ function openSheet(){
     <div class="sec">数据</div>
     <div class="mini">到期 ${st.due} ｜ 没练过 ${st.fresh} ｜ 未到期 ${st.later} ｜ 已封存 ${st.retired} ｜ 合计 ${st.total}</div>
     <div class="mini" style="margin-top:6px">${savedInfoHtml()}</div>
-    <div class="row"><button class="btn pri" style="font-size:15px;padding:12px" onclick="saveData(false)">保存数据（导出 md）</button>
-    <button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
+    <div class="row"><button class="btn" style="font-size:15px;padding:12px" onclick="saveMid(false)">中途保存数据</button>
+    <button class="btn pri" style="font-size:15px;padding:12px" onclick="settleData()">结算并导出 md</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" style="font-size:15px;padding:12px" onclick="resetDay()">清空今天</button></div>
     <button class="btn ghost" onclick="closeSheet()">收起</button>`;
   document.getElementById('sheet').classList.add('on');
   renderModList();
@@ -707,10 +709,11 @@ function bag(){
   return { day: td(), source: D.src || DSRC, rows: D.rows || [] };
 }
 /* ---------- 数据保存与导出（md，发 Files 给鱼） ---------- */
-const LS_STASH = 'stash-v1', LS_SAVES = 'saves-v1', LS_SAVED = 'savedrows-v1';
+const LS_STASH = 'stash-v1', LS_SAVES = 'saves-v1', LS_SETTLED = 'settledrows-v1', LS_SETTLES = 'settles-v1';
 function rowSig(r){ return String((r && r.id) || '') + '|' + String((r && r.ts) || '') + '|' + String((r && r.score) || 0) + '|' + ((r && r.skip) ? 1 : 0); }
 function getSaves(){ return get(LS_SAVES, []); }
-function rowSigSet(){ const a = get(LS_SAVED, []); const s = {}; a.forEach(function(k){ s[k] = 1; }); return s; }
+function getSettles(){ return get(LS_SETTLES, []); }
+function rowSigSet(key){ const a = get(key, []); const s = {}; a.forEach(function(k){ s[k] = 1; }); return s; }
 function allPendingRows(){
   const st = get(LS_STASH, []);
   const rows = [], seenRow = {};
@@ -725,19 +728,19 @@ function allPendingRows(){
   addRows(D && D.rows);
   return rows;
 }
-function unsavedRows(){
-  const sig = rowSigSet();
+function unsettledRows(){
+  const sig = rowSigSet(LS_SETTLED);
   return allPendingRows().filter(function(r){ return !sig[rowSig(r)]; });
 }
-function clearPendingData(){
-  del(LS_STASH); del(LS_DAY);
-  D = blankDay(); QUEUE = []; pending = null; undoStack = [];
+function savedNewRows(){
+  // 已经中途保存过、还没结算的行
+  return get(LS_STASH, []).map(function(x){ return x.n || 0; }).reduce(function(a, b){ return a + b; }, 0) ? allPendingRows() : [];
 }
 function savedInfoHtml(){
-  const sv = getSaves();
-  if(!sv.length) return '已保存 0 次 · 训练中点「保存数据」会导出 md 到「文件」的下载里';
-  const tail = sv.slice(-6).map(function(x){ return x.day.slice(5) + ' 第' + x.seq + '次 · ' + x.n + ' 条'; }).join(' ｜ ');
-  return '已保存 ' + sv.length + ' 次：' + tail;
+  const sv = getSaves(), sl = getSettles(), k = unsettledRows().length;
+  if(!sv.length && !sl.length) return '已保存 0 次 · 待结算 0 条 · 还没结算过';
+  const tail = sv.slice(-3).map(function(x){ return x.day.slice(5) + ' 第' + x.seq + '次 · ' + x.n + ' 条'; }).join(' ｜ ');
+  return '已保存 ' + sv.length + ' 次' + (tail ? '：' + tail : '') + ' · 待结算 ' + k + ' 条 · 已结算 ' + sl.length + ' 次';
 }
 function dataStamp(withSec){
   const d = new Date();
@@ -756,13 +759,47 @@ function saveMdText(day, seq, rows){
     '- 导出时间：' + dataStamp(true) + '\n\n' +
     '```json\n' + JSON.stringify(payload) + '\n```\n';
 }
-function saveData(goHome){
-  const rows = unsavedRows();
-  if(!rows.length){ alert('没有新的训练数据要保存。'); return; }
+/* 中途保存：只把还没存的行放进本机待结算池，不导出、不结算、不动进度 */
+function saveMid(goHome){
+  const sigAll = rowSigSet(LS_SETTLED);
+  const st = get(LS_STASH, []);
+  const savedNow = {};
+  st.forEach(function(x){ (x.rows || []).forEach(function(r){ savedNow[rowSig(r)] = 1; }); });
+  const rows = allPendingRows().filter(function(r){
+    const k = rowSig(r);
+    return !sigAll[k] && !savedNow[k];
+  });
+  if(!rows.length){ alert('没有新的数据要保存（已经存过了，或者这一轮还没开始练）。'); return; }
+  st.push({ day: td(), at: Date.now(), src: (D && D.src) || DSRC, rows: rows });
+  set(LS_STASH, st);
   const sv = getSaves();
   const day = td();
   let seq = 1;
   sv.forEach(function(x){ if(x.day === day && x.seq >= seq) seq = x.seq + 1; });
+  sv.push({ day: day, seq: seq, at: Date.now(), n: rows.length });
+  set(LS_SAVES, sv);
+  saveDay();
+  const msg = '已中途保存 ' + rows.length + ' 条（本机，第 ' + seq + ' 次保存）。\n还没结算；等你要结算时再点「结算并导出 md」。';
+  if(goHome){
+    setTimeout(function(){ alert(msg); }, 80);
+    clearTimers(); pauseClock();
+    pending = null; quitBack = null; undoStack = []; QUEUE = [];
+    app.innerHTML = splash();
+  } else {
+    closeSheet();
+    if(D.started && D.i >= (D.total || 0)) finish(); else if(D.started) render(); else app.innerHTML = splash();
+    setTimeout(function(){ alert(msg); }, 80);
+  }
+}
+/* 结算：把所有待结算的评分行导成一份 md（日期+第N次）发 Files，然后清空待结算池与今日进度 */
+function settleData(){
+  const rows = unsettledRows();
+  if(!rows.length){ alert('没有待结算的数据。先练一会儿，或者点「中途保存数据」。'); return; }
+  if(!confirm('结算会导出 md 到「文件」的下载里，并清空今天的进度和待结算数据。\n确定现在结算吗？')) return;
+  const sl = getSettles();
+  const day = td();
+  let seq = 1;
+  sl.forEach(function(x){ if(x.day === day && x.seq >= seq) seq = x.seq + 1; });
   const name = '记忆数据-' + day + '-第' + seq + '次.md';
   const txt = saveMdText(day, seq, rows);
   try{
@@ -771,22 +808,17 @@ function saveData(goHome){
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} }, 2000);
   }catch(e){}
-  const sig = rowSigSet();
+  const sig = rowSigSet(LS_SETTLED);
   rows.forEach(function(r){ sig[rowSig(r)] = 1; });
-  set(LS_SAVED, Object.keys(sig));
-  sv.push({ day: day, seq: seq, at: Date.now(), n: rows.length, file: name });
-  set(LS_SAVES, sv);
-  del(LS_STASH);
-  saveDay();
-  setTimeout(function(){ alert('已保存：' + name + '\n共 ' + rows.length + ' 条，文件在「文件」的下载里；把这份 md 发给鱼就行。'); }, 120);
-  if(goHome){
-    clearTimers(); pauseClock();
-    pending = null; quitBack = null; undoStack = []; QUEUE = [];
-    app.innerHTML = splash();
-  } else {
-    closeSheet();
-    if(D.started && D.i >= (D.total || 0)) finish(); else if(D.started) render(); else app.innerHTML = splash();
-  }
+  set(LS_SETTLED, Object.keys(sig));
+  sl.push({ day: day, seq: seq, at: Date.now(), n: rows.length, file: name });
+  set(LS_SETTLES, sl);
+  del(LS_STASH); del(LS_DAY);
+  D = blankDay(); DSRC = 'self'; QUEUE = []; pending = null; undoStack = []; quitBack = null;
+  clearTimers();
+  closeSheet();
+  app.innerHTML = splash();
+  setTimeout(function(){ alert('已结算：' + name + '\n共 ' + rows.length + ' 条。文件在「文件」的下载里；把这份 md 发给鱼就行。'); }, 120);
 }
 
 /* ---------- 做题 ---------- */
@@ -962,8 +994,8 @@ function finish(){
     '<div class="kv"><span>没记住（1—6）</span><b class="no">' + weak + '</b></div>' +
     '<div class="kv"><span>平均自评</span><b>' + avg + '</b></div>' +
     '<div class="kv"><span>用时</span><b>' + Math.floor(nowSec() / 60) + ' 分' + (over ? '（超 ' + Math.floor(over / 60) + ' 分）' : '') + '</b></div>' +
-    '<p class="hint" style="margin-top:18px">练完了，点「保存数据」导出 md，发给鱼就行。</p>' +
-    '<button class="btn pri" onclick="saveData(false)">保存数据（导出 md）</button>' +
+    '<p class="hint" style="margin-top:18px">练完了，先「中途保存数据」；要交数据了再点「结算并导出 md」。</p>' +
+    '<div class="row"><button class="btn" onclick="saveMid(false)">中途保存数据</button><button class="btn pri" onclick="settleData()">结算并导出 md</button></div>' +
     '<div class="row" style="margin-top:10px"><button class="btn" onclick="resetDay()">清空今天</button></div>' +
     ((D.wrong || []).length ? '<button class="btn" style="margin-top:12px" onclick="retryWrong()">再练错的 ' + D.wrong.length + ' 张</button>' : '') +
     '<button class="btn pri" style="margin-top:12px" onclick="backHome(true)">回到主界面</button>' +
@@ -985,8 +1017,8 @@ function quitSheet(){
   clearTimers(); pauseClock();
   quitBack = app.innerHTML;
   app.innerHTML = '<h1>先停一下？</h1>' +
-    '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>想带着数据走，就点「保存数据」；想从零再开，就选清空。</p>' +
-    '<button class="btn pri" onclick="saveData(true)">保存数据，先走（导出 md）</button>' +
+    '<p class="hint">进度已经记在这台设备上，回主界面接着做不算白做。<br>走之前先点「中途保存数据」，只存不结算；想从零再开，就选清空。</p>' +
+    '<button class="btn pri" onclick="saveMid(true)">中途保存数据，先走</button>' +
     '<button class="btn" onclick="backHome(true)">保留进度，回主界面</button>' +
     '<button class="btn" onclick="backHome(false)">清空今天的进度，回主界面</button>' +
     '<button class="btn ghost" onclick="quitCancel()">取消，继续做</button>';
