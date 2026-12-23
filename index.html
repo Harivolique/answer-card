@@ -136,7 +136,7 @@ function resetClock(){ D.elapsed = 0; CLOCK_BASE = 0; CLOCK_START = Date.now(); 
 function pauseClock(){ if(!CLOCK_ON) return; CLOCK_BASE = elapsedNow(); D.elapsed = CLOCK_BASE; CLOCK_ON = false; set(LS_DAY, D); }
 function syncClockToD(){ CLOCK_BASE = Number(D.elapsed) || 0; CLOCK_START = Date.now(); CLOCK_ON = !!D.started; }
 function saveDay(){ if(D && D.started && CLOCK_ON){ CLOCK_BASE = elapsedNow(); D.elapsed = CLOCK_BASE; CLOCK_START = Date.now(); } set(LS_DAY, D); }
-let PACK = { day: '', items: [], loaded: false };
+let PACK = { day: '', items: [], loaded: false, rawCount: 0 };
 let MODQ = { q: '', subj: '全部' };
 let MODPICK = {};
 const app = document.getElementById('app');
@@ -232,6 +232,7 @@ async function loadPack(){
     const latest = await fetchJson('pack/latest.json');
     PACK.day = latest.day || td();
     const rows = parseJL(await fetchText('pack/阈值包-' + PACK.day + '.jsonl'));
+    PACK.rawCount = rows.length;
     const map = {};
     pool().forEach(function(x){ map[x.id] = x; });
     PACK.items = rows.map(function(r){ return map[r.id]; }).filter(Boolean);
@@ -407,7 +408,9 @@ function splash(){
   const clear = st.due === 0 && st.fresh === 0 && st.later > 0;
   const pk = PACK.loaded
     ? '<button class="btn" onclick="startPack()">今天的阈值包 · ' + PACK.items.length + ' 张</button>'
-    : '<button class="btn" style="opacity:.45" onclick="loadPack().then(function(){app.innerHTML=splash()})">今天没有阈值包 · 点一下再取</button>';
+    : (PACK.rawCount > 0
+      ? '<button class="btn" style="opacity:.55" onclick="loadPack().then(function(){app.innerHTML=splash()})">今天的阈值包有 ' + PACK.rawCount + ' 张 · 当前启用的模块里没有</button>'
+      : '<button class="btn" style="opacity:.45" onclick="loadPack().then(function(){app.innerHTML=splash()})">今天没有阈值包 · 点一下再取</button>');
   return `<div class="top"><span>${td()} ${wd()}</span><span>${S.minutes ? S.minutes + ' 分钟' : '不限时'}</span></div>
   <h1 id="t">记忆机器</h1>
   <div class="sub">${MODS.filter(on).length} 个模块已启用</div>
