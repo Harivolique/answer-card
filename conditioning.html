@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驯化链 · 奖励机制仓库</title>
+<style>
+:root{--bg:#f7f4ec;--card:#fffdf8;--ink:#231f19;--muted:#7b7467;--line:#dfd7c6;--accent:#2c6b4f;--warm:#a3701c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 44px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:23px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:12.5px}
+a{color:var(--accent)}
+.back{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:12px 0}
+.intro{font-size:13.5px;color:#403a30}
+.chain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:12px 0;scroll-margin-top:12px}
+.ch-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ch-head h2{font-size:19px;margin:0}
+.badge{font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line)}
+.badge.done{background:#e4f0e8;color:#245840;border-color:#b7d8c4}
+.badge.ok{background:#eef1e4;color:#4e5a2b;border-color:#d6dbbd}
+.badge.todo{background:#f5ecd7;color:#7a5313;border-color:#ead5a8}
+table.kv{width:100%;border-collapse:collapse;font-size:13.5px}
+table.kv th{width:74px;text-align:left;vertical-align:top;color:var(--muted);font-weight:600;padding:4px 8px 4px 0}
+table.kv td{padding:4px 0;vertical-align:top}
+.tasks{margin-top:8px;font-size:12.5px}
+.lab{color:var(--muted);margin-right:6px}
+.tchip{display:inline-block;background:#f1eadb;border:1px solid #e1d6bd;border-radius:6px;padding:1px 6px;margin:2px 4px 2px 0}
+.apply{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.do{border:1px solid #b9d5c5;background:#e9f3ed;color:#1f523a;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600}
+.do:active{transform:scale(.98)}
+.cnt{font-size:12.5px;color:var(--accent);font-weight:600}
+.hint{font-size:11.5px;color:var(--muted)}
+h3{font-size:16px;margin:0 0 6px}
+ul{margin:4px 0 0;padding-left:20px}
+li{font-size:13.5px}
+.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.small{font-size:12px;color:var(--muted)}
+.footer{margin-top:22px;font-size:12px;color:var(--muted)}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div><h1>驯化链 · 奖励机制仓库</h1><div class="sub">版本 v0.1 · 更新 2026-12-24 · 缺件也能跑，缺香味就退到动作/歌单/无奖励</div></div><a class="back" href="task.html">← 回任务窗口</a></div>
+<div class="box intro">任务窗口里带「驯化」标签的任务，点标签就跳到这里对应的线索链。三条链各管一件事：<b>睡眠锚</b>已跑通；<b>学习启动锚</b>负责第一下；<b>奖励启动锚</b>负责完成后的立刻奖励。一锚只绑一件事，不配对时不用它。</div>
+
+<section class="chain" id="sleep">
+  <div class="ch-head"><h2>睡眠锚</h2><span class="badge done">已跑通</span></div>
+  <table class="kv">
+    <tr><th>线索</th><td>睡前固定喷同一款香（他实测有效的那款；名称待填）</td></tr>
+    <tr><th>动作</th><td>睡前喷香 → 上床 → 不看手机 → 睡</td></tr>
+    <tr><th>奖励</th><td>困意 / 睡着（自然结果），不附加游戏或零食</td></tr>
+    <tr><th>频率</th><td>每天睡前一次；白天不喷这款</td></tr>
+    <tr><th>边界</th><td>只绑睡觉；不用于学习或打游戏</td></tr>
+    <tr><th>缺件退路</th><td>没有这款香时：固定时间上床 + 固定睡前动作（默认）</td></tr>
+  </table>
+  <div class="tasks"><span class="lab">绑定任务</span><span class="muted">未绑定具体任务</span></div>
+  <div class="apply"><button class="do" data-chain="sleep">记一次强化（本机）</button><span class="cnt" id="cnt-sleep">本机已记 0 次</span><span class="hint">每次只点一下，一次只强化一条链</span></div>
+</section>
+
+<section class="chain" id="start">
+  <div class="ch-head"><h2>学习启动锚</h2><span class="badge ok">可用</span></div>
+  <table class="kv">
+    <tr><th>线索</th><td>学习启动香（待填） / 固定动作 / 固定歌单，任选一个固定不变</td></tr>
+    <tr><th>动作</th><td>坐下 → 喷/戴/放歌 → 打开任务窗口 → 点页首那件 → 只做 2 分钟</td></tr>
+    <tr><th>奖励</th><td>只把门推开；2 分钟响铃可停。完成 ≥45 分钟高强度块后再接奖励锚</td></tr>
+    <tr><th>频率</th><td>每个学习块开始前一次；一周至少 5 次</td></tr>
+    <tr><th>边界</th><td>不用于睡前、不用于打游戏；没坐下不喷</td></tr>
+    <tr><th>缺件退路</th><td>缺香→固定动作；缺动作→固定歌；缺歌→只打开任务窗口做 2 分钟</td></tr>
+  </table>
+  <div class="tasks"><span class="lab">绑定任务</span><span class="tchip">数学 · 专项训练</span><span class="tchip">数学 · 昔日好题</span><span class="tchip">数学 · 公式集合默背</span><span class="tchip">英语 · 语法填空（新）</span><span class="tchip">英语 · 语法填空订正与复盘</span><span class="tchip">语文 · 53分作文改到60分以上A类文</span><span class="tchip">政治 · 整本书一节课极速背诵</span></div>
+  <div class="apply"><button class="do" data-chain="start">记一次强化（本机）</button><span class="cnt" id="cnt-start">本机已记 0 次</span><span class="hint">每次只点一下，一次只强化一条链</span></div>
+</section>
+
+<section class="chain" id="reward">
+  <div class="ch-head"><h2>奖励启动锚</h2><span class="badge ok">可用</span></div>
+  <table class="kv">
+    <tr><th>线索</th><td>奖励启动香（待填） / 固定动作（合上任务窗口→换位置） / 固定歌</td></tr>
+    <tr><th>动作</th><td>确认今天达标（≥45 分钟高强度学习块 或 训练日训练块）→ 喷奖励香/换歌 → 立刻开游戏 45–90 分钟</td></tr>
+    <tr><th>奖励</th><td>晚间高强度游戏（强关联必选）；小零食、音乐为可选加料；不达标不启动</td></tr>
+    <tr><th>频率</th><td>每天最多一次，同晚结账不隔夜</td></tr>
+    <tr><th>边界</th><td>不拿奖励香去睡前或学习；没有高强度学习也没有训练，今晚不开这个奖励</td></tr>
+    <tr><th>缺件退路</th><td>缺香→合上窗口换位置；缺游戏→不启动强奖励，只做普通放松；缺零食/音乐→只留游戏</td></tr>
+  </table>
+  <div class="tasks"><span class="lab">绑定任务</span><span class="tchip">数学 · 专项训练</span><span class="tchip">数学 · 昔日好题</span><span class="tchip">语文 · 53分作文改到60分以上A类文</span><span class="tchip">政治 · 整本书一节课极速背诵</span></div>
+  <div class="apply"><button class="do" data-chain="reward">记一次强化（本机）</button><span class="cnt" id="cnt-reward">本机已记 0 次</span><span class="hint">每次只点一下，一次只强化一条链</span></div>
+</section>
+<div class="two">
+<div class="box"><h3>气味仓库</h3><ul>
+<li><b>睡眠锚：</b>待填（他实测有效的那款）</li>
+<li><b>学习启动：</b><li class="muted">待填（用固定动作/歌单替代）</li></li>
+<li><b>奖励启动：</b><li class="muted">待填（用固定动作/歌单替代）</li></li>
+<li><b>备用/其他：</b><li class="muted">待填</li></li>
+</ul></div>
+<div class="box"><h3>奖励与加料</h3><ul>
+<li><b>游戏（强关联）：</b><li>晚间高强度游戏 45–90 分钟整段（同晚结账，不隔夜）</li></li>
+<li><b>小零食（可选）：</b><li class="muted">待填</li></li>
+<li><b>音乐（可选）：</b><li class="muted">待填</li></li>
+<li><b>固定动作：</b><li>同一副耳机 / 固定歌单</li><li>坐下 → 打开任务窗口 → 只做 2 分钟</li><li>合上任务窗口 → 换位置</li></li>
+</ul></div>
+</div>
+<div class="box"><h3>耦合程度</h3><ul>
+<li><b>强：</b>游戏（晚间高强度游戏时段，必须强关联）</li>
+<li><b>中：</b>气味（香薰/香型；待填名称）</li>
+<li><b>松：</b>小零食；音乐/歌单；固定动作</li>
+</ul><div class="small">缺气味→退固定动作；缺音乐/零食→只留游戏；缺游戏→不启动强奖励，只做普通放松；缺某一条链不影响其他链。</div></div>
+<div class="box"><h3>任务绑定规则</h3><ul><li>数学 · 专项训练、数学 · 昔日好题 → start、reward</li><li>数学 · 公式集合默背、英语 · 语法填空（新）、英语 · 语法填空订正与复盘 → start</li><li>语文 · 53分作文改到60分以上A类文、政治 · 整本书一节课极速背诵 → start、reward</li></ul></div>
+<div class="box"><h3>版本与回退</h3><ul><li><code>驯化链-20261224-142549-v0.1.json</code> · v0.1 · 2026-12-24</li></ul><div class="small">每次生成自动快照；回退命令在 tools/驯化.py，旧版本随时可捞回。</div></div>
+<div class="footer">只读展示 · 强化次数只记在本机 · 配置真源 tasks/驯化链.json · 页面由 tools/驯化.py 生成</div>
+</div>
+<script>
+(function(){
+  var KEY='cond-strength-v1';
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}} }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function renderCounts(){
+    var all=load();
+    document.querySelectorAll('.do').forEach(function(b){
+      var id=b.getAttribute('data-chain'); var rec=all[id]||{}; var c=document.getElementById('cnt-'+id); if(c) c.textContent='本机已记 '+(rec.total||0)+' 次';
+    });
+  }
+  document.querySelectorAll('.do').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-chain'); var all=load(); var rec=all[id]||{total:0,days:{}}; var t=today();
+      rec.total=(rec.total||0)+1; rec.days=rec.days||{}; rec.days[t]=(rec.days[t]||0)+1; all[id]=rec;
+      try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
+      renderCounts();
+    });
+  });
+  renderCounts();
+  if(location.hash){ var el=document.querySelector(location.hash); if(el){ el.scrollIntoView(); el.style.boxShadow='0 0 0 2px #b7d8c4'; setTimeout(function(){el.style.boxShadow='';},1600); } }
+})();
+</script>
+</body></html>
