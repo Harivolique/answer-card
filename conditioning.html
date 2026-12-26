@@ -36,13 +36,22 @@ ul{margin:4px 0 0;padding-left:20px}
 li{font-size:13.5px}
 .muted{color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.modecard{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbf8f1}
+.modecard.work{border-color:#cfd9e6;background:#f5f8fc}
+.modecard.rest{border-color:#ead5a8;background:#fbf5e8}
+.modecard h4{margin:0 0 6px;font-size:15px}
+.modecard p{margin:4px 0;font-size:12.8px;color:#403a30}
+.modecard b{color:var(--ink)}
+.modefuture{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
 .small{font-size:12px;color:var(--muted)}
 .footer{margin-top:22px;font-size:12px;color:var(--muted)}
 </style></head>
 <body><div class="wrap">
-<div class="top"><div><h1>驯化链 · 奖励机制仓库</h1><div class="sub">版本 v0.1 · 更新 2026-12-24 · 缺件也能跑，缺香味就退到动作/歌单/无奖励</div></div><a class="back" href="task.html">← 回任务窗口</a></div>
+<div class="top"><div><h1>驯化链 · 奖励机制仓库</h1><div class="sub">版本 v0.2 · 更新 2026-12-26 · 缺件也能跑，缺香味就退到动作/歌单/无奖励</div></div><a class="back" href="task.html">← 回任务窗口</a></div>
 <div class="box intro">任务窗口里带「驯化」标签的任务，点标签就跳到这里对应的线索链。三条链各管一件事：<b>睡眠锚</b>已跑通；<b>学习启动锚</b>负责第一下；<b>奖励启动锚</b>负责完成后的立刻奖励。一锚只绑一件事，不配对时不用它。</div>
+<div class="box" id="home-modes"><h3>居家模式互换 <span class="badge ok">灯光版可用 · 香/饮料待接入</span></h3><div class="small">同一间卧室只靠灯光分模式：亮白色＝工作模式；暖黄色或关灯＝休憩模式。两套不混用：亮白时只工作，暖黄/关灯时不打开任务窗口。</div><div class="modegrid"><div class="modecard work"><h4>工作模式</h4><p><b>提示：</b>亮白色灯光（冷白，桌面灯/顶灯）</p><p><b>动作：</b>开亮白灯 → 打开任务窗口 → 阿甘时间只动手；不把电脑/书本带到床上</p><p><b>奖励：</b>做完切回暖黄或关灯，才接奖励</p><p><b>以后可接：</b>工作香（待填）；工作饮料候选：无糖茶 / 黑咖啡（待验证）</p></div><div class="modecard rest"><h4>休憩模式</h4><p><b>提示：</b>暖黄色灯光，或关灯</p><p><b>动作：</b>游戏、发呆、躺床、睡；不开任务窗口，不把电脑带回床上</p><p><b>奖励：</b>休息本身；不接工作</p><p><b>以后可接：</b>休憩香（待填）；休憩饮料候选：温牛奶 / 热水等无咖啡因（待验证）</p></div></div><div class="modefuture"><b>换模式：</b>换模式就换灯：开工先切亮白；要休憩先切暖黄/关灯；不许亮白+玩、不许暖黄/关灯+工作。<br><b>以后：</b>以后把两种模式对应的香味接进来当激活；也可以用不同饮料做提示，先试、不写死。灯光是现在唯一的硬提示，香和饮料都先当实验。<br><b>本周日：</b>12-27 周日周末建构任务：把两档灯光实际装好/标定，试跑一天。</div></div>
 
 <section class="chain" id="sleep">
   <div class="ch-head"><h2>睡眠锚</h2><span class="badge done">已跑通</span></div>
@@ -105,7 +114,7 @@ li{font-size:13.5px}
 <li><b>松：</b>小零食；音乐/歌单；固定动作</li>
 </ul><div class="small">缺气味→退固定动作；缺音乐/零食→只留游戏；缺游戏→不启动强奖励，只做普通放松；缺某一条链不影响其他链。</div></div>
 <div class="box"><h3>任务绑定规则</h3><ul><li>数学 · 专项训练、数学 · 昔日好题 → start、reward</li><li>数学 · 公式集合默背、英语 · 语法填空（新）、英语 · 语法填空订正与复盘 → start</li><li>语文 · 53分作文改到60分以上A类文、政治 · 整本书一节课极速背诵 → start、reward</li></ul></div>
-<div class="box"><h3>版本与回退</h3><ul><li><code>驯化链-20261224-142549-v0.1.json</code> · v0.1 · 2026-12-24</li></ul><div class="small">每次生成自动快照；回退命令在 tools/驯化.py，旧版本随时可捞回。</div></div>
+<div class="box"><h3>版本与回退</h3><ul><li><code>驯化链-20261224-142549-v0.1.json</code> · v0.1 · 2026-12-24</li><li><code>驯化链-20261226-141257-v0.2.json</code> · v0.2 · 2026-12-26</li></ul><div class="small">每次生成自动快照；回退命令在 tools/驯化.py，旧版本随时可捞回。</div></div>
 <div class="footer">只读展示 · 强化次数只记在本机 · 配置真源 tasks/驯化链.json · 页面由 tools/驯化.py 生成</div>
 </div>
 <script>
